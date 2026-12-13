@@ -1,0 +1,74 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06121d">
+<title>sam 在新渡口选船 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="ferry.css">
+<script type="module" src="ferry.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="town" href="../#labs" data-en="← Tidehaven">← 潮汐镇</a>
+  <a href="#results" data-en="Results">实验结果</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <section class="intro">
+    <div><div class="tag">TIDEHAVEN &nbsp; / &nbsp; FERRY LAB &nbsp; · &nbsp; SYNTHETIC</div>
+      <h1 data-en="Can B use what A learned?">到了新渡口，B 会选哪艘船？</h1>
+    </div>
+    <div id="batches" class="tabs">
+      <button data-b="i" data-en="First run">初测</button><button data-b="r" data-en="Replication">独立复验</button>
+    </div>
+  </section>
+  <p class="desc" data-en="sam A learned from 96 crossings per port. After A exited, sam B received only eight numbers per port. Try switching archives on the same unseen crossing.">sam A 在每个港口试了 96 次，把成败经验记成 8 个数。A 退出后，sam B 只拿到这 8 个数。试试固定一道新题，换份档案。</p>
+  <div id="loading" role="status" data-en="Checking cold images and reproducing the choices…">正在核对冷片，复算每道题的选择…</div>
+  <div id="lab" hidden>
+    <div class="grid">
+      <section class="scene">
+        <div id="bay"><canvas id="canvas" width="1440" height="820" aria-hidden="true"></canvas>
+          <div class="labels"><span data-en="Blue ferry">蓝船</span><span data-en="Amber ferry">橙船</span></div>
+        </div>
+        <div class="decision" role="status">
+          <div><span id="lamp"></span><b id="choice"></b></div>
+          <span id="comparison"></span>
+        </div>
+        <div class="steps">
+          <label for="port" data-en="Port">港口</label><select id="port"></select>
+          <button id="prev" aria-label="上一题" data-label="Previous crossing">←</button>
+          <label id="number" for="question"></label>
+          <input id="question" type="range" min="1" max="64" value="1" aria-label="题号" data-label="Crossing">
+          <button id="next" aria-label="下一题" data-label="Next crossing">→</button>
+        </div>
+      </section>
+      <aside>
+        <h2 data-en="B’s archive">给 B 换份档案</h2>
+        <div id="modes"></div>
+        <p id="meaning"></p>
+        <div class="rule"><h3 data-en="How each cue votes">这题的 8 条线索</h3><b id="sum"></b></div>
+        <div id="cues"></div>
+        <p id="explain" data-en="Add the eight contributions. A positive sum picks amber. Zero or below picks blue.">8 项相加，大于 0 选橙船，小于或等于 0 选蓝船。</p>
+        <button id="different" data-en="Next different choice →">找下一道选船不同的题 →</button>
+      </aside>
+    </div>
+    <section id="results">
+      <div class="section"><h2 id="title"></h2><span id="status"></span></div>
+      <div id="bars"></div>
+      <p id="interpret"></p>
+      <p id="exceptions"></p>
+    </section>
+    <details><summary data-en="Cold-read checks & limits">查看冷读凭据和实验范围</summary>
+      <p id="proof"></p><code id="sha"></code>
+      <p data-en="On each trial A chose a ferry and learned whether it arrived. With two mutually exclusive options that feedback identifies the winning boat, with noise added during training. The eight cues, the learning rule and the test rule were fixed in advance. Each port kept its rule on the new crossings.">A 每次选船后只收到成功或失败的反馈。两艘船只有一艘能到达，所以反馈相当于带噪声的答案。线索、学习方法和选船公式事先设定。每个港口的新题换了线索组合，背后的规律没变。</p>
+      <p data-en="The browser checks the receipt, questions and each image, then reproduces B’s decisions and verifies the response hashes. The accuracy bars come from separate sealed scoring. The harbor is illustrative. Data are synthetic and power loss is modeled. This tests reuse of learned associations, not recall of a specific event or human memory.">浏览器先核对回执、题单和冷片，再从冷片重算 B 的选择，核对整批回答摘要。正确率来自另行评分的汇总。画面是示意，数据为合成，断电保留由软件设定。这里只检验学到的关联能否复用，未检验具体经历重建或人类记忆。</p>
+      <a href="log/receipt.json" data-en="Receipt ↗">冷读回执 ↗</a> &nbsp; <a href="summary.json" data-en="Scores ↗">评分汇总 ↗</a>
+    </details>
+  </div>
+</main>
+</body>
+</html>

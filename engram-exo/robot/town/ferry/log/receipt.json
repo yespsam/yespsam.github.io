@@ -1,0 +1,159 @@
+{
+  "source": "synthetic",
+  "batches": {
+    "i": {
+      "questions": "b4c25d743429fd5f7dddee58144c0deaa08b9bb09b32b25b0550f17bb983ec6b",
+      "private": "725cf7910010465d0c32dd3a25bf901625afbdbd0a0f462137cb99bc484ff452",
+      "archives": {
+        "learned": {
+          "image": "b18f3efd04d1e0620964ccf6f43aad769f7a20b28f2502a0b704592528aa359e",
+          "power": {
+            "off_ns": 5004552625,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "6dcfa88c21af2407a4ef1b3f98971ea7877e2b55207bdd5a78e76b16e04b3ee1"
+        },
+        "blank": {
+          "image": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "power": {
+            "off_ns": 5004758083,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "f7a7c0d16d1a6fa00746e6cce64b49490666885eb7d29595178d0f941e84b7c6"
+        },
+        "wrong": {
+          "image": "1ec51675e86e9e09cb8c3677e9f0059cfe6ab78e01fb73f9b243fa9e2294ea4a",
+          "power": {
+            "off_ns": 5000460708,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "6b058fea9fb0b410f1bac39196269958b7bf4b702c22e360b5cb1b89b77557ce"
+        },
+        "shuffled": {
+          "image": "bbb7e7f8f0ef7d531afa7e2c0117f5797ff29f8b032d601b7e11b670ef66974f",
+          "power": {
+            "off_ns": 5005266834,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "f0b910e5a1c00eaff8ea078b67962194e7a5de6aea1c445007f1514efbd43343"
+        },
+        "removed": {
+          "image": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "power": {
+            "off_ns": 5004995042,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "f7a7c0d16d1a6fa00746e6cce64b49490666885eb7d29595178d0f941e84b7c6"
+        }
+      },
+      "faults": {
+        "bit": {
+          "input": "3e71ca2a597e197e2fa8a653034044a81843e2bef65b53371f2d5ebbf197d4af",
+          "pin": "b18f3efd04d1e0620964ccf6f43aad769f7a20b28f2502a0b704592528aa359e",
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stderr": "archive or questions rejected"
+        },
+        "pin": {
+          "input": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "pin": "b18f3efd04d1e0620964ccf6f43aad769f7a20b28f2502a0b704592528aa359e",
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stderr": "archive or questions rejected"
+        }
+      }
+    },
+    "r": {
+      "questions": "149642f384ffa2d4cd5f3cfe5e15702ca7faf2426e451602a78cf9236be5784d",
+      "private": "4f55866fe95b67bd0191169af776c150f335cb51fb18f57982bd647aa60ec93f",
+      "archives": {
+        "learned": {
+          "image": "805269d1c8f85105791fadf5f8051687730a6b9a22c4bcedfe1947ea27377617",
+          "power": {
+            "off_ns": 5000219625,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "655b649b1dfc65c1985284747e771e549af540e888f4ffc46e5433c6b7ee9f8c"
+        },
+        "blank": {
+          "image": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "power": {
+            "off_ns": 5003594042,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "f7a7c0d16d1a6fa00746e6cce64b49490666885eb7d29595178d0f941e84b7c6"
+        },
+        "wrong": {
+          "image": "e8f55e95970774aceb30230bb16bb2c6a8b156fe41cd95238354e621156a1bba",
+          "power": {
+            "off_ns": 5002926750,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "3903be772e77ef49884910c9fe30f7cbf5bc848d98467e402306c49356467abc"
+        },
+        "shuffled": {
+          "image": "2e994c472ba9a391f66eea5f427fce351cdbccb14dd16f76acdfbfeb9c49eff8",
+          "power": {
+            "off_ns": 5000888709,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "1f12695cd9dcd4d67b87294e5a06ce2415300276c4804f4cf1d32656c4088d3c"
+        },
+        "removed": {
+          "image": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "power": {
+            "off_ns": 5001413708,
+            "off_transfer_refused": true,
+            "power_on_status": 0,
+            "power_on_jedec": "EF 40 15"
+          },
+          "cmp": 0,
+          "reply": "f7a7c0d16d1a6fa00746e6cce64b49490666885eb7d29595178d0f941e84b7c6"
+        }
+      },
+      "faults": {
+        "bit": {
+          "input": "74f42111063c67b04c766f138c590ad39a56b5da4a006b19b3b99eaacb980a70",
+          "pin": "805269d1c8f85105791fadf5f8051687730a6b9a22c4bcedfe1947ea27377617",
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stderr": "archive or questions rejected"
+        },
+        "pin": {
+          "input": "ef425b83e106267aeadb0369d33ca8e85c757354341fe714a156e9d1741d1468",
+          "pin": "805269d1c8f85105791fadf5f8051687730a6b9a22c4bcedfe1947ea27377617",
+          "exit": 1,
+          "stdout_bytes": 0,
+          "stderr": "archive or questions rejected"
+        }
+      }
+    }
+  }
+}

@@ -1,0 +1,70 @@
+{
+  "i": {
+    "total": 1536,
+    "passed": true,
+    "matches": 1536,
+    "correct": {
+      "learned": 1372,
+      "blank": 768,
+      "wrong": 818,
+      "shuffled": 736,
+      "removed": 768
+    },
+    "versus": {
+      "blank": [
+        24,
+        0,
+        0
+      ],
+      "wrong": [
+        24,
+        0,
+        0
+      ],
+      "shuffled": [
+        24,
+        0,
+        0
+      ],
+      "removed": [
+        24,
+        0,
+        0
+      ]
+    }
+  },
+  "r": {
+    "total": 1536,
+    "passed": true,
+    "matches": 1536,
+    "correct": {
+      "learned": 1335,
+      "blank": 768,
+      "wrong": 776,
+      "shuffled": 840,
+      "removed": 768
+    },
+    "versus": {
+      "blank": [
+        24,
+        0,
+        0
+      ],
+      "wrong": [
+        23,
+        0,
+        1
+      ],
+      "shuffled": [
+        21,
+        1,
+        2
+      ],
+      "removed": [
+        24,
+        0,
+        0
+      ]
+    }
+  }
+}

@@ -55,17 +55,8 @@ p,footer{color:var(--muted);font-size:15px;line-height:1.65}
 .stage[data-mode=left] .left,.stage[data-mode=right] .right{border-color:var(--glow);box-shadow:0 0 36px #3debc87a,inset 0 0 30px #00d5984a,0 6px 0 #123b3a,0 7px 0 var(--glow)}
 .stage[data-mode=left] .left:before,.stage[data-mode=right] .right:before{content:"";position:absolute;inset:-240% 0 46%;background:linear-gradient(transparent,#6dffe31f)}
 #walker{left:50%;bottom:20%;width:min(26%,205px);transform:translateX(-50%);color:var(--glow)}
-#robot{display:block;filter:drop-shadow(0 10px 14px #02090982);overflow:visible}
+#robot{display:block;width:100%;height:auto;filter:drop-shadow(0 10px 14px #02090982);overflow:visible}
 .shadow{width:72%;height:10%;background:#031012;bottom:0;left:14%;border-radius:50%;filter:blur(6px)}
-.shine{filter:drop-shadow(0 0 5px currentColor)}
-.eyes{transform-origin:120px 93px}
-.stage:is([data-mode=stop],[data-mode=error]) .eyes{transform:scaleY(.22)}
-.stage:is([data-mode=stop],[data-mode=error]) .smile{visibility:hidden}
-.walking .leg{animation:stride .34s infinite ease-in-out}
-.walking .second{animation-delay:-.17s}
-.walking .body{animation:bounce .17s infinite alternate ease-in-out}
-@keyframes stride{0%,100%{transform:translate(-8px,0)}50%{transform:translate(8px,-12px)}}
-@keyframes bounce{to{transform:translateY(-5px)}}
 .stage[data-mode=off] .space{opacity:.07}
 .stage[data-mode=off]{background:#05090b}
 .caption{position:absolute;bottom:5%;left:12px;right:12px;color:#bad0cd;text-align:center;font-size:14px}

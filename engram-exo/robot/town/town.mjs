@@ -1,5 +1,5 @@
 import {digest} from '../room/memory.mjs';
-import {createHarbor,palette} from './harbor.mjs';
+import {createHarbor,palette} from './harbor.mjs?v=reef1';
 import {openTown,plan,points,closure,dateOf} from './life.mjs';
 
 const pin='caf8ebcc0415693a23b8b3b63c56d462e740608133a7936618c20fec2bad4d77';
@@ -34,7 +34,7 @@ if(en){
 let batch=params.get('batch')==='b'?'b':'a',day=Number(params.get('day')||1);
 let minutes=params.get('end')==='1'?clockEnd:clockStart;
 let active, journey, entries, path, count, total, table, plans, epoch=0, stage=-1;
-let running=false, speed=1, trace=true, labels=true, frame, previous, lit=-1;
+let running=false, speed=1, trace=true, labels=false, frame, previous, lit=-1;
 const harbor=createHarbor($('map'),inspect);
 const setPlaying=flag=>{
   cancelAnimationFrame(frame);
@@ -244,10 +244,11 @@ async function load(b){
       [t('盲答','Decisions'),seal.hashes['decisions.jsonl']]].map(([key,value])=>elem('code',key+' SHA-256 · '+value)));
     $('loading').hidden=true;$('session').hidden=false;
     past();
-    select(day,minutes===clockEnd?clockEnd:clockStart,!motion.matches);
+    select(day,minutes===clockEnd?clockEnd:clockStart,!motion.matches&&!$('profile').open);
     if(section==='#past'||section==='#proof')$(section.slice(1)).open=true;
   }catch{
     if(ticket!==epoch)return;
+    if(viewer.classList.contains('theater'))theater(false);
     $('loading').hidden=false;$('session').hidden=true;
     set('loading',t('无法核对档案或日期，回放已停用。','Could not verify the archives or date. Playback locked.'));
   }
@@ -277,7 +278,34 @@ $('trace').onclick=()=>{trace=!trace;pressed($('trace'),trace);draw()};
 $('labels').onclick=()=>{labels=!labels;pressed($('labels'),labels);draw()};
 $('zoomIn').onclick=()=>harbor.zoom(1.15);
 $('zoomOut').onclick=()=>harbor.zoom(1/1.15);
-$('reset').onclick=harbor.reset;
+$('reset').onclick=()=>{harbor.reset();pressed($('follow'),false)};
+$('follow').onclick=()=>{
+  const value=$('follow').getAttribute('aria-pressed')!=='true';
+  $('detail').hidden=true;
+  pressed($('follow'),value);harbor.follow(value);
+};
+let resumeAfterPortrait=false;
+$('portrait').addEventListener('click',()=>{
+  resumeAfterPortrait=running;
+  if(running)setPlaying(false);
+});
+$('profile').addEventListener('close',()=>{
+  if(resumeAfterPortrait&&journey&&!motion.matches)setPlaying(true);
+  resumeAfterPortrait=false;
+});
+const viewer=document.querySelector('.viewer');
+function theater(on){
+  viewer.classList.toggle('theater',on);
+  document.body.classList.toggle('expanded',on);
+  pressed($('expand'),on);
+  $('expand').setAttribute('aria-label',on?t('退出全屏','Exit full screen'):t('展开画面','Expand view'));
+  $('expand').title=$('expand').getAttribute('aria-label');
+  for(const el of document.querySelectorAll('header,.hero,.intro,aside,#session>:not(.layout),footer'))el.inert=on;
+  $('expand').focus({preventScroll:true});
+}
+$('expand').onclick=()=>theater(!viewer.classList.contains('theater'));
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&viewer.classList.contains('theater'))theater(false)});
+
 $('detail').onclick=()=>{$('detail').hidden=true};
 $('map').onkeydown=e=>{
   if(['ArrowLeft','ArrowRight'].includes(e.key)){e.preventDefault();harbor.rotate(e.key==='ArrowLeft'?-.13:.13)}

@@ -1,3 +1,4 @@
+import {paintCat} from '../town/tabby.mjs';
 // Orthographic 3D projection in grid units. Composite opaque parts are drawn back to front.
 // Canvas paths keep the room usable on browsers without a WebGL context.
 import {stands,dock} from './memory.mjs';
@@ -177,42 +178,10 @@ export function createScene(canvas) {
     if(id!==null) object(x,z,id);
   }
   function sam(x,z,phase,walking,dx,dz) {
-    const sway=walking?Math.sin(phase):0;
-    const [cx,cy]=project(x,.035,z), S=size*1.04;
+    const [cx,cy]=project(x,.035,z);
     halo(x,.04,z,.86,'#010915e3',k);
-    g.save();g.translate(cx,cy);g.scale(S,S);
-    const turn=(dx*c-dz*s)*.14;
-    const plate=(x,y,a,b,r,fill,stroke)=>{
-      g.beginPath();g.roundRect(x,y,a,b,r);paint(fill,stroke,.016);
-    };
-    const coat=(x,y,a,b)=>grad(x,y,x+a*.55,y+b,'#ffffff','#eefaff','#91bacb','#466979');
-    for(const sign of [-1,1]){
-      const shift=sign*sway;
-      plate(sign*.17-.098,-.51,.20,.37,.08,'#284656');
-      plate(sign*.17-.152+shift*.12,-.26-Math.max(shift,0)*.11,.30,.24,.095,coat(0,-.28,0,.3),'#63889a');
-      plate(sign*.17-.14+shift*.12,-.07-Math.max(shift,0)*.11,.28,.05,.02,'#112839');
-    }
-    g.translate(0,-Math.abs(sway)*.045);
-    plate(-.32,-.99,.64,.72,.23,coat(-.3,-.9,.5,.6),'#aacbd5');
-    plate(-.22+turn*.6,-.66,.44,.22,.08,'#143342','#608ea7');
-    plate(-.12+turn*.7,-.586,.24,.055,.02,'#76fff3');
-    for(const sign of [-1,1]){
-      g.save();g.translate(sign*.33,-.78);g.rotate(-sign*.21+sway*.32);
-      plate(-.11,0,.22,.48,.11,coat(-.12,.02,.25,.31),'#7da0b4');
-      plate(-.10,.32,.2,.13,.055,'#305064');g.restore();
-    }
-    g.translate(turn*.25,0);
-    plate(-.029,-1.95,.058,.35,.03,'#a4c7d6');
-    g.shadowColor=cyan;g.shadowBlur=12;
-    plate(-.077,-2.04,.154,.154,.077,cyan);g.shadowBlur=0;
-    plate(-.595,-1.43,1.19,.4,.16,'#6c90a4','#173949');
-    plate(-.53,-1.76,1.06,.94,.32,coat(-.5,-1.7,1,.94),'#b5e4f2');
-    plate(-.44+turn,-1.53,.88,.56,.209,grad(0,-1.54,0,-.94,'#42627b','#0c2433','#092336'),'#557689');
-    plate(-.32+turn,-1.48,.49,.035,.019,'#6894a8');
-    g.shadowColor=cyan;g.shadowBlur=8;
-    for(const sign of [-1,1])plate(sign*.19-.048+turn,-1.37,.104,.218,.05,'#8bffff');
-    g.beginPath();g.moveTo(-.078+turn,-1.139);g.quadraticCurveTo(turn,-1.06,.078+turn,-1.139);
-    paint(null,'#79fffa',.028);g.restore();
+    paintCat(g,cx,cy,size*2.05,walking?-(dx*c-dz*s)*.42:-.14,
+      walking?Math.sin(phase):0,walking?'walk':'greet');
   }
   function draw(state) {
     last=state;

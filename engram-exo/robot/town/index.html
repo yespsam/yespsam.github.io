@@ -7,29 +7,27 @@
 <title>sam 的潮汐镇 · RE:ME</title>
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../type.css">
-<link rel="stylesheet" href="town.css">
-<script type="module" src="town.mjs"></script>
+<link rel="stylesheet" href="town.css?v=reef1">
+<script type="module" src="town.mjs?v=reef1"></script>
 </head>
 <body>
 <header><nav>
   <a id="home" href="../../"><img src="../../mark.svg" alt="RE:ME" width="68" height="68"></a>
   <a id="back" href="../room/" data-en="Virtual room">虚拟房间</a>
+  <a href="#labs" data-en="Experiments">记忆实验</a>
   <a href="#past" data-en="100 days">百日记录</a>
   <a href="#proof" data-en="Evidence">凭据</a>
   <a id="lang" href="?lang=en">English</a>
 </nav></header>
 <main>
   <div class="hero">
-    <div><div class="eyebrow">RE:ME &nbsp; / &nbsp; SAM LAB &nbsp; / &nbsp; SYNTHETIC</div>
-      <h1><em>sam</em> <span data-en="Tidehaven">的潮汐镇</span></h1></div>
+    <div class="identity">
+      <button id="portrait" aria-haspopup="dialog" aria-label="查看小猫 sam" data-en-label="Meet sam the cat"><canvas width="150" height="150"></canvas></button>
+      <div><div class="eyebrow">RE:ME &nbsp; / &nbsp; TIDEHAVEN &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1><em>sam</em> <span data-en="Tidehaven">的潮汐镇</span></h1></div></div>
     <div class="tabs"><button id="a" data-en="Life A">生活 A</button><button id="b" data-en="Life B">生活 B</button></div>
   </div>
   <p class="intro" data-en="After 100 days in one room, sam moves to the coast. Watch four weeks of choices and errands reconstructed from cold archives.">在房间里住了 100 天后，sam 搬到了海边。这里回放的是两份冷读档案留下的四周生活。</p>
-  <div class="townLabs"><a id="conflictLink" href="conflict/" data-en="Two conflicting memories →">两份记忆相反，sam 信谁？ →</a>
-  <a id="retainLink" href="retain/" data-en="What survives five restarts? →">重启五次，sam 还记得吗？ →</a>
-  <a id="graftLink" href="graft/" data-en="Transfer just five memories →">只传五次经历，B 会怎么选？ →</a>
-  <a id="trustLink" href="trust/" data-en="Hand off experiences to a new sam →">把经历交给新 sam →</a>
-  <a id="twinsLink" href="twins/" data-en="Compare two mornings in the same town →">同一个镇，换份旧档会去哪儿？看双屏对照 →</a></div>
   <div id="loading" role="status" data-en="Checking the two archives and every day’s route…">正在核对房间、小镇档案和每天的路线…</div>
   <div id="session" hidden>
     <div class="layout">
@@ -37,7 +35,13 @@
         <div class="view">
           <canvas id="map" tabindex="0" aria-label="潮汐镇三维地图，拖动或按方向键旋转" data-en-label="3D town. Drag or use arrow keys to rotate."></canvas>
           <div class="hud"><strong id="clock"></strong><span id="state"></span></div>
-          <div id="hint" data-en="Drag to rotate · Tap a place">拖动旋转 · 点击地点</div>
+          <div class="lenses">
+            <button id="follow" aria-pressed="false" data-en="Follow sam">跟随 sam</button>
+            <button id="expand" aria-pressed="false" aria-label="展开画面" data-en-label="Expand view" title="全屏 / Full screen">
+              <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
+            </button>
+          </div>
+          <div id="hint" data-en="Drag to orbit · Tap a building">拖动旋转 · 点击建筑</div>
           <div class="tools">
             <button id="zoomOut" aria-label="缩小" data-en-label="Zoom out">−</button>
             <button id="reset" aria-label="复位" data-en-label="Reset">◎</button>
@@ -51,7 +55,7 @@
           <input type="range" id="seek" min="0" max="1000" step="1" value="0" aria-label="当天进度" data-en-label="Progress through day">
           <button id="speed">1×</button>
           <button id="trace" aria-pressed="true" data-en="Path">路线</button>
-          <button id="labels" aria-pressed="true" data-en="Names">地名</button>
+          <button id="labels" aria-pressed="false" data-en="Names">地名</button>
         </div>
       </section>
       <aside>
@@ -67,6 +71,14 @@
         </div>
       </aside>
     </div>
+    <section id="labs" class="more">
+      <h2 data-en="Memory experiments">记忆实验</h2>
+  <div class="townLabs"><a id="conflictLink" href="conflict/" data-en="Two conflicting memories →">两份记忆相反，sam 信谁？ →</a>
+  <a id="retainLink" href="retain/" data-en="What survives five restarts? →">重启五次，sam 还记得吗？ →</a>
+  <a id="graftLink" href="graft/" data-en="Transfer just five memories →">只传五次经历，B 会怎么选？ →</a>
+  <a id="trustLink" href="trust/" data-en="Hand off experiences to a new sam →">把经历交给新 sam →</a>
+  <a id="twinsLink" href="twins/" data-en="Compare two mornings in the same town →">同一个镇，换份旧档会去哪儿？看双屏对照 →</a></div>
+    </section>
     <article id="explain">
       <div class="section"><strong id="headline"></strong><span id="badge"></span></div>
       <p id="why"></p>
@@ -99,5 +111,16 @@
     <p data-en="sam follows fixed rules. This does not measure real emotions, human memory, identity or physical chip retention.">sam 遵循预设规则。这里没有测量真实情绪、人的记忆、身份延续或实体芯片的断电保存。</p>
   </footer>
 </main>
+<dialog id="profile" aria-labelledby="modelTitle">
+  <div class="profile-top"><h2 id="modelTitle" data-en="sam · Orange tabby">sam · 橘白猫</h2><form method="dialog"><button aria-label="关闭" data-en-label="Close">×</button></form></div>
+  <canvas id="turntable" width="800" height="760" tabindex="0" aria-label="拖动或按左右方向键旋转" data-en-label="Drag or press the arrow keys to rotate"></canvas>
+  <div id="looks">
+    <button value="greet" aria-pressed="true" data-en="Signature pose">招牌动作</button>
+    <button value="walk" aria-pressed="false" data-en="Walk">散步</button>
+    <button value="carry" aria-pressed="false" data-en="Delivery">送件</button>
+  </div>
+  <p data-en="Drag to rotate · Character preview only">拖动旋转 · 仅预览造型</p>
+</dialog>
+<script type="module" src="portrait.mjs"></script>
 </body>
 </html>

@@ -1,6 +1,6 @@
 import {digest} from '../../room/memory.mjs';
 import {openTown, plan, points, closure, home} from '../life.mjs';
-import {createHarbor} from '../harbor.mjs';
+import {createHarbor} from '../harbor.mjs?v=reef1';
 
 const pin='94d61bad595080ad43257871ea44b62b0b7ed9e549d5889399af10a419c264e5';
 const $=id=>document.getElementById(id);

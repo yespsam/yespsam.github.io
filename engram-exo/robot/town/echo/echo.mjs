@@ -43,6 +43,7 @@ if(en){
   document.documentElement.lang='en';document.title='sam · Four meetings · RE:ME';
   document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);
   document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.label));
+  $('live').href='../live/?lang=en';
   $('home').href='../../../en.html';$('town').href='../?lang=en#labs';text('lang','中文');
 }
 async function bytes(url){

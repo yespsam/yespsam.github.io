@@ -23,6 +23,11 @@ nav a{color:var(--muted)}
 h1{font:800 clamp(30px,3.2vw,43px)/1.22 var(--heading);margin:4px 0;letter-spacing:.025em}
 h1 em{font:600 1.18em/1 var(--instrument);letter-spacing:0;color:var(--aqua)}
 .tabs{padding:4px;gap:3px;background:#06101a;border:1px solid var(--line);border-radius:10px}
+#liveLink{padding:7px 15px;font-weight:600;white-space:nowrap}
+@media(max-width:620px){
+  .hero:has(#liveLink){flex-wrap:wrap}
+  #liveLink{padding:6px 12px;font-size:13px}
+}
 .tabs button{border-color:transparent;background:transparent;color:var(--muted);padding:8px 20px}
 .tabs [aria-pressed=true]{background:#13434c;color:var(--aqua)}
 .intro{color:#b2c8d8;font-size:15px;margin-bottom:18px}

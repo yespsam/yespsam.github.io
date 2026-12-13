@@ -19,9 +19,9 @@ nav a{color:var(--muted)}
 #lang{border:1px solid var(--line);border-radius:7px;padding:5px 12px;color:white}
 .hero,.section{justify-content:space-between}
 .hero{margin:25px 0 6px}
-.eyebrow,#week,.hud{color:var(--aqua);font:600 14px var(--instrument);letter-spacing:.13em}
-h1{font:800 clamp(30px,3.2vw,43px)/1.22 var(--heading);margin:4px 0;letter-spacing:.025em}
-h1 em{font:600 1.18em/1 var(--instrument);letter-spacing:0;color:var(--aqua)}
+.eyebrow,#week,.hud{color:var(--aqua);font:600 14px var(--instrument);}
+h1{font:600 clamp(30px,3.2vw,43px)/1.22 var(--heading);margin:4px 0;}
+h1 em{font:600 1.18em/1 var(--instrument);color:var(--aqua)}
 .tabs{padding:4px;gap:3px;background:#06101a;border:1px solid var(--line);border-radius:10px}
 #liveLink{padding:7px 15px;font-weight:600;white-space:nowrap}
 @media(max-width:620px){
@@ -39,7 +39,7 @@ h1 em{font:600 1.18em/1 var(--instrument);letter-spacing:0;color:var(--aqua)}
 canvas{position:absolute;inset:0;width:100%;height:100%;touch-action:pan-y;cursor:grab}
 canvas:active{cursor:grabbing}
 .hud,#hint,.tools,#detail{position:absolute}
-.hud{inset:14px auto auto 15px;pointer-events:none;font:14px var(--digits);letter-spacing:.03em;gap:7px}
+.hud{inset:14px auto auto 15px;pointer-events:none;font:14px var(--digits);gap:7px}
 .hud>*{padding:6px 11px;background:#061421cf;border:1px solid #55809c66;border-radius:7px}
 #state{font:13px/1.35 system-ui,sans-serif;color:white}
 #hint{bottom:18px;left:16px;font-size:13px;pointer-events:none;color:#d2eaf8;text-shadow:0 1px 3px #01121a}
@@ -50,7 +50,7 @@ canvas:active{cursor:grabbing}
 input{accent-color:var(--aqua);cursor:pointer}
 input[type=range]{flex:1;min-width:36px;height:34px}
 .player button{min-height:40px;font-size:14px}
-#play{background:var(--aqua);color:#052831;border:none;font-weight:650;min-width:95px}
+#play{background:var(--aqua);color:#052831;border:none;font-weight:600;min-width:95px}
 #speed{font:16px var(--digits);min-width:50px}
 aside{padding:18px 19px 12px;display:flex;flex-direction:column}
 #date,#clock,#lit,#oldDay,code,.stamp{font:14px var(--digits)}
@@ -58,7 +58,7 @@ aside{padding:18px 19px 12px;display:flex;flex-direction:column}
 #clock{font-size:16px}
 .date{margin:9px 0}
 .date button{font:22px var(--instrument);padding:0;width:37px}
-h2{font-size:20px;letter-spacing:.02em}
+h2{font-size:20px;}
 #calendar{display:grid;grid-template-columns:repeat(7,1fr);gap:4px;border-bottom:1px solid var(--line);padding-bottom:15px;margin-bottom:13px}
 #calendar button{font:15px var(--digits);padding:4px;min-height:32px;position:relative;border-radius:6px}
 #calendar button:nth-child(7n){color:var(--warm)}
@@ -131,7 +131,7 @@ nav{gap:11px;font-size:12px}
 .tabs{padding:2px}
 .tabs button{padding:4px 8px;min-height:32px}
 h1{font-size:23px}
-.eyebrow{font-size:10px;letter-spacing:.09em}
+.eyebrow{font-size:10px;}
 .player{padding:7px;gap:4px}
 .player button{padding:6px 7px;font-size:12px;min-height:36px}
 #play{min-width:55px}
@@ -191,7 +191,7 @@ h1{font-size:21px}.eyebrow{font-size:9px}
   .intro{font-size:13px}
   .journal{min-height:58px}
   .hero{margin-top:13px}
-  .eyebrow{letter-spacing:.035em}
+  .eyebrow{}
 }
 @media(max-width:449px){nav a[href="#past"]{display:none}}
 @media(max-width:370px){nav{gap:7px} .eyebrow{font-size:8px}}
@@ -214,7 +214,7 @@ h1{font-size:21px}.eyebrow{font-size:9px}
 body:has(dialog[open]){overflow:hidden}
 @media(max-width:580px){
   #portrait{width:44px;height:44px;border-radius:10px}
-  .identity{gap:8px}.identity .eyebrow{letter-spacing:0;font-size:8px}
+  .identity{gap:8px}.identity .eyebrow{font-size:8px}
 }
 @media(max-width:390px){.identity .eyebrow{font-size:7px} .identity h1{font-size:20px}}
 @media(max-width:340px){.identity .eyebrow{display:none}.identity h1{font-size:18px}}

@@ -20,7 +20,7 @@ const order=()=>mode==='swap'?'AB':'BA';
 const support=row=>row.supports===null?'':order()[row.supports];
 if(en){
   document.documentElement.lang='en';
-  document.title='Two conflicting reports · sam · RE:ME';
+  document.title='Two conflicting reports · Sam · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   for(const n of document.querySelectorAll('[data-label]'))n.setAttribute('aria-label',n.dataset.label);
   $('town').href='../?lang=en';$('retain').href='../retain/?lang=en';$('home').href='../../../en.html';set('lang','中文');
@@ -52,7 +52,7 @@ function show(){
     const pos=order().indexOf(name),[kept,mood]=row.accounts[pos];
     const quote=kept?t('“准时还了”','“On time”'):t('“还晚了”','“Late”');
     const label=mood?t('愉快','Pleasant'):t('不愉快','Unpleasant');
-    $(name.toLowerCase()+'Claim').replaceChildren(el('b','sam '+name),el('strong',quote),
+    $(name.toLowerCase()+'Claim').replaceChildren(el('b','Sam '+name),el('strong',quote),
       el('small',t('感受标记 · ','Feeling · ')+label));
   }
   set('order',t('读入顺序 · ','Read order · ')+order().split('').join(' → '));
@@ -65,7 +65,7 @@ function show(){
     $(id).classList.toggle('timed',Number.isInteger(row.times[i]));
   });
   set('finding',finding(row.finding));
-  set('supports',who?t('与 sam '+who+' 相符','Matches sam '+who):t('不选边','No side taken'));
+  set('supports',who?t('与 Sam '+who+' 相符','Matches Sam '+who):t('不选边','No side taken'));
   $('supports').dataset.sam=who;
   const explanations={
     absent:t('这一次借还没有可用的时间记录。','No usable timestamps for this visit.'),

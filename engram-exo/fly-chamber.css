@@ -15,7 +15,7 @@
 .has-world .chamber-poster,.planar .chamber-poster { visibility:hidden }
 .scene-tag,.camera-tools,.lens-tools,.port-label,.scene-fallback { position:absolute; z-index:1 }
 .scene-tag,.port-label,.scene-fallback { pointer-events:none }
-.scene-tag { top:1.25rem; left:1.3rem; display:flex; align-items:center; gap:.6rem; color:#d2edf1; font-size:.84rem; letter-spacing:.045em }
+.scene-tag { top:1.25rem; left:1.3rem; display:flex; align-items:center; gap:.6rem; color:#d2edf1; font-size:.84rem;  }
 .scene-tag span { color:#6690a6 }
 .scene-fallback { bottom:0; width:100%; text-align:center; padding:.45rem .85rem; font-size:.8rem; color:#cadde7; background:#08121be6 }
 .port-label { color:#8ff7ff; border-left:2px solid; padding:.1rem .4rem; background:#061224dd; font:600 1rem/1.45 var(--instrument); transform:translate(12px,-140%) }
@@ -36,19 +36,19 @@
 #fly-chamber .camera-tools button[aria-pressed=true] { background:#143e4a; color:#82ebff }
 #fly-chamber [data-lens=in],#fly-chamber [data-lens=out] { font-size:1.12rem }
 .telemetry { grid-area:meters; border-left:1px solid var(--rule); display:flex; flex-direction:column; justify-content:space-evenly; gap:.7rem; padding:1.1rem 1.35rem; background:linear-gradient(#0a1925,#07101b) }
-.slice-view h3 { font:530 .95rem/1.45 var(--sans); letter-spacing:.06em; margin:0 0 .5rem }
+.slice-view h3 { font:530 .95rem/1.45 var(--sans);  margin:0 0 .5rem }
 #dish-slice { width:100%; height:auto; display:block; aspect-ratio:1; max-width:14rem; margin:auto }
 .readings { margin:0; font-size:.86rem; color:#a5bbc7 }
 .readings>div { display:flex; justify-content:space-between; align-items:center; gap:.45rem; padding:.55rem 0; border-top:1px solid var(--rule) }
 .readings dd { margin:0; color:#f2fcff; white-space:nowrap }
-.readings dt { letter-spacing:.05em }
+.readings dt {  }
 .readings dd span { font:400 .96rem var(--digits); color:#8aa3b3 }
 .readings #current-side { font:600 1.14rem/1.22 var(--instrument); color:var(--accent) }
 .readings #current-side[data-side="0"] { color:#ffbf84 }
 .readings #current-side[data-side="1"] { color:var(--ink) }
 .chamber-transport,.chamber-options,.chamber-caption { display:flex; align-items:center; border-top:1px solid var(--rule); padding:.65rem 1.3rem; gap:1.25rem }
 .chamber-transport { grid-area:transport; background:#08141e }
-#fly-chamber .scene-play { min-width:5rem; font-weight:650; color:#041321; background:var(--accent); border:0; font-size:.94rem }
+#fly-chamber .scene-play { min-width:5rem; font-weight:600; color:#041321; background:var(--accent); border:0; font-size:.94rem }
 #fly-chamber .scene-play:hover { background:#b3f6ff; color:#041321 }
 .fly-clock { display:flex; align-items:center; gap:1.1rem; flex:1; min-width:0 }
 .fly-clock output { white-space:nowrap; color:var(--accent); text-align:right; min-width:4rem }

@@ -69,7 +69,7 @@ export function dishSlice(canvas, data) {
     }
     for(const [px,label,color] of ports) {
       circle(px,0,.123,"#09121fde",color,.012);
-      ctx.fillStyle=color; ctx.textAlign="center";ctx.font="600 .18px Rajdhani, sans-serif";
+      ctx.fillStyle=color; ctx.textAlign="center";ctx.font="600 .18px 'Noto Sans SC', sans-serif";
       ctx.fillText(label,px,.058);
     }
     ctx.restore();

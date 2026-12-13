@@ -40,7 +40,7 @@ let draw,receipt,summary,bank;
 const cache=new Map();
 
 if(en){
-  document.documentElement.lang='en';document.title='sam · Four meetings · RE:ME';
+  document.documentElement.lang='en';document.title='Sam · Four meetings · RE:ME';
   document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);
   document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.label));
   $('live').href='../live/?lang=en';

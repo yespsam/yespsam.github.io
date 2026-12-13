@@ -13,7 +13,7 @@ const people=t(['米拉','阿洛','诺瓦'],['Mira','Arlo','Nova']);
 const objects=t(['杯子','台灯','盆栽','书本'],['Cup','Lamp','Plant','Book']);
 const names=x=>people[x]??t('不选','No choice');
 if(en){
-  document.documentElement.lang='en';document.title='sam · Records after five cold reads · RE:ME';
+  document.documentElement.lang='en';document.title='Sam · Records after five cold reads · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   for(const n of document.querySelectorAll('[data-label]'))n.setAttribute('aria-label',n.dataset.label);
   $('conflictLink').href='../conflict/?lang=en';

@@ -1,25 +1,16 @@
-/* Local type only. OFL notices are distributed in fonts/. */
+/* A single locally hosted variable face for Han characters, Latin and numerals.
+   SIL Open Font License in fonts/NotoSansSC-OFL.txt. */
 @font-face {
-  font-family: Rajdhani;
-  font-weight: 600;
+  font-family: "Noto Sans SC";
+  font-style: normal;
+  font-weight: 100 900;
   font-display: swap;
-  src: url("./fonts/rajdhani-latin-600.woff2") format("woff2");
-}
-@font-face {
-  font-family: "Lab Han";
-  font-weight: 800;
-  font-display: swap;
-  src: url("./fonts/noto-sc-headings.ttf") format("truetype");
-}
-@font-face {
-  font-family: "Share Tech Mono";
-  font-weight: 400;
-  font-display: swap;
-  src: url("./fonts/share-tech-mono-latin-400.woff2") format("woff2");
+  src: url("./fonts/noto-sans-sc.woff2") format("woff2");
 }
 :root {
-  --digits: "Share Tech Mono", ui-monospace, monospace;
-  --instrument: Rajdhani, "Arial Narrow", ui-monospace, monospace;
-  --heading: "Lab Han", "Hiragino Sans GB", "Microsoft YaHei", sans-serif;
-  font-variant-numeric: tabular-nums;
+  --sans: "Noto Sans SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+  --heading: var(--sans);
+  --digits: var(--sans);
+  --mono: var(--sans);
+  --instrument: var(--sans);
 }

@@ -4,28 +4,35 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
   <meta name="theme-color" content="#030409">
-  <title>sam · 机器人回放 · RE:ME</title>
+  <title>Sam · 机器人回放 · RE:ME</title>
   <link rel="icon" href="../mark.svg?v=reme">
   <link rel="stylesheet" href="../type.css">
   <link rel="stylesheet" href="robot.css?v=tabby">
   <script type="module" src="app.mjs?v=live1"></script>
   <script type="module" src="cat-replay.mjs"></script>
+<link rel="stylesheet" href="../company.css">
+<script defer src="../robot/navigation.js"></script>
 </head>
-<body>
-<header><div class="wrap bar">
-  <a class="brand" href="../" id="brand"><img src="../mark.svg?v=reme" width="68" height="68" alt="RE:ME"></a>
-  <div class="links"><button type="button" id="language" lang="en">English</button><a id="home" href="../" data-en="← Overview">← 项目总览</a></div>
-</div></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="brand" href="../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../lab.html" data-en="Lab" data-english-url="../lab-en.html">实验室</a>
+    <a href="../research.html" data-en="Research" data-english-url="../research-en.html">研究进展</a>
+    <button type="button" id="language" lang="en">English</button>
+  </div>
+</header>
 <main class="wrap">
+  <nav class="local-links"><a id="home" href="../" data-en="← Overview">← 项目总览</a></nav>
   <section class="intro">
     <div>
-      <h1><span class="sam-name">sam</span><span data-en="Robot replay">机器人回放</span></h1>
-      <p data-en="sam moves only when the archived signal matches the button choice.">档案里的信号方向与本人确认一致，sam 才会走。</p>
+      <h1><span class="sam-name">Sam</span><span data-en="Robot replay">机器人回放</span></h1>
+      <p data-en="Sam moves only when the archived signal matches the button choice.">档案里的信号方向与本人确认一致，Sam 才会走。</p>
       <a class="sam-link" id="liveLink" href="town/live/" data-en="● View the live simulation ↗">● 查看小镇实时模拟 ↗</a>
       <span aria-hidden="true">　</span>
       <a class="sam-link" id="townLink" href="town/?day=1" data-en="Tidehaven archive ↗">小镇回放 ↗</a>
       <span aria-hidden="true">　</span>
-      <a class="sam-link" id="roomLink" href="room/" data-en="Visit sam’s room ↗">进入 sam 的虚拟房间 ↗</a>
+      <a class="sam-link" id="roomLink" href="room/" data-en="Visit Sam’s room ↗">进入 Sam 的虚拟房间 ↗</a>
       <span aria-hidden="true">　</span>
       <a class="sam-link" href="#sam-storage" data-en="Inspect storage tests ↓">查看断电与备份测试 ↓</a>
     </div>
@@ -61,7 +68,7 @@
     <section class="viewer panel">
       <div id="stage" class="stage" data-mode="idle">
         <div class="grid"></div>
-        <div class="hud"><span><i></i> RE:ME / sam</span><span id="counter">— / —</span></div>
+        <div class="hud"><span><i></i> RE:ME / Sam</span><span id="counter">— / —</span></div>
         <div class="readout" aria-live="polite">
           <h2 id="word" data-en="Verifying…">正在核验</h2>
           <div id="decision"></div>
@@ -75,7 +82,7 @@
           <div class="base"></div>
           <div id="walker">
             <div class="shadow"></div>
-            <canvas id="robot" width="292" height="310" aria-label="sam"></canvas>
+            <canvas id="robot" width="292" height="310" aria-label="Sam"></canvas>
           </div>
         </div>
         <span class="caption" id="caption" data-en="Checking the cold archive…">读取并核对冷归档…</span>
@@ -144,7 +151,7 @@
   </section>
   <section id="sam-storage" class="panel sam-panel" aria-labelledby="sam-title">
     <div class="audit-title">
-      <h2 id="sam-title" data-en="sam · Storage checks">sam · 存档可靠性</h2>
+      <h2 id="sam-title" data-en="Sam · Storage checks">Sam · 存档可靠性</h2>
       <span data-en="Pending user review">待用户确认</span>
     </div>
     <p id="sam-status" role="status" data-en="Checking the run log…">正在核对原始记录…</p>
@@ -182,5 +189,6 @@
     <a href="https://github.com/yespsam/engram-exo/blob/main/docs/ROBOT_ARCHIVE_CASES.md" data-en="How to verify ↗">查看复现方法 ↗</a>
   </footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

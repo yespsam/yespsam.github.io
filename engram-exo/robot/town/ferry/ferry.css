@@ -20,8 +20,8 @@ nav a{color:var(--secondary)}
 #lang{padding:4px 12px;border:1px solid var(--line);border-radius:8px;color:var(--ink)}
 .intro,.section,.rule,.decision{justify-content:space-between}
 .intro{margin:28px 0 7px}
-.tag,.labels{font:600 14px var(--instrument);letter-spacing:.13em;color:var(--mint)}
-h1,h2,h3{font:800 clamp(28px,3vw,39px)/1.28 var(--heading);letter-spacing:.025em}
+.tag,.labels{font:600 14px var(--instrument);color:var(--mint)}
+h1,h2,h3{font:600 clamp(28px,3vw,39px)/1.28 var(--heading);}
 h1{margin-top:6px}
 h2{font-size:21px}
 h3{font-size:16px}
@@ -35,7 +35,7 @@ p,#comparison,.steps{color:var(--secondary)}
 .scene{display:flex;flex-direction:column}
 #bay{position:relative;overflow:hidden;flex:1;background:#279bb4;min-height:0;aspect-ratio:1440/820}
 canvas{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
-.labels{position:absolute;bottom:4%;left:4%;right:4%;display:flex;justify-content:space-between;letter-spacing:.04em}
+.labels{position:absolute;bottom:4%;left:4%;right:4%;display:flex;justify-content:space-between;}
 .labels span{background:#092036ea;color:#b7eaff;padding:5px 16px;border-radius:6px;border:1px solid #fff4}
 .labels span+span{color:var(--orange)}
 .decision{padding:17px 22px 12px;flex-wrap:wrap;gap:5px}

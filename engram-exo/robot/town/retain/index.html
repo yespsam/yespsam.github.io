@@ -3,25 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06101a">
-<title>sam · 五次重启后的冷片记录 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam · 五次重启后的冷片记录 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="../town.css">
 <link rel="stylesheet" href="retain.css">
 <script type="module" src="retain.mjs"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
-  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
-  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
-  <a id="graft" href="../graft/" data-en="Transfer">片段交接</a>
-  <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_RETENTION_RESULTS.md" data-en="Report ↗">报告 ↗</a>
-  <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="town" href="../" data-en="Tidehaven">潮汐镇</a><a id="graft" href="../graft/" data-en="Transfer">片段交接</a><a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_RETENTION_RESULTS.md" data-en="Report ↗">报告 ↗</a></nav>
   <div class="hero">
-    <div><div class="eyebrow">SAM LAB &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; SYNTHETIC</div>
+    <div><div class="eyebrow">Sam Lab &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; SYNTHETIC</div>
       <h1 data-en="Which records remain after five cold reads?">五次重启后，冷片里还保留哪些记录？</h1></div>
     <div class="tabs" id="batch">
       <button value="i" data-en="Mira · Book">米拉还书</button>
@@ -87,5 +91,6 @@
     <p data-en="Synthetic software test. Each scene illustrates one verified image. Simulated time and data retention are model assumptions. No human memories or emotions were measured. Awaiting user review.">合成数据上的软件检查。场景只示意冷片中的记录。模拟时间和断电保留由模型设定，未测量人的记忆或感受。待用户确认。</p>
   </footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

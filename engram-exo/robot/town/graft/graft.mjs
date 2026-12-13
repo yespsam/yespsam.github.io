@@ -27,7 +27,7 @@ const notices={
 
 if(en){
   document.documentElement.lang='en';
-  document.title='sam · Selective transfer · RE:ME';
+  document.title='Sam · Selective transfer · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   $('home').href='../../../en.html';
   $('town').href='../?lang=en';

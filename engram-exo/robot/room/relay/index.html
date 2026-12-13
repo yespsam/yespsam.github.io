@@ -3,23 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#060c12">
-<title>sam · 跨日接力寻物 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam · 跨日接力寻物 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="../room.css">
 <link rel="stylesheet" href="relay.css">
 <script type="module" src="relay.mjs"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav class="wrap">
-<a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="65" height="65"></a>
-<div class="navlinks"><a id="back" href="../" data-en="Virtual room">虚拟房间</a>
-<a id="lang" href="?lang=en">English</a></div></nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main class="wrap">
+  <nav class="local-links"><a id="back" href="../" data-en="Virtual room">虚拟房间</a></nav>
   <div class="title">
-    <div><div class="kicker">RE:ME &nbsp; / &nbsp; SAM LAB &nbsp; / &nbsp; SYNTHETIC</div>
-      <h1><em>sam</em> <span data-en="Three-day relay">跨日接力寻物</span></h1>
+    <div><div class="kicker">RE:ME &nbsp; / &nbsp; Sam Lab &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1><em>Sam</em> <span data-en="Three-day relay">跨日接力寻物</span></h1>
     </div>
     <div class="batch" role="group" aria-label="批次" data-en-label="Batch">
       <button id="i" data-en="Initial">初测</button><button id="r" data-en="Replication">独立复验</button>
@@ -30,7 +37,7 @@
     <section class="viewer">
       <div class="view">
         <canvas id="room" tabindex="0" aria-label="三维房间，可左右拖动或用方向键旋转" data-en-label="3D room. Drag sideways or use arrow keys to rotate."></canvas>
-        <div class="hud"><span><i></i><b id="mode">SAM</b></span><span id="pos">X — &nbsp; Z —</span></div>
+        <div class="hud"><span><i></i><b id="mode">Sam</b></span><span id="pos">X — &nbsp; Z —</span></div>
         <div id="message" role="status" data-en="Checking the cold image…">正在核对冷读档案…</div>
         <div class="viewtools"><button id="less" aria-label="缩小" data-en-label="Zoom out">−</button>
           <button id="reset" aria-label="复位视角" data-en-label="Reset camera">◎</button><button id="more" aria-label="放大" data-en-label="Zoom in">+</button>
@@ -48,7 +55,7 @@
     </section>
     <aside>
       <div class="caption" data-en="New instance">新实例</div>
-      <div class="modes"><button id="slot0">sam / 0</button><button id="slot1">sam / 1</button></div>
+      <div class="modes"><button id="slot0">Sam / 0</button><button id="slot1">Sam / 1</button></div>
       <label for="archive" data-en="Cold image">交给它的档案</label>
       <select id="archive">
         <option value="own" data-en="Own archive">自己档</option>
@@ -81,5 +88,6 @@
   </details>
   <footer><span data-en="Software simulation · Synthetic data">软件模拟 · 合成数据</span><span data-en="Awaiting user confirmation">待用户确认</span></footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

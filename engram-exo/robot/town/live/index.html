@@ -3,25 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06101a">
+<meta name="theme-color" content="#030409">
 <title>小镇实时模拟 · 潮汐镇 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="../town.css?v=reef1">
 <link rel="stylesheet" href="live.css">
 <script type="module" src="live.mjs?v=simulation2"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
- <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="64" height="64"></a>
- <a id="echo" href="../echo/?day=7" data-en="Affect records">感受记录</a>
- <a id="archive" href="../?day=1" data-en="Replays">历史回放</a>
- <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="echo" href="../echo/?day=7" data-en="Affect records">感受记录</a><a id="archive" href="../?day=1" data-en="Replays">历史回放</a></nav>
   <div class="hero">
     <div><div class="eyebrow">RE:ME &nbsp; / &nbsp; TIDEHAVEN &nbsp; · &nbsp; SYNTHETIC</div>
-      <h1><em>sam</em> <span data-en="in Tidehaven">的潮汐镇</span></h1>
+      <h1><em>Sam</em> <span data-en="in Tidehaven">的潮汐镇</span></h1>
     </div>
     <div class="signal"><strong id="status" role="status" data-en="Connecting">连接中</strong><span id="stamp"></span></div>
   </div>
@@ -36,7 +41,7 @@
           <canvas id="map" tabindex="0" aria-label="实时模拟小镇，拖动或用左右方向键旋转" data-label="Simulated town. Drag or use arrow keys to orbit."></canvas>
           <div class="hud"><strong id="clock"></strong><span id="count"></span></div>
           <div class="lenses">
-            <button id="follow" aria-pressed="false" data-en="Follow sam">跟随 sam</button>
+            <button id="follow" aria-pressed="false" data-en="Follow Sam">跟随 Sam</button>
             <button id="expand" aria-label="全屏切换" data-label="Toggle fullscreen" aria-pressed="false">⛶</button>
           </div>
           <div id="hint" data-en="Drag to orbit · Tap a building">拖动旋转 · 点击建筑</div>
@@ -56,7 +61,7 @@
         </div>
       </section>
       <aside>
-        <div class="section"><h2 data-en="Who will sam visit?">这次找谁？</h2><span id="policy"></span></div>
+        <div class="section"><h2 data-en="Who will Sam visit?">这次找谁？</h2><span id="policy"></span></div>
         <div id="decision"></div>
         <p id="whyNow"></p>
         <div id="options"></div>
@@ -77,7 +82,7 @@
     <details>
       <summary data-en="How the simulation runs">实时模拟怎么运行，合成读数怎样影响选择？</summary>
       <p data-en="A server task saves a new appointment every minute. The browser draws the journey between stops from the server clock. The outcome appears only after the next save. Delayed tasks catch up from the previous checkpoint.">服务器每分钟保存一次新安排。浏览器按服务器时间画出途中位置，只有下一次存档后才显示见面结果。后台延迟时，从最近的进度补算。</p>
-      <p data-en="For this item, sam looks up the latest meeting with each person among the last 48. On time adds 1, late subtracts 1. A pleasant or unpleasant label adds or subtracts 2, or 3 with high activation. Unknown valence adds nothing. Ties follow the same shuffled order. A quarter of offers use exploration instead.">程序在最近 48 条记录里查找每个人上次归还这件物品的记录。按时加 1，迟到减 1。读数为愉快加 2，不愉快减 2，高激活时改为加减 3。愉快度未知就不加分。同分用同一随机顺序，每次另有四分之一的机会自由探索。</p>
+      <p data-en="For this item, Sam looks up the latest meeting with each person among the last 48. On time adds 1, late subtracts 1. A pleasant or unpleasant label adds or subtracts 2, or 3 with high activation. Unknown valence adds nothing. Ties follow the same shuffled order. A quarter of offers use exploration instead.">程序在最近 48 条记录里查找每个人上次归还这件物品的记录。按时加 1，迟到减 1。读数为愉快加 2，不愉快减 2，高激活时改为加减 3。愉快度未知就不加分。同分用同一随机顺序，每次另有四分之一的机会自由探索。</p>
       <p data-en="The meeting log shows the original synthetic reports. Decisions use readings retrieved from two shared vectors, so they can differ. This live world runs separately from the sealed studies. It does not establish real emotions, human memory transfer or personal identity.">相遇记录显示当时的合成报告，做选择时用的是从两组共享向量得到的读数，两者可能不同。实时模拟独立于已封存的实验，不计入实验评分，也不证明真实情绪、人类记忆传输或身份延续。</p>
       <p id="receipt"></p><code id="hash"></code>
       <div class="links"><a href="https://engram-exo-ledger.netlify.app/api/sam/live" data-en="Current server snapshot ↗">当前服务器记录 ↗</a><a href="../#labs" id="labs" data-en="Sealed experiments →">已封存的实验 →</a></div>
@@ -97,5 +102,6 @@
   </section>
   <div class="links footer"><a id="back" href="../?day=1" data-en="Watch the 28-day archive →">查看 28 天历史回放 →</a></div>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

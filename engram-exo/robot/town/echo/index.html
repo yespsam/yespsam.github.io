@@ -3,22 +3,26 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#091522">
-<title>sam 的四次约定 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam 的四次约定 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="echo.css">
 <script type="module" src="echo.mjs?v=live1"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
-  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="62" height="62"></a>
-  <a id="live" href="../live/" data-en="Live">直播</a>
-  <a id="town" href="../#labs" data-en="← Tidehaven">← 潮汐镇</a>
-  <a href="#results" data-en="Results">实验结果</a>
-  <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="live" href="../live/" data-en="Live simulation">实时模拟</a><a id="town" href="../#labs" data-en="← Tidehaven">← 潮汐镇</a><a href="#results" data-en="Results">实验结果</a></nav>
   <div class="head">
     <div><div class="tag">TIDEHAVEN &nbsp; / &nbsp; ECHO &nbsp; · &nbsp; SYNTHETIC</div>
     <h1 data-en="Four meetings and their synthetic labels">四次约定与合成感受记录</h1></div>
@@ -71,10 +75,11 @@
       <summary data-en="How this works & cold-read evidence">实验方法与冷读凭据</summary>
       <p id="proof"></p><code id="sha"></code>
       <p data-en="Person, item, outcome and a presence bit are stored per day. A combines date, person and item to learn two shared vectors. B reads only a verified image. It never sees the original feeling labels. Missing and ambiguous records are withheld by explicit rules.">人物、物品、是否按时、有没有感受记录都按天保存。A 用日期、人物和物品作线索，把愉快度和激活度分别累加到两个共享向量中。B 只读核验过的冷片，看不到逐日感受原表。记录缺失和日期不明时，程序按预设规则保留未知。</p>
-      <p data-en="The browser verifies each image and reproduces B’s replies. Counts come from separate scoring after sealing. The room, symbols and four names illustrate synthetic labels. This is software with simulated power loss. It tests neither human memory nor subjective experience.">页面逐片核验，重算并核对 B 的全部回答。统计来自封存后的独立评分。房间、图标和四个感受词用于解释合成标签。断电保留由软件设定。本轮不检验人类记忆，也不能说明 sam 有主观感受。</p>
+      <p data-en="The browser verifies each image and reproduces B’s replies. Counts come from separate scoring after sealing. The room, symbols and four names illustrate synthetic labels. This is software with simulated power loss. It tests neither human memory nor subjective experience.">页面逐片核验，重算并核对 B 的全部回答。统计来自封存后的独立评分。房间、图标和四个感受词用于解释合成标签。断电保留由软件设定。本轮不检验人类记忆，也不能说明 Sam 有主观感受。</p>
       <a href="log/receipt.json" data-en="Cold-read receipt ↗">冷读回执 ↗</a> &nbsp; <a href="summary.json" data-en="Score summary ↗">评分汇总 ↗</a>
     </details>
   </div>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

@@ -17,7 +17,7 @@ const text=(id,str)=>{$(id).textContent=str};
 const pad=x=>String(x).padStart(2,'0');
 const mark=(el,v)=>el.setAttribute('aria-pressed',String(v));
 if(en){
-  document.documentElement.lang='en'; document.title='sam · Tidehaven comparison · RE:ME';
+  document.documentElement.lang='en'; document.title='Sam · Tidehaven comparison · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
   $('trustLink').href='../trust/?lang=en';

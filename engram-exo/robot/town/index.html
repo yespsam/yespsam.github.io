@@ -3,31 +3,34 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#07121c">
-<title>sam 的潮汐镇 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam 的潮汐镇 · RE:ME</title>
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../type.css">
 <link rel="stylesheet" href="town.css?v=live1">
 <script type="module" src="town.mjs?v=archive1"></script>
+<link rel="stylesheet" href="../../company.css">
+<script defer src="../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
-  <a id="home" href="../../"><img src="../../mark.svg" alt="RE:ME" width="68" height="68"></a>
-  <a id="back" href="../room/" data-en="Virtual room">虚拟房间</a>
-  <a href="#labs" data-en="Experiments">对照实验</a>
-  <a href="#past" data-en="100 days">百日记录</a>
-  <a href="#proof" data-en="Evidence">凭据</a>
-  <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../lab.html" data-en="Lab" data-english-url="../../lab-en.html">实验室</a>
+    <a href="../../research.html" data-en="Research" data-english-url="../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="back" href="../room/" data-en="Virtual room">虚拟房间</a><a href="#labs" data-en="Experiments">对照实验</a><a href="#past" data-en="100 days">百日记录</a><a href="#proof" data-en="Evidence">凭据</a></nav>
   <div class="hero">
     <div class="identity">
-      <button id="portrait" aria-haspopup="dialog" aria-label="查看小猫 sam" data-en-label="Meet sam the cat"><canvas width="150" height="150"></canvas></button>
+      <button id="portrait" aria-haspopup="dialog" aria-label="查看小猫 Sam" data-en-label="Meet Sam the cat"><canvas width="150" height="150"></canvas></button>
       <div><div class="eyebrow">RE:ME &nbsp; / &nbsp; TIDEHAVEN &nbsp; / &nbsp; SYNTHETIC</div>
-      <h1><em>sam</em> <span data-en="Tidehaven">的潮汐镇</span></h1></div></div>
+      <h1><em>Sam</em> <span data-en="Tidehaven">的潮汐镇</span></h1></div></div>
     <div class="tabs"><a id="liveLink" href="live/" data-en="● Simulation">● 实时模拟</a><button id="a" data-en="Life A">生活 A</button><button id="b" data-en="Life B">生活 B</button></div>
   </div>
-  <p class="intro" data-en="After 100 days in one room, sam moves to the coast. Watch four weeks of choices and errands reconstructed from cold archives.">在房间里住了 100 天后，sam 搬到了海边。这里回放的是两份冷读档案留下的四周生活。</p>
+  <p class="intro" data-en="After 100 days in one room, Sam moves to the coast. Watch four weeks of choices and errands reconstructed from cold archives.">在房间里住了 100 天后，Sam 搬到了海边。这里回放的是两份冷读档案留下的四周生活。</p>
   <div id="loading" role="status" data-en="Checking the two archives and every day’s route…">正在核对房间、小镇档案和每天的路线…</div>
   <div id="session" hidden>
     <div class="layout">
@@ -36,7 +39,7 @@
           <canvas id="map" tabindex="0" aria-label="潮汐镇三维地图，拖动或按方向键旋转" data-en-label="3D town. Drag or use arrow keys to rotate."></canvas>
           <div class="hud"><strong id="clock"></strong><span id="state"></span></div>
           <div class="lenses">
-            <button id="follow" aria-pressed="false" data-en="Follow sam">跟随 sam</button>
+            <button id="follow" aria-pressed="false" data-en="Follow Sam">跟随 Sam</button>
             <button id="expand" aria-pressed="false" aria-label="展开画面" data-en-label="Expand view" title="全屏 / Full screen">
               <svg width="17" height="17" viewBox="0 0 20 20" stroke="currentColor" stroke-width="2" fill="none"><path d="M2 8V2H8M12 2H18V8M18 12V18H12M8 18H2V12"/></svg>
             </button>
@@ -78,7 +81,7 @@
   <a id="conflictLink" href="conflict/" data-en="Two conflicting reports →">两份相反的报告 →</a>
   <a id="retainLink" href="retain/" data-en="Which records remain after five cold reads? →">五次重启后，冷片里还保留哪些记录？ →</a>
   <a id="graftLink" href="graft/" data-en="Transfer just five records →">只传五次经历，B 会怎么选？ →</a>
-  <a id="trustLink" href="trust/" data-en="Hand off experiences to a new sam →">把经历交给新 sam →</a>
+  <a id="trustLink" href="trust/" data-en="Hand off experiences to a new Sam →">把经历交给新 Sam →</a>
   <a id="twinsLink" href="twins/" data-en="Compare two mornings in the same town →">同一个镇，换份旧档会去哪儿？看双屏对照 →</a></div>
     </section>
     <article id="explain">
@@ -89,7 +92,7 @@
     </article>
     <details id="past">
       <summary data-en="Before the move · 100 days in the room">搬家前 · 翻看房间的 100 天</summary>
-      <p data-en="Select a day to inspect what sam saw and what it only heard. The town inherits the final reward counts.">拖动日期，看看 sam 哪些是亲眼见过的，哪些只是听说。搬进小镇时带走的是第 100 天结束时的累计奖励。</p>
+      <p data-en="Select a day to inspect what Sam saw and what it only heard. The town inherits the final reward counts.">拖动日期，看看 Sam 哪些是亲眼见过的，哪些只是听说。搬进小镇时带走的是第 100 天结束时的累计奖励。</p>
       <div class="section"><output id="oldDay"></output><input type="range" min="1" max="100" value="100" id="history" aria-label="房间日号" data-en-label="Room day"></div>
       <div class="quick"><button data-d="13" data-en="Hearsay only">只有转述</button><button data-d="17" data-en="Missing place">缺地点</button><button data-d="19" data-en="Missing affect">缺感受</button><button data-d="100" data-en="Move out">搬家日</button></div>
       <div id="records"></div>
@@ -110,11 +113,12 @@
     </details>
   </div>
   <footer><span data-en="Synthetic events · Software simulation · Awaiting user confirmation">合成事件 · 软件模拟 · 待用户确认</span>
-    <p data-en="sam follows fixed rules. This does not measure real emotions, human memory, identity or physical chip retention.">sam 遵循预设规则。这里没有测量真实情绪、人的记忆、身份延续或实体芯片的断电保存。</p>
+    <p data-en="Sam follows fixed rules. This does not measure real emotions, human memory, identity or physical chip retention.">Sam 遵循预设规则。这里没有测量真实情绪、人的记忆、身份延续或实体芯片的断电保存。</p>
   </footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 <dialog id="profile" aria-labelledby="modelTitle">
-  <div class="profile-top"><h2 id="modelTitle" data-en="sam · Orange tabby">sam · 橘白猫</h2><form method="dialog"><button aria-label="关闭" data-en-label="Close">×</button></form></div>
+  <div class="profile-top"><h2 id="modelTitle" data-en="Sam · Orange tabby">Sam · 橘白猫</h2><form method="dialog"><button aria-label="关闭" data-en-label="Close">×</button></form></div>
   <canvas id="turntable" width="800" height="760" tabindex="0" aria-label="拖动或按左右方向键旋转" data-en-label="Drag or press the arrow keys to rotate"></canvas>
   <div id="looks">
     <button value="greet" aria-pressed="true" data-en="Signature pose">招牌动作</button>

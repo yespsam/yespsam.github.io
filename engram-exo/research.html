@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="color-scheme" content="dark">
+  <meta name="theme-color" content="#030409">
+  <title>RE:ME · 研究进展</title>
+  <link rel="icon" href="./mark.svg" type="image/svg+xml">
+  <link rel="alternate" hreflang="zh-CN" href="./research.html">
+  <link rel="alternate" hreflang="en" href="./research-en.html">
+  <link rel="stylesheet" href="./type.css">
+  <link rel="stylesheet" href="./style.css">
+  <link rel="stylesheet" href="./company.css">
+
+</head>
+<body id="top" class="research">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" href="./" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="./lab.html">实验室</a>
+    <a href="./research.html" aria-current="page">研究进展</a>
+    <a class="language-switch" href="./research-en.html" hreflang="en" lang="en">English</a>
+  </div>
+</header>
+<main id="main">
+    <h1>研究进展</h1>
+    <p class="lede">这里记录软件检查、未通过的实验和仍待设备的工作。通过软件检查不代表人的记忆可以转移。</p>
+    <div class="section-index"><a href="#progress">实验结果</a><a href="#workflow">项目分工</a><a href="#roadmap">研究路线</a></div>
+    <section class="shell section board" id="progress" aria-labelledby="board-title">
+      <div class="section-head"><h2 id="board-title">实验结果</h2><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/2b49240ea415fb00966c9d4f97ab256630b1ad11/docs/SOFTWARE_STAGE_SUMMARY.md">看软件阶段总结 ↗</a></div>
+      <div class="board-tools"><p>每次都先定好怎样算通过，再做实验。每项结果都附有数字和原始记录。</p>
+      </div>
+      <!-- evidence:begin -->
+      <section class="group" data-group="pass" aria-labelledby="group-pass">
+        <h3 id="group-pass">通过</h3><div>
+        <article class="record"><h4>重启后读回保存的记录</h4><span class="review">待用户确认</span><dl class="metrics"><div><dt>完整读回的旧数据包</dt><dd>6,117</dd></div></dl><p>写数据的程序退出后，新程序读回了 <strong>6,117</strong> 个旧包和 <strong>12</strong> 个模拟包。每项内容和整片数据都对得上。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/80ce03a9b978b92c008b54a3c8595d69b7859910/docs/ACTIVE_SEND_ARCHIVE.md" aria-label="重启后读回保存的记录 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/80ce03a9b978b92c008b54a3c8595d69b7859910/docs/active-send-archive-acceptance.json" aria-label="重启后读回保存的记录 · 原始评分数据">原始评分数据</a><a href="https://github.com/yespsam/engram-exo/commit/80ce03a9b978b92c008b54a3c8595d69b7859910" aria-label="重启后读回保存的记录 · 提交记录">提交记录</a></div></article>
+        <article class="record"><h4>认出记录里的经历</h4><span class="review">待用户确认</span><dl class="metrics"><div><dt>第一批 · 认出的经历 / 自己的经历</dt><dd>444/1,024</dd></div><div><dt>第二批</dt><dd>446/1,024</dd></div></dl><p>记录完整时，第一批认出了 <strong>444/1,024</strong>，第二批认出了 <strong>446/1,024</strong>。交换记录后，回答也跟着变。拿掉来源线索，就分不出原主人是谁。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/5349405b227675d0f46e7d47f2c0fcdfb86f141a/docs/ARCHIVE_OWNERSHIP_RESULTS.md" aria-label="认出记录里的经历 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/5349405b227675d0f46e7d47f2c0fcdfb86f141a/docs/archive-ownership/score.json" aria-label="认出记录里的经历 · 原始评分数据">原始评分数据</a><a href="https://github.com/yespsam/engram-exo/commit/5349405b227675d0f46e7d47f2c0fcdfb86f141a" aria-label="认出记录里的经历 · 提交记录">提交记录</a></div></article>
+        <article class="record"><h4>在电脑里模拟断电</h4><span class="review">待用户确认</span><dl class="metrics"><div><dt>达到要求的模拟场景</dt><dd>13</dd></div></dl><p><strong>13</strong> 个场景达到要求。写完再断电，数据完整；写到一半断电，程序拒绝读取残缺文件。能断电保存是模拟器的设定。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/4e50173d303f9b6bc8e3437f8964dded97bd15ae/docs/SIMULATED_NOR_BENCH.md" aria-label="在电脑里模拟断电 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/4e50173d303f9b6bc8e3437f8964dded97bd15ae/docs/simulated-nor-bench-results.json" aria-label="在电脑里模拟断电 · 原始评分数据">原始评分数据</a><a href="https://github.com/yespsam/engram-exo/commit/4e50173d303f9b6bc8e3437f8964dded97bd15ae" aria-label="在电脑里模拟断电 · 提交记录">提交记录</a></div></article>
+        </div>
+      </section>
+      <section class="group" data-group="fail" aria-labelledby="group-fail">
+        <h3 id="group-fail">未通过</h3><div>
+        <article class="record"><h4>把事件和当时的感受配对</h4><span class="review">待用户确认</span><dl class="metrics"><div><dt>第一批 · 感受答反了</dt><dd>27/239（11.30%）</dd></div><div><dt>原定上限</dt><dd>10%</dd></div></dl><p>打乱配对后，只看事件答对、也给了感受的题。感受答反的比例，第一批是 <strong>27/239（11.30%）</strong>，第二批认出了 <strong>23/225（10.22%）</strong>。两批都超过了原定的 <strong>10%</strong> 上限。逐条核对后发现，传来的感受本身就错了。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/62bbb52ae2a5480a928ef1d411b58ddf4107ab50/docs/EVENT_AFFECT_BINDING_RESULTS.md" aria-label="把事件和当时的感受配对 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/62bbb52ae2a5480a928ef1d411b58ddf4107ab50/docs/event-affect-binding/score.json" aria-label="把事件和当时的感受配对 · 原始评分数据">原始评分数据</a><a href="https://github.com/yespsam/engram-exo/commit/62bbb52ae2a5480a928ef1d411b58ddf4107ab50" aria-label="把事件和当时的感受配对 · 提交记录">提交记录</a><a href="https://github.com/yespsam/engram-exo/blob/92bf659eaabead7e0b6c7c0f529ae6063f411cd7/docs/EVENT_AFFECT_BINDING_ATTRIBUTION.md" aria-label="把事件和当时的感受配对 · 查错记录">查错记录</a></div></article>
+        <article class="record"><h4>一起问「是不是自己的经历」和「当时什么感受」</h4><span class="review">待用户确认</span><dl class="metrics"><div><dt>第一批 · 认领答案变了</dt><dd>10/2,048</dd></div><div><dt>第二批</dt><dd>17/2,048</dd></div></dl><p>原要求是打乱感受后，每一题的认领回答都不变。实际变了的，第一批有 <strong>10/2,048</strong>，第二批认出了 <strong>17/2,048</strong>。感受和事件共用 <strong>64</strong> 次重试机会。哪些事件得到重试发生了变化，认领跟着变。第一批删去部分感受后，剩下的记录里有 <strong>25/207（12.08%）</strong>答反了，超过原定 <strong>10%</strong> 上限。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/4250e13beea4982d99aa64cdb4767a9cba0156fc/docs/JOINT_HANDOFF_RESULTS.md" aria-label="一起问「是不是自己的经历」和「当时什么感受」 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/4250e13beea4982d99aa64cdb4767a9cba0156fc/docs/joint-handoff/score.json" aria-label="一起问「是不是自己的经历」和「当时什么感受」 · 原始评分数据">原始评分数据</a><a href="https://github.com/yespsam/engram-exo/commit/4250e13beea4982d99aa64cdb4767a9cba0156fc" aria-label="一起问「是不是自己的经历」和「当时什么感受」 · 提交记录">提交记录</a></div></article>
+        </div>
+      </section>
+      <section class="group" data-group="wait" aria-labelledby="group-wait">
+        <h3 id="group-wait">待设备</h3><div>
+        <article class="record"><h4>给真实芯片断电，再逐个字节检查</h4><span class="review">待设备</span><dl class="metrics"><div><dt>待测芯片容量</dt><dd>2 MiB</dd></div></dl><p>还缺芯片、转接板和读写设备。设备到齐后才能真断电，再检查所有数据。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/4e50173d303f9b6bc8e3437f8964dded97bd15ae/docs/NOR_BENCH.md" aria-label="给真实芯片断电，再逐个字节检查 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/4e50173d303f9b6bc8e3437f8964dded97bd15ae/docs/simulated-nor-bench-results.json" aria-label="给真实芯片断电，再逐个字节检查 · 模拟对照数据">模拟对照数据</a><a href="https://github.com/yespsam/engram-exo/commit/4e50173d303f9b6bc8e3437f8964dded97bd15ae" aria-label="给真实芯片断电，再逐个字节检查 · 提交记录">提交记录</a></div></article>
+        <article class="record"><h4>让同一个人隔天回想，再主动发送</h4><span class="review">等设备和实际采集条件</span><dl class="metrics"><div><dt>已有真人回忆试次</dt><dd>0</dd></div></dl><p>需要同步采集设备和获得同意的真人实验。现有公开数据只回放了通信，没测到同一个人隔天回想再发送。</p><div class="evidence"><a href="https://github.com/yespsam/engram-exo/blob/1dc35817d65c927a184d742211b02dc594780feb/docs/PAIRED_MEMORY.md" aria-label="让同一个人隔天回想，再主动发送 · 实验报告">实验报告</a><a href="https://github.com/yespsam/engram-exo/blob/1dc35817d65c927a184d742211b02dc594780feb/docs/paired-send-replay.json" aria-label="让同一个人隔天回想，再主动发送 · 回放数据">回放数据</a><a href="https://github.com/yespsam/engram-exo/commit/1dc35817d65c927a184d742211b02dc594780feb" aria-label="让同一个人隔天回想，再主动发送 · 提交记录">提交记录</a></div></article>
+        </div>
+      </section>
+      <!-- evidence:end -->
+    </section>
+
+    <section class="shell section workflow" id="workflow" aria-labelledby="team-title">
+      <div class="section-head"><h2 id="team-title">项目分工</h2></div>
+      <p class="byline">Codex 写代码，审查助手检查代码，用户决定每一步能否确认。</p>
+      <div class="disclosure"><h3>一次实验是怎么做完的<span class="review">待用户确认</span></h3>
+      <ol class="commits">
+        <li><small>实现</small><h4>先写实验规则</h4><p>先定好怎么分组、跟谁比、怎样算过关。</p><a href="https://github.com/yespsam/engram-exo/commit/c33a3502c8556107e626336207b5c536aa111d86">c33a350 ↗</a></li>
+        <li><small>实现</small><h4>固定这版程序</h4><p>固定计算方法，评分前先把答案藏起来。</p><a href="https://github.com/yespsam/engram-exo/commit/3ab61792aeb1e69ef83091ddb0709f66179f842d">3ab6179 ↗</a></li>
+        <li><small>实现</small><h4>定下左右两边的判断线</h4><p>先固定左右两边校准后的判断线，再生成测试。</p><a href="https://github.com/yespsam/engram-exo/commit/37de6f05a9ffdc172525206823b8dd44e8e5f9ae">37de6f0 ↗</a></li>
+        <li><small>实现</small><h4>保存并封存</h4><p>两批回答和用来对照的答案分开保存。</p><a href="https://github.com/yespsam/engram-exo/commit/60b7f53b7baae34cd49ab3147df0816223d212b4">60b7f53 ↗</a></li>
+        <li><small>实现</small><h4>评分</h4><p>打开答案，按原先的规则分别给两批评分。</p><a href="https://github.com/yespsam/engram-exo/commit/853b4ce93f09478ad4597267588642274fe4a1dd">853b4ce ↗</a></li>
+        <li class="audit"><small>审查补充</small><h4>审查</h4><p>这次修改让自动检查上传重算的评分文件，也改清楚了接收端偏移实验的说明。</p><a href="https://github.com/yespsam/engram-exo/commit/471ff16467cd021193fadba4c34deb01f433c5f7">471ff16 ↗</a></li>
+      </ol>
+      <a class="text-link" href="https://github.com/yespsam/engram-exo">查看 GitHub 仓库 ↗</a>
+      </div>
+    </section>
+    <section class="shell section timeline" id="roadmap" aria-labelledby="road-title">
+      <div class="section-head"><h2 id="road-title">先复刻果蝇</h2></div>
+      <p>后续实验只用果蝇。下面每一步都要有证据，完整复刻之后再讨论其他研究对象。</p>
+      <ol class="road">
+        <li class="reached"><span>软件检查通过 · 待用户确认</span><h3>重启后还记得吗？</h3><p>在气味选择实验里，新实例会用存档里学到的偏好找食物。</p></li>
+        <li><span>下一项核验</span><h3>走得像真实果蝇吗？</h3><p>这次让虚拟果蝇顺着气味转弯。走的路和原来差不多长，换边少了一点，重启后也保住了偏好。但它们越过中线后更常走到另一侧深处，在曾带来更多食物的气味旁也待得更久。两批都没通过，独立实测仍待核验。</p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_CONTOUR_HEADING_RESULTS.md">看转弯和换边结果 · 待用户确认</a></li>
+        <li><span>待验证</span><h3>换个条件还记得吗？</h3><p>等一段时间、调换奖励位置，再看模型能否预测果蝇去哪边。</p></li>
+        <li><span>主检验未通过 · 待用户确认</span><h3>昨天能预测今天吗？</h3><p>直接照用一只果蝇昨天的气味偏好，平均误差比用其他果蝇的均值大。各取一半更准。</p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_NEXT_DAY_RESULTS.md">看隔日预测结果</a></li>
+        <li><span>长期目标</span><h3>完整复刻果蝇</h3><p>把行为、身体和神经活动逐项核对，公开仍解释不了的差异。</p></li>
+      </ol>
+      <p id="cross-odor"><strong>换了气味，昨天的记录还有用吗？</strong> 我们用 68 只果蝇的公开记录，预测第二天训练前后，每只果蝇在一侧停留的时间占比会变化多少。只看其他果蝇昨天的平均值，平均误差是 19.64 个百分点。把它自己昨天的变化幅度和这个平均值各取一半，误差降到 16.93 个百分点。这个指标看不出它偏爱哪一边。 <a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_CROSS_ODOR_RESULTS.md">查看逐只结果 · 待用户确认</a></p>
+      <div class="disclosure"><h3>路线图与核验记录</h3>
+      <p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_CROSS_ODOR_COLD_RESULTS.md">软件检查 · 首日档案能恢复这批预测吗？</a></p>
+      <p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_STAGE_RECORD.md">果蝇阶段记录：模型做到了什么，真实果蝇怎样表现？</a></p>
+      <p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_OCT_AIR_NEXT_DAY_RESULTS.md">换成气味和空气，猜得还准吗？</a></p>
+      <p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_NEXT_DAY_COHORT_AUDIT_RESULTS.md">隔日复验：第二批是否用了不同的果蝇？</a></p>
+      <p><a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_WALK_EXTERNAL_SCREEN.md">查看已封存的预测和实测数据筛选记录</a></p>
+      <a class="text-link" href="https://github.com/yespsam/engram-exo/blob/main/docs/FLY_REPLICATION_ROADMAP.md">查看果蝇复刻路线与核验方法</a>
+      </div>
+    </section>
+</main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
+</body>
+</html>

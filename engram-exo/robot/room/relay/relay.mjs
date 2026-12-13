@@ -12,7 +12,7 @@ const pin = 'a2dbe5c80dee59129321c849893e62384cd0f98b255ed6876ad8891219d19208';
 const reduced = matchMedia('(prefers-reduced-motion: reduce)');
 if (en) {
   document.documentElement.lang='en';
-  document.title='sam · Three-day relay · RE:ME';
+  document.title='Sam · Three-day relay · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
   $('home').href='../../../en.html';
@@ -85,7 +85,7 @@ function draw() {
   }
   [...$('clues').children].forEach((el,i)=>el.classList.toggle('active',i===active));
   scene.draw({x:u,z:v,dx:X-x,dz:Z-z,step,path,trace,walking:playing,restart:true,items,station});
-  $('mode').textContent='SAM / '+slot+' · '+stage;
+  $('mode').textContent='Sam / '+slot+' · '+stage;
   $('pos').textContent='X '+u.toFixed(1)+'  Z '+v.toFixed(1);
   $('seek').value=step;
   $('progress').textContent=at+' / '+end();

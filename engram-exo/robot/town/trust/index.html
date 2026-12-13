@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06101a">
-<title>sam · 经历交接实验室 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam · 经历交接实验室 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="../town.css">
 <link rel="stylesheet" href="trust.css">
 <script type="module" src="trust.mjs"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
-  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
-  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
-  <a id="graftLink" href="../graft/" data-en="Five records">只传五次</a>
-  <a id="report" href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TRUST_RESULTS.md" data-en="Report ↗">结果报告 ↗</a>
-  <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="town" href="../" data-en="Tidehaven">潮汐镇</a><a id="graftLink" href="../graft/" data-en="Five records">只传五次</a><a id="report" href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TRUST_RESULTS.md" data-en="Report ↗">结果报告 ↗</a></nav>
   <div class="hero">
-    <div><div class="eyebrow">SAM LAB &nbsp; / &nbsp; MEMORY HANDOFF &nbsp; / &nbsp; SYNTHETIC</div>
-      <h1 data-en="What can the next sam recall?">把经历交给下一个 sam</h1></div>
+    <div><div class="eyebrow">Sam Lab &nbsp; / &nbsp; MEMORY HANDOFF &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1 data-en="What can the next Sam recall?">把经历交给下一个 Sam</h1></div>
     <div class="filters">
       <select id="batch" aria-label="批次" data-label="Batch"><option value="i" data-en="Initial">初测</option><option value="r" data-en="Replication">独立复验</option></select>
       <select id="room" aria-label="旧实例" data-label="Old instance"><option value="a" data-en="Original A">原实例 A</option><option value="b" data-en="Original B">原实例 B</option></select>
@@ -57,7 +61,7 @@
       <i></i>
       <div class="point"><svg aria-hidden="true"><use href="#archive"/></svg><div><strong id="drive"></strong><small id="power"></small></div></div>
       <i></i>
-      <div class="point"><svg aria-hidden="true"><use href="#sam"/></svg><div><strong data-en="New sam">新 sam</strong><small id="readout"></small></div></div>
+      <div class="point"><svg aria-hidden="true"><use href="#sam"/></svg><div><strong data-en="New Sam">新 Sam</strong><small id="readout"></small></div></div>
     </section>
     <p id="context"></p>
     <section id="result" hidden>
@@ -72,7 +76,7 @@
           <p data-en="Only the last ten first-hand outcomes for this item count. The higher total wins. Missing evidence or a tie means no choice.">只看这件物品最近十次亲见的结果。谁守约多就选谁。记录不全或同分就不选。</p>
         </div>
         <div class="decision" aria-live="polite">
-          <span data-en="New sam’s choice">新 sam 的选择</span>
+          <span data-en="New Sam’s choice">新 Sam 的选择</span>
           <h2 id="choice"></h2>
           <p id="why"></p>
         </div>
@@ -99,5 +103,6 @@
     <p data-en="The transfer uses coded events and a fixed rule. Feelings are synthetic tags. Retention during a simulated power loss is part of the model. This does not test human memory or identity.">交接的是预先编码的事件，选择遵循固定规则，感受是合成标记。模拟断电保留由模型设定。未测试真实芯片、人的记忆或身份延续。</p>
   </footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

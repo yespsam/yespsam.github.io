@@ -8,7 +8,7 @@ aside>.caption:first-child{margin-top:0}
 #clues span,#clues small{color:var(--muted);font-size:13px}
 #clues .active span{color:var(--aqua)}
 #clues strong{font-size:17px;line-height:1.35;display:flex;align-items:center;gap:10px}
-#clues strong i{color:#05131f;background:var(--item);font:700 17px var(--instrument);border-radius:4px;padding:1px 7px}
+#clues strong i{color:#05131f;background:var(--item);font:600 17px var(--instrument);border-radius:4px;padding:1px 7px}
 #clues small{font:12px var(--digits)}
 #action{font-size:17px}
 #example{color:var(--aqua);margin-top:12px}

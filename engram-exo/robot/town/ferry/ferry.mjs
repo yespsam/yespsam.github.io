@@ -36,7 +36,7 @@ let scene,receipt,summary,bank;
 const cache=new Map();
 
 if(en){
-  document.documentElement.lang='en';document.title='sam at the ferry · RE:ME';
+  document.documentElement.lang='en';document.title='Sam at the ferry · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.label));
   $('home').href='../../../en.html';$('town').href='../?lang=en#labs';txt('lang','中文');

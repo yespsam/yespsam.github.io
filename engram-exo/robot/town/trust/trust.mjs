@@ -15,13 +15,13 @@ const notes={
   own:t('自己档。新程序重建的答复与旧程序退出前的答复逐字节相同。','Original archive. The new reply matches the old process’s reply byte for byte.'),
   swap:t('授权换档。连同校验值一起换成另一份档案，答复与对侧的旧程序一致。','Authorized swap. The other archive and its checksum traveled together. The reply matches that archive’s original.'),
   gap:t('只删了第 64 天米拉还书的亲见记录。转述还在，不能拿来补缺。','Only Mira’s first-hand book record on day 64 is missing. The rumor cannot fill the gap.'),
-  rumor:t('档案中只有转述，没有亲见记录。新 sam 不选人。','Only hearsay remains. With no first-hand observations, sam abstains.'),
+  rumor:t('档案中只有转述，没有亲见记录。新 Sam 不选人。','Only hearsay remains. With no first-hand observations, Sam abstains.'),
   blank:t('这是一张校验过的空白片，没有能用来选择的经历。','A verified blank image contains no experiences to draw on.'),
   flip:t('已拒读。副本翻了一位，和原先的校验值不符。没有输出任何选择。','Rejected. A single flipped bit changed the checksum. No choices were emitted.'),
   wrong:t('已拒读。另一张完好片被误投，校验值仍属于原片。没有输出任何选择。','Rejected. An intact but different image arrived with the original checksum. No choices were emitted.')
 };
 if(en){
-  document.documentElement.lang='en'; document.title='sam · Experience handoff · RE:ME';
+  document.documentElement.lang='en'; document.title='Sam · Experience handoff · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   for(const n of document.querySelectorAll('[data-label]'))n.setAttribute('aria-label',n.dataset.label);
   $('graftLink').href='../graft/?lang=en';
@@ -126,7 +126,7 @@ async function load(){
     if(ticket!==epoch)return;
     reply=answer;
     const blank=which==='blank';
-    set('source',t('旧 sam ','Old sam ')+room.toUpperCase());
+    set('source',t('旧 Sam ','Old Sam ')+room.toUpperCase());
     set('drive',blank?t('空片','Blank'):t('冷读片 ','Image ')+src[1].toUpperCase());
     set('power',blank?t('未写入','Erased'):t('模拟断电 ','Power sim ')+(run.power.off_ns/1e9).toFixed(4)+' s');
     set('readout',refuse?t('拒读 · 无输出','Rejected · No output'):t('已恢复 ','Recalled ')+answer.events.filter(Boolean).length+' / '+answer.events.length);

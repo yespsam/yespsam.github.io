@@ -216,7 +216,7 @@ export function createScene(canvas) {
       const R=Math.min(13,Math.max(size*.255,9)), y=v+size*.56;
       g.beginPath();g.roundRect(u-R,y-R,2*R,2*R,4);
       paint(station===i?'#76f5ff':'#0b1926',station===i?'#d7ffff':'#5f859e');
-      g.fillStyle=station===i?'#071320':'#c9e9fa';g.font='600 '+(R*1.3)+'px Rajdhani, sans-serif';
+      g.fillStyle=station===i?'#071320':'#c9e9fa';g.font='600 '+(R*1.3)+'px "Noto Sans SC", sans-serif';
       g.textAlign='center';g.textBaseline='middle';g.fillText('ABCD'[i],u,y+1);
     });
   }

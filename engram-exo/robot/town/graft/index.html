@@ -3,26 +3,30 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#06101a">
-<title>sam · 只传五次经历 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam · 只传五次经历 · RE:ME</title>
 <link rel="icon" href="../../../mark.svg">
 <link rel="stylesheet" href="../../../type.css">
 <link rel="stylesheet" href="../town.css">
 <link rel="stylesheet" href="graft.css">
 <script type="module" src="graft.mjs"></script>
+<link rel="stylesheet" href="../../../company.css">
+<script defer src="../../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav>
-  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
-  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
-  <a id="trust" href="../trust/" data-en="Full transfer">整档交接</a>
-  <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_GRAFT_RESULTS.md" data-en="Report ↗">报告 ↗</a>
-  <a id="lang" href="?lang=en">English</a>
-</nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main>
+  <nav class="local-links"><a id="town" href="../" data-en="Tidehaven">潮汐镇</a><a id="trust" href="../trust/" data-en="Full transfer">整档交接</a><a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_GRAFT_RESULTS.md" data-en="Report ↗">报告 ↗</a></nav>
   <div class="hero">
     <div>
-      <div class="eyebrow">SAM LAB &nbsp; / &nbsp; SELECTIVE TRANSFER &nbsp; / &nbsp; SYNTHETIC</div>
+      <div class="eyebrow">Sam Lab &nbsp; / &nbsp; SELECTIVE TRANSFER &nbsp; / &nbsp; SYNTHETIC</div>
       <h1 data-en="Five records. Who would B choose?">只传五次经历，B 会怎么选？</h1>
     </div>
     <div id="batch" class="tabs">
@@ -30,7 +34,7 @@
       <button value="r" data-en="Replication · Lamp">复验 · 还台灯</button>
     </div>
   </div>
-  <p class="intro" data-en="Two versions of sam lived through different events. B keeps its own archive. Try letting B consult five of A’s records when deciding who can borrow an item.">两个 sam 有不同的经历。B 保留自己的原档。让它参考 A 的五次记录，再看它愿意把东西借给谁。</p>
+  <p class="intro" data-en="Two versions of Sam lived through different events. B keeps its own archive. Try letting B consult five of A’s records when deciding who can borrow an item.">两个 Sam 有不同的经历。B 保留自己的原档。让它参考 A 的五次记录，再看它愿意把东西借给谁。</p>
   <div id="modes">
     <button value="b" data-en="B alone">B 原档</button>
     <button value="mix" data-en="Import from A">导入 A 的片段</button>
@@ -81,5 +85,6 @@
     <p data-en="Each view uses one cold image. Power loss and retention are simulated. Awaiting user review.">每次只读一张冷片。断电与数据保留均为模型模拟。待用户确认。</p>
   </footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

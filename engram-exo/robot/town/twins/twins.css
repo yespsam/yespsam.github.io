@@ -14,7 +14,7 @@ h1{font-size:clamp(25px,3vw,38px)}
 .cap{top:0;padding:12px 14px 27px;background:linear-gradient(#05121be6,transparent);z-index:1}
 .cap b{display:grid;place-content:center;border-radius:5px;background:var(--tone);color:#051320;width:25px;height:25px;font:600 18px var(--instrument)}
 .cap span{color:var(--fg)}
-.cap strong{margin-left:auto;color:var(--tone);letter-spacing:.04em;font-size:17px}
+.cap strong{margin-left:auto;color:var(--tone);font-size:17px}
 canvas{position:static;display:block;height:clamp(292px,30vw,375px);outline-offset:-3px}
 .foot{bottom:0;justify-content:center;background:linear-gradient(transparent,#040e18dd 52%);padding:21px 7px 9px;min-height:45px;color:#d8eefa;font-size:13px}
 .transport{padding:9px 14px;margin-top:10px;gap:16px}
@@ -62,7 +62,7 @@ canvas{position:static;display:block;height:clamp(292px,30vw,375px);outline-offs
   #summary b{font-size:16px}
   .hero h1{font-size:clamp(18px,5.4vw,27px)}
   #worlds button{font-size:12px;padding:5px 7px}
-  .eyebrow{font-size:10px;letter-spacing:.07em}
+  .eyebrow{font-size:10px;}
 }
 @media(max-width:380px){
   .hero{gap:4px}

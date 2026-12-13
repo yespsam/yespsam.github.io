@@ -1,0 +1,220 @@
+/* Shared public site. Component styles own only the replay and experiment controls. */
+:root {
+  color-scheme: dark;
+  --bg: #030409;
+  --ink: #fff;
+  --fg: var(--ink);
+  --text: var(--ink);
+  --accent: #00dffe;
+  --mint: var(--accent);
+  --aqua: var(--accent);
+  --muted: #a0aab7;
+  --line: #ffffff1c;
+  --panel: #0b1018;
+  --measure: min(64rem, 100% - 7vw);
+  --copy: 1rem/1.75 var(--sans);
+  --control: 500 .9375rem/1.45 var(--sans);
+  --caption: .875rem/1.6 var(--sans);
+  background: var(--bg);
+  color: var(--ink);
+  font: 16px/1.75 var(--sans);
+  -webkit-font-smoothing: antialiased;
+}
+* { box-sizing: border-box }
+:root body { background: var(--bg); color: var(--ink); font: var(--copy); margin: 0; min-height: 100svh }
+:root body * { font-family: var(--sans); letter-spacing: normal; font-variant-numeric: normal }
+:root a { text-decoration: none }
+:root a:hover { color: var(--accent) }
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px }
+:root body main { width: var(--measure); margin-inline: auto; padding: clamp(2rem,5vw,4rem) 0 3rem }
+:root body main .shell { width: 100% }
+:root body :is(h1,h2,h3,h4) { font-weight: 600; color: var(--ink); text-wrap: balance }
+:root body main h1 { font-size: clamp(1.8rem,4vw,2.625rem); line-height: 1.3; margin: 0 }
+:root body main h1 :is(em,span) { font: inherit; color: inherit; margin: 0 }
+:root body main h2 { font-size: clamp(1.5rem,3vw,2rem); line-height: 1.4 }
+:root body main :is(h3,h4) { font-size: 1.25rem; line-height: 1.5 }
+:root body main p { font: var(--copy) }
+:root body main :is(button,select,summary,nav a) { font: var(--control) }
+:root body main :is(.caption,small,.eyebrow,.review) { font: var(--caption); text-transform: none }
+:root body main :is(button,input,select) { accent-color: var(--accent) }
+
+body .site-header { position: relative; background: var(--bg); margin: 0; border: 0; z-index: 2; padding: 0 }
+#navigation {
+  width: var(--measure); margin: auto; min-height: 78px; display: flex; align-items: center;
+  gap: clamp(18px,3.4vw,46px);
+}
+#navigation :is(a,button) {
+  display: inline-flex; align-items: center; min-height: 44px; padding: 0; margin: 0; cursor: pointer;
+  background: transparent; color: #d1d6de; border: none; font: var(--control); white-space: nowrap;
+  transition: color .2s;
+}
+#navigation :is(a,button):hover, #navigation [aria-current] { color: var(--accent) }
+#navigation .site-brand { margin-right: auto; gap: 9px; flex-shrink: 0; color: var(--ink) }
+/* Both parts use the original mark, in a horizontal lockup. */
+#navigation .site-brand::before, #navigation .site-brand span {
+  display: block; overflow: hidden; text-indent: 110%;
+  background: url("./mark.svg") no-repeat;
+}
+#navigation .site-brand::before {
+  content: ""; width: 33px; height: 33px; background-size: 72px auto; background-position: -21px -11px;
+}
+#navigation .site-brand span {
+  width: 83px; height: 17px; background-size: 138px auto; background-position: -30px -99px;
+}
+body .site-footer {
+  display: block; width: var(--measure); padding: 1.5rem 0 2rem; margin: 0 auto;
+  color: #919aa9; text-align: center; font: var(--caption); background: none; border: 0;
+}
+
+/* The landing page has one destination. */
+body.home { display: grid; grid-template-rows: auto 1fr auto; overflow-x: clip }
+.home #main {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  text-align: center; padding-block: 1.5rem; isolation: isolate; width: 100%; overflow: clip;
+}
+.home #main h1 { font-size: clamp(1.5rem,min(7.85vw,7svh),3.625rem); font-weight: 500; line-height: 1.3 }
+.home:lang(zh-CN) h1 { padding-left: .45em }
+.home .portrait {
+  position: relative; width: min(50svh, 29rem, 78vw); aspect-ratio: 1;
+  margin: clamp(26px,4.5svh,54px) 0 clamp(46px,7.5svh,84px);
+}
+.portrait img { position: relative; display: block; width: 100%; height: auto }
+.portrait::before, .portrait::after, .portrait .pool, .pool::before, .pool::after {
+  content: ""; position: absolute; inset: 0; pointer-events: none;
+}
+.portrait::before {
+  inset: -16% -65% -15%;
+  mask-image: linear-gradient(transparent,black 20% 76%,transparent);
+  background: radial-gradient(ellipse at 52% 62%,#00658950,transparent 56%),
+              radial-gradient(ellipse at 50% 84%,#007c9433,transparent 52%);
+}
+.portrait .pool {
+  inset: 87% -18% -4%;
+  border-radius: 50%;
+  background: radial-gradient(ellipse,#051823 13%,#006e8d40 46%,#00dffe0d 65%,transparent 72%);
+  border: 1px solid #00dffe75;
+  box-shadow: 0 1px 12px #00dffe22, inset 0 -2px 10px #00dffe24;
+}
+.pool::before {
+  inset: -24% -19%; border: 1px solid #00dffe24; border-radius: 50%;
+  mask-image: linear-gradient(100deg,transparent 3%,black 48%,transparent 97%);
+}
+.pool::after {
+  inset: -50% 7% -35%;
+  background: radial-gradient(ellipse, #000d 10%, #01080da8 28%, transparent 52%);
+}
+.portrait::after {
+  inset: -8% -47% -2%; z-index: -1;
+  background:
+    radial-gradient(2px at 14% 65%,#76edffb3,transparent),
+    radial-gradient(1px at 11% 39%,#c6fcff,transparent),
+    radial-gradient(2px at 24% 27%,#00dffe80,transparent),
+    radial-gradient(1px at 20% 79%,#00dffe,transparent),
+    radial-gradient(2px at 8% 84%,#00dffe77,transparent),
+    radial-gradient(2px at 76% 18%,#00dffe70,transparent),
+    radial-gradient(2px at 86% 53%,#00dffe98,transparent),
+    radial-gradient(1px at 90% 70%,#bcfaff,transparent),
+    radial-gradient(1px at 81% 34%,#57e7ff,transparent),
+    radial-gradient(2px at 78% 77%,#00dffe66,transparent);
+}
+.home .enter {
+  display: inline-flex; align-items: center; justify-content: center; gap: 1.5rem; min-width: 192px;
+  padding: 1rem 1.8rem; font: 600 1.0625rem/1.45 var(--sans); border-radius: 4rem;
+  color: var(--bg); background: var(--accent); transition: background .2s;
+}
+.home .enter:hover { color: var(--bg); background: #70efff }
+@media (prefers-reduced-motion: no-preference) {
+  .enter svg { transition: transform .2s }
+  .enter:hover svg { transform: translateX(4px) }
+}
+
+/* Lab and research are readable in document order, with the evidence in the open. */
+#main .lede { max-width: 40em; margin: 1.25rem 0 2rem; color: #bec6d1 }
+.destinations, .section-index, .replay .local-links {
+  display: flex; flex-wrap: wrap; gap: .75rem 1.9rem; width: 100%; height: auto; justify-content: flex-start;
+  font: var(--control); margin: 0; align-items: baseline;
+}
+.destinations a { color: var(--ink); font-size: 1.125rem; padding-block: .4rem }
+.destinations a::after { content: " ↗"; color: var(--accent) }
+.section-index { margin-top: 1.75rem }
+.section-index a, .replay .local-links a { color: var(--muted) }
+#main .section { border: 0; padding-block: clamp(2.25rem,5vw,4rem) 0; scroll-margin-top: 0 }
+#main .section-head { display: flex; align-items: baseline; margin-bottom: 1.25rem }
+#main .disclosure { border: 0; margin: 2rem 0 0 }
+#main .disclosure h3, #main .settings h3 { margin: 1.5rem 0 .75rem }
+#main .disclosure h3 span { margin-left: 1rem; color: var(--muted) }
+#main .specimen { margin-top: 3rem; padding: 1rem 0; background: none }
+#main .slice-control { border: 0 }
+#main .slice-control input { min-width: 0; accent-color: var(--accent) }
+#main :is(.instrument,.community-grid,.community-grid form,.bench,.record) {
+  border: 0; box-shadow: none; border-radius: 0; background: none;
+}
+#main .instrument::before, #main .instrument::after, #main .model-view::before { display: none }
+#main .community-grid { gap: 2rem }
+#main .community-grid > * { padding: 0 }
+#main .community fieldset label:has(input:checked) { background: #00dffe0d; border-color: #00dffe44 }
+#main .community .run-button { color: var(--bg); background: var(--accent); border-radius: 2rem }
+#main .group > div { display: block }
+#main .group { margin-top: 3rem }
+#main .group > h3 { color: var(--state) }
+#main .group h3::before { display: none }
+#main .record { padding: 1.25rem 0 2.25rem; max-width: 48rem }
+#main .review { color: var(--muted) }
+#main .metrics { min-height: 0; margin: 1rem 0 }
+#main .metrics dd { font-size: 1.5rem; font-weight: 500 }
+#main .evidence { margin-block: 1rem 0 }
+#main .evidence a { color: var(--accent); border: none; background: none; padding: .25rem 0; margin-right: .7rem }
+#main .timeline li, #main .workflow li { background: transparent; border: none }
+#main .timeline li h3 { margin-block: .3rem }
+#main .timeline a, #main .workflow a { color: var(--accent) }
+.replay .local-links { margin-bottom: 1.5rem }
+.replay .local-links #home { margin: 0 }
+.replay main :is(.card, article, aside, details, .panel, .sam-panel, .viewer, .view, .stage, .audit) {
+  border: none; box-shadow: none; border-radius: 0;
+}
+.replay main :is(.card, article, aside, details, .panel, .sam-panel, .audit) { background: none }
+.replay .view::before, .replay .stage > .grid { display: none }
+.replay .intro { text-wrap: pretty }
+.replay .hero { margin-top: 0 }
+.replay main > footer { margin-block: 2.5rem 0; border: 0; color: var(--muted); font: var(--caption) }
+@media (max-width: 700px) {
+  :root { --measure: calc(100% - 2.5rem); --copy: .9375rem/1.75 var(--sans); --control: 500 .875rem/1.45 var(--sans) }
+  #navigation { min-height: 64px; gap: 1.1rem }
+  #navigation .site-brand { gap: 5px; zoom: .8 }
+  .home #main h1 { font-size: 7.65vw }
+  .home:lang(en) #main h1 { font-size: clamp(1.8rem,8.6vw,2.6rem); max-width: 12em }
+  .home .portrait { margin-block: 3rem 4rem }
+  .portrait .pool { inset-inline: -8% }
+  .home .enter { min-width: 172px; font-size: 1rem; padding: .88rem 1.5rem }
+  .destinations, .section-index, .replay .local-links { column-gap: 1.15rem }
+  .destinations { display: grid; grid-template-columns: 1fr 1fr; row-gap: 0 }
+  .destinations a { font-size: 1rem }
+}
+@media (max-width: 365px) {
+  #navigation { gap: 12px }
+  #navigation :is(a,button) { font-size: .81rem }
+  #navigation .site-brand { zoom: .67 }
+}
+@media (max-height: 640px) {
+  .home #main { padding-block: 1rem }
+  .home .portrait { margin-block: 1rem 2rem }
+}
+#main .commits, #main .flow { border: 0; background: none; padding-inline: 0 }
+#main .commits { grid-template-columns: repeat(auto-fit,minmax(min(100%,16rem),1fr)); gap: 1rem 2rem }
+#main .commits li { padding-inline: 0 }
+#main .road { display: block; max-width: 48rem }
+#main .road li { padding: 1rem 0 }
+#main .road li::after, #main .road li::before { display: none }
+#main .slice-control input { flex: 1 }
+.replay main .cases { display: flex; flex-wrap: wrap; gap: .35rem 1.3rem; margin-block: 0 1.25rem }
+.replay main .cases a { padding: 0; min-height: 2.2rem; border: 0; background: none; color: var(--muted) }
+.replay main .cases a:is(:hover,[aria-current]) { color: var(--accent); box-shadow: 0 1px var(--accent); border-radius: 0 }
+.replay main .sam-name { border: 0; padding-right: .35em }
+.replay main .intro h1 { margin-bottom: .75rem }
+#main .fly-current, #main .pair-cards > div { padding-inline: 0; border: 0; background: none }
+.replay main .scene { border: 0; box-shadow: none; border-radius: 0 }
+.replay main .story h2, .replay main aside h2, .lab #fly-chamber h3 { font-size: 1.125rem; line-height: 1.5 }
+@media (max-width: 700px) {
+  body .site-footer { text-wrap: balance }
+  .home:lang(en) .site-footer { font-size: .8125rem }
+}

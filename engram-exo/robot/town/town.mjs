@@ -21,7 +21,7 @@ const pair=([item,person])=>friends[person]+' · '+items[item];
 const elem=(tag,value)=>{const el=document.createElement(tag);el.textContent=value;return el};
 const clockStart=420, clockEnd=1200;
 if(en){
-  document.documentElement.lang='en';document.title='sam · Tidehaven · RE:ME';
+  document.documentElement.lang='en';document.title='Sam · Tidehaven · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
   $('liveLink').href='live/?lang=en';
@@ -141,14 +141,14 @@ function note(idx,moving,finished){
   const row=table.days[day-1], job=journey.job;
   set('chapter',time(entries[idx].at));
   let text;
-  if(finished)text=t(total+' 盏灯都亮了。sam 回到了家，四周的生活到这里结束。','All '+total+' lights are on. sam is home. The four weeks are over.');
+  if(finished)text=t(total+' 盏灯都亮了。Sam 回到了家，四周的生活到这里结束。','All '+total+' lights are on. Sam is home. The four weeks are over.');
   else if(!idx)text=day===1?t('搬来第一天。带着房间里的记录，先去'+places[row.visit]+'看看。','Moving day. First stop from the room history · '+places[row.visit]+'.'):
-    t('早安。sam 从昨天的存档里找到了今天的安排。','Good morning. sam checks yesterday’s archive to plan the day.');
+    t('早安。Sam 从昨天的存档里找到了今天的安排。','Good morning. Sam checks yesterday’s archive to plan the day.');
   else if(moving)text=t('正在去'+places[active]+'的路上。'+(closure(day)?'今天有一段路在维修。':''),'On the way to '+places[active]+'.'+(closure(day)?' One street is closed today.':''));
   else if(idx===1)text=t(places[row.visit]+'这一站的记录是「'+(row.affect?'愉快':'不愉快')+'」，奖励 +'+row.reward+'。','At the '+places[row.visit].toLowerCase()+' · '+(row.affect?'pleasant':'unpleasant')+' record · reward +'+row.reward+'.');
   else if(idx===entries.length-1)text=day%7===0?t('回到家。换上新的软件存储片，今晚的档案已核对。','Home. This week’s archive was checked on a new software carrier.'):t('回到家。今天的经历已经存好。','Home. Today’s diary is saved.');
   else if(active===8)text=day===28?t('广场的灯亮起来了。今天不再接新委托。','The plaza lights are on. There are no new requests.'):row.direct?
-    t(friends[row.direct[1]]+'当面请 sam 明天带来'+items[row.direct[0]]+'。',friends[row.direct[1]]+' asked for a '+items[row.direct[0]].toLowerCase()+' tomorrow.'):
+    t(friends[row.direct[1]]+'当面请 Sam 明天带来'+items[row.direct[0]]+'。',friends[row.direct[1]]+' asked for a '+items[row.direct[0]].toLowerCase()+' tomorrow.'):
     t('今天只有一条转述，没有当面委托。明天不送件。','Only a rumor today. There will be no delivery tomorrow.');
   else if(idx===2)text=t('取到了'+items[job[0]]+'，接下来送给'+friends[job[1]]+'。','Picked up the '+items[job[0]].toLowerCase()+' for '+friends[job[1]]+'.');
   else text=t(friends[job[1]]+'收到了'+items[job[0]]+'，港边又亮起了一盏灯。',friends[job[1]]+' received the '+items[job[0]].toLowerCase()+'. Another harbor light comes on.');
@@ -185,8 +185,8 @@ function draw(){
   $('close').hidden=!finished;
   if(finished){
     const diff=plans.slice(0,28).filter(p=>p.visit!==p.withoutRoom).length;
-    set('close',t('四周结束。sam 已回家，完成 '+total+' 件委托。若只去掉房间计数，有 '+diff+' 个早晨会换个去处。本季不会再产生新任务。',
-      'Season complete. sam is home after '+total+' deliveries. Removing just the room counts would change '+diff+' morning stops. No new errands remain.'));
+    set('close',t('四周结束。Sam 已回家，完成 '+total+' 件委托。若只去掉房间计数，有 '+diff+' 个早晨会换个去处。本季不会再产生新任务。',
+      'Season complete. Sam is home after '+total+' deliveries. Removing just the room counts would change '+diff+' morning stops. No new errands remain.'));
   }
   harbor.draw({minutes,path,step,trace,active,names:places,labels,blocked:closure(day),walking:running&&moving,
     delivery:Boolean(journey.job)&&minutes>=690&&minutes<840,lamps:delivered,finished});

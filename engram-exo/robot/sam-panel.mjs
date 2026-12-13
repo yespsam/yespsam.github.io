@@ -45,14 +45,14 @@ export async function mount() {
       text = t('冷读、备份核验和主机提交完成。四天记录均可见。',
                'Cold read and backup checks finished. The host committed all four days.');
     } else if (r.case === 'commit-half') {
-      text = t('提交页只写了一半，整片字节却已一致。主机还没提交，sam 只能看到前三天。',
-               'Half the commit page was written. Both images match, but sam sees only three days until the host commits.');
+      text = t('提交页只写了一半，整片字节却已一致。主机还没提交，Sam 只能看到前三天。',
+               'Half the commit page was written. Both images match, but Sam sees only three days until the host commits.');
     } else if (r.case === 'before-publish') {
-      text = t('两片字节都一致，主机还没提交。sam 只看得到前三天。',
-               'Both images match, but the host has not committed. sam sees only the first three days.');
+      text = t('两片字节都一致，主机还没提交。Sam 只看得到前三天。',
+               'Both images match, but the host has not committed. Sam sees only the first three days.');
     } else {
-      text = t('第二片写入中断。第一片完整，sam 只看得到前三天。',
-               'Writing chip 02 stopped. Chip 01 is intact. sam sees only the first three days.');
+      text = t('第二片写入中断。第一片完整，Sam 只看得到前三天。',
+               'Writing chip 02 stopped. Chip 01 is intact. Sam sees only the first three days.');
     }
     $('read').textContent = text;
     slider.setAttribute('aria-valuetext', $('position').textContent + ' · ' + text);

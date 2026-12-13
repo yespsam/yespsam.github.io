@@ -11,7 +11,7 @@ const dayName=d=>t('第 '+d+' 天','Day '+d);
 const letter=n=>Number.isInteger(n)?'ABCD'[n]:'—';
 const feel=n=>n===null?t('感受未知','Affect unknown'):n?t('愉快','Pleasant'):t('不愉快','Unpleasant');
 if(en){
-  document.documentElement.lang='en';document.title='sam · Virtual room · RE:ME';
+  document.documentElement.lang='en';document.title='Sam · Virtual room · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
   $('town').href='../town/?day=1&lang=en';$('relay').href='relay/?lang=en';$('home').href='../../en.html';$('robot').href='../?lang=en';$('lang').textContent='中文';

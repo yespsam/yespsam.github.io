@@ -3,28 +3,35 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<meta name="theme-color" content="#060c12">
-<title>sam · 虚拟房间 · RE:ME</title>
+<meta name="theme-color" content="#030409">
+<title>Sam · 虚拟房间 · RE:ME</title>
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../type.css">
 <link rel="stylesheet" href="room.css?v=town">
 <script type="module" src="app.mjs?v=town"></script>
+<link rel="stylesheet" href="../../company.css">
+<script defer src="../../robot/navigation.js"></script>
 </head>
-<body>
-<header><nav class="wrap">
-<a id="home" href="../../" aria-label="RE:ME"><img src="../../mark.svg" alt="RE:ME" width="65" height="65"></a>
-<div class="navlinks"><a id="town" href="../town/?day=1" data-en="Tidehaven">潮汐镇</a><a id="relay" href="relay/" data-en="Relay ↗">跨日接力 ↗</a><a id="robot" href="../" data-en="Robot replay">机器人回放</a>
-<a id="lang" href="?lang=en">English</a></div></nav></header>
+<body class="replay">
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../lab.html" data-en="Lab" data-english-url="../../lab-en.html">实验室</a>
+    <a href="../../research.html" data-en="Research" data-english-url="../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main class="wrap">
+  <nav class="local-links"><a id="town" href="../town/?day=1" data-en="Tidehaven">潮汐镇</a><a id="relay" href="relay/" data-en="Relay ↗">跨日接力 ↗</a><a id="robot" href="../" data-en="Robot replay">机器人回放</a></nav>
   <div class="title">
-    <div><div class="kicker">RE:ME &nbsp; / &nbsp; SAM LAB &nbsp; / &nbsp; SYNTHETIC</div>
-      <h1><em>sam</em> <span data-en="Virtual room">的虚拟房间</span></h1>
+    <div><div class="kicker">RE:ME &nbsp; / &nbsp; Sam Lab &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1><em>Sam</em> <span data-en="Virtual room">的虚拟房间</span></h1>
     </div>
     <div class="batch" role="group" aria-label="批次" data-en-label="Batch">
       <button id="a" data-en="Initial">初测</button><button id="b" data-en="Replication">独立复验</button>
     </div>
   </div>
-  <p class="lead" data-en="Objects move each day. Can sam find them after a restart, even when a later message points elsewhere?">每天物品都会换位置。重启后，即使别人说了不同的地点，sam 还能找到它们吗？</p>
+  <p class="lead" data-en="Objects move each day. Can Sam find them after a restart, even when a later message points elsewhere?">每天物品都会换位置。重启后，即使别人说了不同的地点，Sam 还能找到它们吗？</p>
   <div class="lab">
     <section class="viewer">
       <div class="view">
@@ -69,7 +76,7 @@
   </section>
   <details>
     <summary data-en="Cold read receipt &amp; scope">冷读凭据与实验范围</summary>
-    <p data-en="A synthetic grid simulation. Objects are reported at observation points. Reward totals describe preference. A separate bit records synthetic affect. No human memory or emotion was measured.">这是合成网格模拟。sam 走到观察点才收到物品信息。偏好按累计奖励统计，感受是单独记录的合成标记。没有采集人的记忆或情绪。</p>
+    <p data-en="A synthetic grid simulation. Objects are reported at observation points. Reward totals describe preference. A separate bit records synthetic affect. No human memory or emotion was measured.">这是合成网格模拟。Sam 走到观察点才收到物品信息。偏好按累计奖励统计，感受是单独记录的合成标记。没有采集人的记忆或情绪。</p>
     <p data-en="Exploration reconstructs visits from the archive. Cold search plans a new route around two extra obstacles. File SPI retention is a model assumption.">探索回放按档案中的亲见时间重建路线。重启寻物会绕开两处新增障碍。文件 SPI 断电保留是模型设定，未测实体芯片。</p>
     <p id="receipt"></p><code id="hash"></code>
     <div class="evidence"><a id="download" download data-en="Cold image ↓">冷读镜像 ↓</a>
@@ -78,5 +85,6 @@
   </details>
   <footer><span data-en="Software simulation · Pending user review">软件模拟 · 待用户确认</span><a href="https://github.com/yespsam/engram-exo">GitHub ↗</a></footer>
 </main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span></footer>
 </body>
 </html>

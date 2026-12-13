@@ -57,6 +57,7 @@ function tick(now){
 }
 function sync(){
   const p=new URLSearchParams({batch,day});
+  if(batch==='a' && day===1 && !params.has('batch'))p.delete('batch');
   if(minutes===clockEnd)p.set('end',1);
   if(en)p.set('lang','en');
   history.replaceState(null,'','?'+p);

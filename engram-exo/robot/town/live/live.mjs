@@ -87,13 +87,13 @@ function report(){
 }
 function signal(kind){
   const caption={
-    live:t('正在直播','Live'),waiting:t('等下一次更新','Waiting for update'),
+    live:t('实时模拟中','Simulation running'),waiting:t('等下一次更新','Waiting for update'),
     stale:t('更新延迟','Delayed'),down:t('连接中断','Disconnected'),sync:t('正在同步','Syncing')
   }[kind];
   $('status').dataset.state=kind;set('status',caption);
   $('error').hidden=kind!=='down'&&kind!=='stale';
   if(!$('error').hidden)set('error',feed?t('画面已停在上一次核验的位置，正在自动重连。','Stopped at the last verified position. Reconnecting automatically.'):
-     t('暂时无法取得直播记录，正在重试。','Live data unavailable. Retrying automatically.'));
+     t('暂时无法取得实时模拟记录，正在重试。','Simulation data unavailable. Retrying automatically.'));
 }
 function paint(ts=performance.now()){
   if(!feed)return;

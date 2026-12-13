@@ -5,17 +5,10 @@
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="theme-color" content="#07121c">
 <title>sam 的潮汐镇 · RE:ME</title>
-<script>
-  // Deep links to days, endings and evidence still open the exact archived replay.
-  const query=new URLSearchParams(location.search);
-  if(!location.hash && !['day','batch','end','replay'].some(key=>query.has(key))){
-    location.replace('live/'+(query.get('lang')==='en'?'?lang=en':''));
-  }
-</script>
 <link rel="icon" href="../../mark.svg">
 <link rel="stylesheet" href="../../type.css">
 <link rel="stylesheet" href="town.css?v=live1">
-<script type="module" src="town.mjs?v=live1"></script>
+<script type="module" src="town.mjs?v=archive1"></script>
 </head>
 <body>
 <header><nav>

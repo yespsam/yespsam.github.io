@@ -78,7 +78,12 @@ body.home { display: grid; grid-template-rows: auto 1fr auto; overflow-x: clip }
   position: relative; width: min(50svh, 29rem, 78vw); aspect-ratio: 1;
   margin: clamp(26px,4.5svh,54px) 0 clamp(46px,7.5svh,84px);
 }
-.portrait img { position: relative; display: block; width: 100%; height: auto }
+.portrait img, .portrait canvas:not([hidden]) {
+  position: relative; display: block; width: 100%; height: auto;
+}
+.portrait canvas { cursor: grab; touch-action: pan-y pinch-zoom; user-select: none }
+.portrait canvas:active { cursor: grabbing }
+.portrait canvas:not([hidden]) + img { display: none }
 .portrait::before, .portrait::after, .portrait .pool, .pool::before, .pool::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
 }
@@ -176,7 +181,8 @@ body.home { display: grid; grid-template-rows: auto 1fr auto; overflow-x: clip }
 .replay .view::before, .replay .stage > .grid { display: none }
 .replay .intro { text-wrap: pretty }
 .replay .hero { margin-top: 0 }
-.replay main > footer { margin-block: 2.5rem 0; border: 0; color: var(--muted); font: var(--caption) }
+.replay .site-footer > p { max-width: 45rem; margin: .5rem auto 0; font: inherit; color: inherit }
+.replay .site-footer > a { display: block; margin-top: .75rem; color: var(--accent) }
 @media (max-width: 700px) {
   :root { --measure: calc(100% - 2.5rem); --copy: .9375rem/1.75 var(--sans); --control: 500 .875rem/1.45 var(--sans) }
   #navigation { min-height: 64px; gap: 1.1rem }

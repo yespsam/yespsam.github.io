@@ -41,7 +41,7 @@ canvas:active{cursor:grabbing}
 .hud,#hint,.tools,#detail{position:absolute}
 .hud{inset:14px auto auto 15px;pointer-events:none;font:14px var(--digits);gap:7px}
 .hud>*{padding:6px 11px;background:#061421cf;border:1px solid #55809c66;border-radius:7px}
-#state{font:13px/1.35 system-ui,sans-serif;color:white}
+#state{font:13px/1.35 var(--sans);color:white}
 #hint{bottom:18px;left:16px;font-size:13px;pointer-events:none;color:#d2eaf8;text-shadow:0 1px 3px #01121a}
 .tools{bottom:11px;right:12px;gap:5px}
 .tools button{font:18px var(--digits);width:37px;padding:0;background:#091c2ace}

@@ -14,7 +14,7 @@ h1{font-size:clamp(26px,3vw,40px);margin-top:7px}
 #days button{font:17px var(--digits);padding:7px 2px;min-height:40px}
 #days button[aria-pressed=true]{color:#062333;background:var(--aqua);border-color:var(--aqua)}
 .hud{color:#edfcff;gap:6px}
-#power{font:13px/1.4 system-ui,sans-serif}
+#power{font:13px/1.4 var(--sans)}
 #panel,.strip,#controls{padding:19px 21px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
 #panel{background:linear-gradient(145deg,#102837,#0a1927);display:flex;flex-direction:column;gap:14px;justify-content:space-between}
 #panel h2,.head h2{font-size:17px;text-align:left}

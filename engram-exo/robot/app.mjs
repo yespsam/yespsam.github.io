@@ -430,7 +430,8 @@ function mountDays(result, power) {
   const word = query.get('word') ?? (recovery ? '雨伞' : example?.word) ?? days[0].trials[0].word;
   const date = query.get('date') ?? (recovery ? days.at(-1) : days[0]).study_date;
   if (query.getAll('date').length > 1 || query.getAll('word').length > 1) throw Error('notFound');
-  lookupDay(result, date, word);
+  const uncommitted = pending && date === '2000-02-11';
+  if (!uncommitted) lookupDay(result, date, word);
   archiveDays = result;
   if (paired && !recovery) showBanks(result, raw[0].byteLength, power, t);
   for (const r of days[0].trials) $('cue').add(new Option(r.word, r.word));
@@ -457,6 +458,18 @@ function mountDays(result, power) {
   if (recovery) showRecovery(power, pending, t);
   $('daysDoc').hidden = twoSlots;
   $('dayPanel').hidden = $('history').hidden = false;
+  if (uncommitted) {
+    // Both slots have already been authenticated. Show the torn chip, never a fallback trial.
+    const message = t('第四天 · 未提交','Day 4 · Not committed');
+    phaseLinks(word, en);
+    $('cue').value = word;
+    $('selectedDate').textContent = date + ' · ' + message;
+    highlightBank(2, seal, power, t);
+    fail('notFound');
+    $('lockTitle').textContent = $('decision').textContent = message;
+    $('verify').textContent = t('半写片 · 拒读','Incomplete image · blocked');
+    return;
+  }
   selectDay(date, word);
 }
 

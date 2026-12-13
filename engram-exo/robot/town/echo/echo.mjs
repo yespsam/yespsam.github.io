@@ -15,15 +15,15 @@ const moods=t(['低落','紧张','安心','兴奋'],['Low','Tense','At ease','Ex
 const axes=t(['愉快度','激活度'],['Valence','Activation']);
 const ends=t([['不愉快','愉快'],['低激活','高激活']],[['Unpleasant','Pleasant'],['Low','High']]);
 const describe=t([
-  'B 从原始档案回想这一天。下方可查看同一个人归还同一件物品的四次记录。',
+  'B 读取原始档案中这一天的合成标记。下方可查看同一个人归还同一件物品的四次记录。',
   '每组只交换两次归还结果相同的感受，再让 A 重新学习。其余日期也可能受到影响。',
   '每组抹去一天的感受，保留全部事实。B 在缺记录的那一天会停下，不借用另一天的感受。',
   '事件仍在，所有感受都已移除。B 不能根据是否按时猜感受。'
 ],[
-  'B recalls this day from the original archive. Compare four meetings with this person and object below.',
+  'B reads the labels for this day from the original archive. Compare four meetings with this person and object below.',
   'A relearns after swapping feelings on two days with identical outcomes per group. Other days can be affected.',
   'Remove the feelings for one day per group. B must not borrow a feeling from another day.',
-  'All feelings were removed. The return time alone cannot tell B how it felt.'
+  'All feelings were removed. The return time alone cannot supply a label.'
 ]);
 const text=(id,s)=>$(id).textContent=s;
 const el=(tag,s='')=>{const e=document.createElement(tag);e.textContent=s;return e};
@@ -92,7 +92,7 @@ function show(){
   $('friend').value=who;$('item').value=obj;$('day').value=d+1;
   text('dayLabel',dayLabel(d));
   text('event',t(friends[who]+(met?'按时还了':'过了约定时间才还了')+items[obj],friends[who]+' returned the '+items[obj]+(met?' on time':' late')));
-  text('feeling',t('感受 · ','Feeling · ')+mood(row));
+  text('feeling',t('合成读数 · ','Synthetic value · ')+mood(row));
   draw(obj,[v,a]);
   text('explain',describe[modes.indexOf(mode)]);
   for(const btn of $('modes').children)mark(btn,btn.dataset.mode===mode);
@@ -147,7 +147,7 @@ function results(){
   if(mode==='swap')note+=t('交换的 24 天中，有 '+c.swapped.both_correct+' 天前后都答对。没动的 24 天里有 '+c.unchanged.replies_changed+' 天回答变了。',
     'Of 24 swapped days, '+c.swapped.both_correct+' were correct both times. Replies changed on '+c.unchanged.replies_changed+' of 24 untouched days.');
   else if(row.pairs)note+=t('把人、物、归还结果都相同的两天配成一对。'+row.pairs+' 对里，两天感受都答对的有 '+row.both+' 对。',
-    'B correctly recalled both days in '+row.both+' of '+row.pairs+' pairs with the same person, item and outcome.');
+    'B decoded both days correctly in '+row.both+' of '+row.pairs+' pairs with the same person, item and outcome.');
   text('contrast',note);
 }
 function fail(){

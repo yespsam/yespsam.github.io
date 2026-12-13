@@ -13,7 +13,7 @@ const people=t(['米拉','阿洛','诺瓦'],['Mira','Arlo','Nova']);
 const objects=t(['杯子','台灯','盆栽','书本'],['Cup','Lamp','Plant','Book']);
 const names=x=>people[x]??t('不选','No choice');
 if(en){
-  document.documentElement.lang='en';document.title='sam · Five restarts · RE:ME';
+  document.documentElement.lang='en';document.title='sam · Records after five cold reads · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   for(const n of document.querySelectorAll('[data-label]'))n.setAttribute('aria-label',n.dataset.label);
   $('conflictLink').href='../conflict/?lang=en';
@@ -102,8 +102,8 @@ function display(){
     'This B never received A’s records. Both versions lived through the same new events.');
   else if(time==='then')text=t('仍从第 '+day+' 天的冷片读。只取截至第 80 天的记录，重建当时的选择。',
     'Still reading the day '+day+' image. Only records up to day 80 enter this decision.');
-  else if(!used.length)text=t('五次记录都还在，只是已经排到最近十次之外。点「回想第 80 天」再看。',
-    'All five are still stored, but none is in the last ten. Try “Recall day 80”.');
+  else if(!used.length)text=t('五次记录都还在，只是已经排到最近十次之外。点「查第 80 天记录」再看。',
+    'All five are still stored, but none is in the last ten. Try “Read day 80”.');
   else text=t('这次用到其中 '+used.length+' 条。'+(diff?'有 '+diff+' 道选择跟着改变。':'守约次数变了，借给谁没变。'),
     used.length+' records count today. '+(diff?diff+' of 12 choices changed.':'The total changed, but the choices stayed the same.'));
   set('explain',text);

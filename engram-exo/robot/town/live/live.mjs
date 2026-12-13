@@ -19,7 +19,7 @@ const pressed=(id,v)=>$(id).setAttribute('aria-pressed',String(v));
 const time=ms=>new Date(ms).toLocaleTimeString(en?'en-GB':'zh-CN',{hour12:false});
 const harbor=createHarbor($('map'),i=>{set('detail',names[i]);$('detail').hidden=false});
 if(en){
-  document.documentElement.lang='en';document.title='sam live · Tidehaven · RE:ME';
+  document.documentElement.lang='en';document.title='Live simulation · Tidehaven · RE:ME';
   document.querySelectorAll('[data-en]').forEach(e=>e.textContent=e.dataset.en);
   document.querySelectorAll('[data-label]').forEach(e=>e.setAttribute('aria-label',e.dataset.label));
   for(const link of document.querySelectorAll('.townLabs a')){
@@ -36,9 +36,9 @@ function report(){
   const changed=plan.who!==plan.neutral;
   set('count','#'+(feed.slot-feed.birth+1));
   set('stamp',t('服务器更新 ','Server update ')+time(feed.savedAt));
-  set('policy',plan.explore?t('自由探索','Exploring'):changed?t('感受改变了选择','Feelings changed it'):t('选择一致','Same choice'));
+  set('policy',plan.explore?t('自由探索','Exploring'):changed?t('合成读数改变了选择','Readouts changed it'):t('选择一致','Same choice'));
   $('policy').classList.toggle('changed',changed);
-  const pair=[[t('只看履约','Past returns'),plan.neutral],[t('加入感受','With feelings'),plan.who]];
+  const pair=[[t('只看履约','Past returns'),plan.neutral],[t('加入合成读数','With readouts'),plan.who]];
   $('decision').replaceChildren(...pair.map(([label,who])=>{
     const el=elem('div');el.append(elem('small',label),elem('strong',friends[who]));return el;
   }));
@@ -48,15 +48,15 @@ function report(){
   if(plan.explore)why=t('这次是随机探索，暂时不按过去的经历排名。','This is a random exploration. Past encounters do not determine this choice.');
   else if(changed){
     const o=selected.affect>0?selected:ref;
-    why=t('想起第 '+o.prior+' 次和'+friends[o.who]+'的经历，感受给这次选择带来了 '+signed(o.affect)+' 分。',
-      'Recalling encounter #'+o.prior+' with '+friends[o.who]+' contributed '+signed(o.affect)+' to this choice.');
+    why=t('读取第 '+o.prior+' 次和'+friends[o.who]+'的合成记录，读数贡献 '+signed(o.affect)+' 分。',
+      'Reading record #'+o.prior+' with '+friends[o.who]+' contributed '+signed(o.affect)+' to this choice.');
   }else if(!plan.options.some(o=>o.prior))why=t('这件物品暂时没有可参考的记录，按本次抽签顺序选择。','No past record for this item yet. A draw breaks the tie.');
   set('whyNow',why);
   $('options').replaceChildren(...plan.options.map(o=>{
     const box=elem('div','','option'+(o.who===plan.who?' chosen':''));
     const left=elem('div');
     let memory=t('暂无这件物品的经历','No encounter for this item');
-    if(o.prior)memory='#'+o.prior+' · '+met(o.met)+' · '+t('回想','Recall ')+feeling(o.v,o.a);
+    if(o.prior)memory='#'+o.prior+' · '+met(o.met)+' · '+t('读数','Readout ')+feeling(o.v,o.a);
     left.append(elem('b',friends[o.who]),elem('small',memory));
     box.append(left,elem('span',plan.explore?'—':signed(o.fact+o.affect)));
     return box;
@@ -67,8 +67,8 @@ function report(){
     set('last','#'+n+' · '+friends[who]+' · '+objects[item]+' · '+met(m)+' · '+feeling(v,a));
   }else set('last',t('第一场约定正在进行。','The first appointment is underway.'));
   const shifts=visits.filter(r=>r[1]!==r[6]).length;
-  set('summary',t('最近 '+visits.length+' 次见面中，考虑感受后选了不同的人共 '+shifts+' 次。下方是见面时的记录。',
-    'Feelings changed the choice in '+shifts+' of the last '+visits.length+' encounters. These are the original reports.'));
+  set('summary',t('最近 '+visits.length+' 次见面中，加入合成读数后选了不同的人共 '+shifts+' 次。下方是见面时的记录。',
+    'Synthetic readings changed the choice in '+shifts+' of the last '+visits.length+' encounters. These are the original reports.'));
   const rows=visits.slice().reverse().filter(r=>!filtered||r[1]!==r[6]);
   $('events').replaceChildren(...rows.slice(0,expanded?48:6).map(([n,who,item,m,v,a,neutral])=>{
     const row=elem('div','','event');

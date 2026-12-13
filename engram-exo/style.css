@@ -24,7 +24,7 @@ a:focus-visible, button:focus-visible, summary:focus-visible { outline: 2px soli
 .mast-inner { min-height: 4.75rem; justify-content: space-between; gap: 1.5rem }
 .brand { margin-left: -.95rem }
 .brand-mark { display: block; height: auto }
-nav { gap: clamp(1.4rem,3vw,2.8rem) }
+nav { gap: clamp(.85rem,1.6vw,1.65rem) }
 nav a, .utilities a { display: inline-flex; align-items: center; min-height: 44px; font-size: .91rem; color: #c1cbd3; white-space: nowrap }
 nav a:hover, nav a[aria-current], .utilities a:hover, .footer a:hover, .text-link:hover { color: var(--accent) }
 .utilities { gap: 1.35rem }
@@ -124,7 +124,7 @@ html[lang="zh-CN"] h1 { font-size:clamp(2.7rem,4.85vw,4.25rem); line-height:1.2 
 .disclosure[open] { padding-bottom: 1.4rem }
 .timeline > p { margin-top: .8rem; color: var(--muted) }
 .timeline .disclosure a { display: inline-block; margin-block: .4rem }
-@media (max-width: 940px) {
+@media (max-width: 1190px) {
   .shell { width: 90% }
   .mast-inner { min-height: 4rem; flex-wrap: wrap; gap: 0 }
   .brand-mark { width: 3.7rem }
@@ -140,6 +140,8 @@ html[lang="zh-CN"] h1 { font-size:clamp(2.7rem,4.85vw,4.25rem); line-height:1.2 
   .mast.has-menu.open nav { display: grid; gap: 0; position: absolute; inset: 100% 0 auto; padding: .6rem 5% 1.2rem; max-height: calc(100dvh - 4.5rem); overflow: auto; background: #070c12; box-shadow: 0 32px 60px #0008 }
   .mobile-link { display: inline-flex }
   .mast.has-menu nav a { border-top: 1px solid var(--line); font-size: 1rem; min-height: 3.25rem }
+}
+@media (max-width: 940px) {
   .hero-inner { grid-template-columns: 46% 54% }
   .specimen figcaption { padding-inline:.9rem; font-size:.8rem }
   .model-title { letter-spacing:0 }

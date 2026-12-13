@@ -20,7 +20,7 @@ const order=()=>mode==='swap'?'AB':'BA';
 const support=row=>row.supports===null?'':order()[row.supports];
 if(en){
   document.documentElement.lang='en';
-  document.title='Two conflicting memories · sam · RE:ME';
+  document.title='Two conflicting reports · sam · RE:ME';
   for(const n of document.querySelectorAll('[data-en]'))n.textContent=n.dataset.en;
   for(const n of document.querySelectorAll('[data-label]'))n.setAttribute('aria-label',n.dataset.label);
   $('town').href='../?lang=en';$('retain').href='../retain/?lang=en';$('home').href='../../../en.html';set('lang','中文');

@@ -54,5 +54,5 @@ export function highlightBank(slot, seal, power, t) {
   $('target').textContent = seal.pins[i];
   $('archive').textContent = v.archive_sha256;
   $('elapsed').textContent = (v.off_ns / 1e9).toFixed(9) + ' s';
-  $('cmp').textContent = v.cmp_exit + t(' · 一致',' · Match');
+  $('cmp').textContent = v.cmp_exit + (v.cmp_exit ? t(' · 不一致',' · Mismatch') : t(' · 一致',' · Match'));
 }

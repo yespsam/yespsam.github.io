@@ -12,13 +12,13 @@ const labels=t(['原样交接','空档','错港','错位','撤回'],['As learned
 const meanings=t([
   '读回 A 从这个港口的成败里学到的 8 个数。',
   '从未学习过，8 个数都是零。平分时按规则选蓝船。',
-  '换成下一个港口的经验。档案完整，但那里的规律可能不同。',
+  '换成下一个港口的学习状态。档案完整，但那里的规律可能不同。',
   '还是同一组数，每个数却都换了一条线索。',
   '把读回的 8 个数清零，重新写入，断电再读。'
 ],[
   'The eight values A learned from success and failure at this port.',
   'All values start at zero. A tie defaults to blue.',
-  'A valid archive from the next port, where the rule can differ.',
+  'The learned state from the next port, where the rule can differ.',
   'Same values, each assigned to a different cue.',
   'Clear all eight values, write again, power cycle and read back.'
 ]);

@@ -4,7 +4,7 @@ function mountNavigation() {
   const mast = document.querySelector(".mast");
   const menu = document.querySelector("#menu");
   const nav = document.querySelector("#navigation");
-  const compact = matchMedia("(max-width: 940px)");
+  const compact = matchMedia("(max-width: 1190px)");
   const links = [...nav.querySelectorAll('a[href^="#"]')];
   const sections = links.map(link => document.getElementById(link.hash.slice(1)));
 

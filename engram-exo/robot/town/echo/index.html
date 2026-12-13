@@ -1,0 +1,79 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#091522">
+<title>sam 的四次约定 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="echo.css">
+<script type="module" src="echo.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="62" height="62"></a>
+  <a id="town" href="../#labs" data-en="← Tidehaven">← 潮汐镇</a>
+  <a href="#results" data-en="Results">实验结果</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="head">
+    <div><div class="tag">TIDEHAVEN &nbsp; / &nbsp; ECHO &nbsp; · &nbsp; SYNTHETIC</div>
+    <h1 data-en="Four meetings, four feelings">同一件事，四次不同的感受</h1></div>
+    <div id="batches"><button data-b="i" data-en="First run">初测</button><button data-b="r" data-en="Replication">独立复验</button></div>
+  </div>
+  <p data-en="sam A stored what happened each day. It learned how each meeting felt across 48 days. After a restart, can sam B recall a particular day’s feeling?">sam A 按天记下发生的事，用两组共享的数记住 48 天的感受。重启后，sam B 还能分清哪一次安心、哪一次紧张吗？</p>
+  <p id="loading" role="status" data-en="Checking four cold archives…">正在核对四份冷读档案…</p>
+  <div id="lab" hidden>
+    <div id="modes"></div>
+    <div class="grid">
+      <section class="scene">
+        <canvas id="canvas" width="1360" height="664" aria-hidden="true"></canvas>
+        <div class="story" role="status">
+          <h2 id="event"></h2>
+          <span id="feeling"></span>
+        </div>
+        <div class="controls">
+          <label for="day" id="dayLabel"></label>
+          <button id="prev" aria-label="前一天" data-label="Previous day">←</button>
+          <input id="day" type="range" min="1" max="48" value="7">
+          <button id="next" aria-label="后一天" data-label="Next day">→</button>
+        </div>
+      </section>
+      <aside>
+        <h2 data-en="B’s recall">B 回想起的感受</h2>
+        <p id="explain"></p>
+        <div id="axes"></div>
+        <p class="muted" data-en="Scores from −63 to +63 are uncertain. A missing record stays unknown. These scores measure retrieval, not emotional intensity.">读数在 −63 到 +63 之间就答未知。缺记录也答未知。读数表示线索匹配情况，不代表情绪有多强。</p>
+        <div class="compare">
+          <h3 data-en="Same day, before and after re-pairing">同一天，交换感受前后</h3>
+          <div id="pair"></div>
+          <p class="muted" id="notice"></p>
+        </div>
+      </aside>
+    </div>
+    <section class="card">
+      <div class="line"><h2 data-en="See all four meetings">把四次约定放在一起看</h2>
+        <div class="filters"><select id="friend" aria-label="人物" data-label="Person"></select><select id="item" aria-label="物品" data-label="Object"></select></div>
+      </div>
+      <div id="dates"></div>
+      <p id="lost"></p>
+    </section>
+    <section id="results" class="card">
+      <div class="line"><h2 id="title"></h2><span id="status"></span></div>
+      <div id="numbers"></div>
+      <p id="contrast"></p>
+      <p data-en="The two sam programs gave identical replies, including errors. The same stored association can mislead both. Changing other days can change what they recall for an untouched day.">两只 sam 的回答完全一样，连错误也一样。许多天的感受共用两组数，改动其他日子的感受，也可能影响本来没动过的那一天。</p>
+    </section>
+    <details class="card">
+      <summary data-en="How this works & cold-read evidence">实验方法与冷读凭据</summary>
+      <p id="proof"></p><code id="sha"></code>
+      <p data-en="Person, item, outcome and a presence bit are stored per day. A combines date, person and item to learn two shared vectors. B reads only a verified image. It never sees the original feeling labels. Missing and ambiguous records are withheld by explicit rules.">人物、物品、是否按时、有没有感受记录都按天保存。A 用日期、人物和物品作线索，把愉快度和激活度分别累加到两个共享向量中。B 只读核验过的冷片，看不到逐日感受原表。记录缺失和日期不明时，程序按预设规则保留未知。</p>
+      <p data-en="The browser verifies each image and reproduces B’s replies. Counts come from separate scoring after sealing. The room, symbols and four names illustrate synthetic labels. This is software with simulated power loss. It tests neither human memory nor subjective experience.">页面逐片核验，重算并核对 B 的全部回答。统计来自封存后的独立评分。房间、图标和四个感受词用于解释合成标签。断电保留由软件设定。本轮不检验人类记忆，也不能说明 sam 有主观感受。</p>
+      <a href="log/receipt.json" data-en="Cold-read receipt ↗">冷读回执 ↗</a> &nbsp; <a href="summary.json" data-en="Score summary ↗">评分汇总 ↗</a>
+    </details>
+  </div>
+</main>
+</body>
+</html>

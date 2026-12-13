@@ -24,6 +24,7 @@ if(en){
   document.documentElement.lang='en';document.title='sam · Tidehaven · RE:ME';
   document.querySelectorAll('[data-en]').forEach(el=>el.textContent=el.dataset.en);
   document.querySelectorAll('[data-en-label]').forEach(el=>el.setAttribute('aria-label',el.dataset.enLabel));
+  $('echoLink').href='echo/?day=7&lang=en';
   $('ferryLink').href='ferry/?lang=en';
   $('conflictLink').href='conflict/?lang=en';
   $('retainLink').href='retain/?lang=en';

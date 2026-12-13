@@ -1,0 +1,246 @@
+{
+  "i": {
+    "passed": true,
+    "modes": {
+      "original": {
+        "facts": 48,
+        "total": 48,
+        "correct": 47,
+        "wrong": 0,
+        "incomplete": 1,
+        "missing": 0,
+        "silent": 0,
+        "pairs": 24,
+        "both": 23,
+        "axes": {
+          "valence": {
+            "correct": 48,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "activation": {
+            "correct": 47,
+            "wrong": 0,
+            "unknown": 1
+          }
+        },
+        "bound": 47,
+        "misbound": 0
+      },
+      "swap": {
+        "facts": 48,
+        "total": 48,
+        "correct": 44,
+        "wrong": 1,
+        "incomplete": 3,
+        "missing": 0,
+        "silent": 0,
+        "pairs": 24,
+        "both": 20,
+        "axes": {
+          "valence": {
+            "correct": 47,
+            "wrong": 0,
+            "unknown": 1
+          },
+          "activation": {
+            "correct": 45,
+            "wrong": 1,
+            "unknown": 2
+          }
+        },
+        "bound": 45,
+        "misbound": 1
+      },
+      "omit": {
+        "facts": 48,
+        "total": 36,
+        "correct": 36,
+        "wrong": 0,
+        "incomplete": 0,
+        "missing": 12,
+        "silent": 12,
+        "pairs": 12,
+        "both": 12,
+        "axes": {
+          "valence": {
+            "correct": 36,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "activation": {
+            "correct": 36,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "bound": 36,
+        "misbound": 0
+      },
+      "facts": {
+        "facts": 48,
+        "total": 0,
+        "correct": 0,
+        "wrong": 0,
+        "incomplete": 0,
+        "missing": 48,
+        "silent": 48,
+        "pairs": 0,
+        "both": 0,
+        "axes": {
+          "valence": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "activation": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "bound": 0,
+        "misbound": 0
+      }
+    },
+    "contrasts": {
+      "swapped": {
+        "total": 24,
+        "both_correct": 24,
+        "replies_changed": 24
+      },
+      "unchanged": {
+        "total": 24,
+        "both_correct": 20,
+        "replies_changed": 3
+      },
+      "retained": {
+        "total": 36,
+        "both_correct": 35,
+        "replies_changed": 1
+      }
+    }
+  },
+  "r": {
+    "passed": true,
+    "modes": {
+      "original": {
+        "facts": 48,
+        "total": 48,
+        "correct": 44,
+        "wrong": 0,
+        "incomplete": 4,
+        "missing": 0,
+        "silent": 0,
+        "pairs": 24,
+        "both": 20,
+        "axes": {
+          "valence": {
+            "correct": 47,
+            "wrong": 0,
+            "unknown": 1
+          },
+          "activation": {
+            "correct": 45,
+            "wrong": 0,
+            "unknown": 3
+          }
+        },
+        "bound": 44,
+        "misbound": 0
+      },
+      "swap": {
+        "facts": 48,
+        "total": 48,
+        "correct": 45,
+        "wrong": 0,
+        "incomplete": 3,
+        "missing": 0,
+        "silent": 0,
+        "pairs": 24,
+        "both": 21,
+        "axes": {
+          "valence": {
+            "correct": 47,
+            "wrong": 0,
+            "unknown": 1
+          },
+          "activation": {
+            "correct": 46,
+            "wrong": 0,
+            "unknown": 2
+          }
+        },
+        "bound": 45,
+        "misbound": 0
+      },
+      "omit": {
+        "facts": 48,
+        "total": 36,
+        "correct": 35,
+        "wrong": 0,
+        "incomplete": 1,
+        "missing": 12,
+        "silent": 12,
+        "pairs": 12,
+        "both": 11,
+        "axes": {
+          "valence": {
+            "correct": 36,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "activation": {
+            "correct": 35,
+            "wrong": 0,
+            "unknown": 1
+          }
+        },
+        "bound": 35,
+        "misbound": 0
+      },
+      "facts": {
+        "facts": 48,
+        "total": 0,
+        "correct": 0,
+        "wrong": 0,
+        "incomplete": 0,
+        "missing": 48,
+        "silent": 48,
+        "pairs": 0,
+        "both": 0,
+        "axes": {
+          "valence": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 0
+          },
+          "activation": {
+            "correct": 0,
+            "wrong": 0,
+            "unknown": 0
+          }
+        },
+        "bound": 0,
+        "misbound": 0
+      }
+    },
+    "contrasts": {
+      "swapped": {
+        "total": 24,
+        "both_correct": 21,
+        "replies_changed": 24
+      },
+      "unchanged": {
+        "total": 24,
+        "both_correct": 20,
+        "replies_changed": 4
+      },
+      "retained": {
+        "total": 36,
+        "both_correct": 32,
+        "replies_changed": 3
+      }
+    }
+  }
+}

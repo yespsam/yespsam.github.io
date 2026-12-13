@@ -1,0 +1,91 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101a">
+<title>sam · 五次重启后的记忆 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../town.css">
+<link rel="stylesheet" href="retain.css">
+<script type="module" src="retain.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
+  <a id="graft" href="../graft/" data-en="Transfer">片段交接</a>
+  <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_RETENTION_RESULTS.md" data-en="Report ↗">报告 ↗</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">SAM LAB &nbsp; / &nbsp; RETENTION &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1 data-en="What survives five restarts?">重启五次，sam 还记得吗？</h1></div>
+    <div class="tabs" id="batch">
+      <button value="i" data-en="Mira · Book">米拉还书</button>
+      <button value="r" data-en="Arlo · Lamp">阿洛还台灯</button>
+    </div>
+  </div>
+  <p class="intro" data-en="B received five records from A, then lived through 40 more simulated days. Try asking about day 80 from the latest archive.">B 收到 A 的五次经历后，又过了 40 个模拟日。试着用最后一张冷片，问它第 80 天会怎么选。</p>
+  <div id="loading" role="status"></div>
+  <div id="result" hidden>
+    <div class="station">
+      <section class="viewer">
+        <div class="scene">
+          <canvas id="quay" tabindex="0" aria-label="海港模型，拖动或按左右键旋转" data-label="Harbor model. Drag or press the arrow keys to rotate."></canvas>
+          <div class="hud"><strong id="clock"></strong><span id="power"></span></div>
+          <div class="tools">
+            <button id="out" aria-label="缩小" data-label="Zoom out">−</button>
+            <button id="reset" aria-label="复位" data-label="Reset">◎</button>
+            <button id="in" aria-label="放大" data-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div class="viewerNote"><span data-en="3D illustration · Drag to orbit">三维示意 · 拖动旋转</span><span data-en="Lit slots count toward the choice">亮灯表示参与选择</span></div>
+        <div id="days"></div>
+      </section>
+      <section id="panel">
+        <div class="head"><b class="eyebrow">RECALL</b><span id="source"></span></div>
+        <div class="tabs" id="time">
+          <button value="now" data-en="Decide now">按当天选</button>
+          <button value="then" data-en="Recall day 80">回想第 80 天</button>
+        </div>
+        <div class="metrics">
+          <div><span data-en="Imported · Stored">导入后仍保存</span><strong id="stored"></strong></div>
+          <div><span data-en="In the last ten">参与这次选择</span><strong id="used"></strong></div>
+        </div>
+        <p id="explain" aria-live="polite"></p>
+        <div class="head"><h2 id="subject"></h2><span id="counts"></span></div>
+        <div id="picks"></div>
+        <div class="caption" data-en="B alone → with the import. Most promises kept in the last ten wins. Ties get no choice.">只用 B 亲见 → 参考导入。最近十次谁守约更多就借给谁，同分不选。</div>
+      </section>
+    </div>
+    <section class="strip">
+      <div class="head"><h2 data-en="Inspect the five records">核对五次记录</h2><span data-en="Select a date to compare sources">点日期对照来源</span></div>
+      <div id="slots"></div>
+      <div id="detailRow"></div>
+    </section>
+    <details id="decisions"><summary id="summary"></summary><div id="all"></div></details>
+  </div>
+  <section id="controls">
+    <div class="head"><h2 data-en="Compare archives">对照档案</h2><span data-en="Undo and fault cases use day 120">撤回和拒读检查固定在第 120 天</span></div>
+    <div id="modes">
+      <button value="mix" data-en="With import">保留导入</button>
+      <button value="b" data-en="No import">从未导入</button>
+      <button value="undo" data-en="Undo">撤回导入</button>
+      <button value="flip" data-en="Flip one bit">翻转一位</button>
+      <button value="stale" data-en="Stale image">误投旧片</button>
+    </div>
+  </section>
+  <details id="proof" hidden><summary data-en="Cold-read evidence · SHA-256">冷读凭据 · SHA-256</summary>
+    <p id="measurement"></p><div id="hashes"></div>
+    <a href="log/receipt.json" data-en="Sealed receipt ↗">封存回执 ↗</a>
+  </details>
+  <footer>
+    <a id="conflictLink" href="../conflict/" data-en="What happens when memories conflict? →">两份记忆相反，sam 信谁？ →</a>
+    <p data-en="Synthetic software test. Each scene illustrates one verified image. Simulated time and data retention are model assumptions. No human memories or emotions were measured. Awaiting user review.">合成数据上的软件检查。场景只示意冷片中的记录。模拟时间和断电保留由模型设定，未测量人的记忆或感受。待用户确认。</p>
+  </footer>
+</main>
+</body>
+</html>

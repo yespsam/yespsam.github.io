@@ -1,0 +1,85 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101a">
+<title>sam · 只传五次经历 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../town.css">
+<link rel="stylesheet" href="graft.css">
+<script type="module" src="graft.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
+  <a id="trust" href="../trust/" data-en="Full transfer">整档交接</a>
+  <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_GRAFT_RESULTS.md" data-en="Report ↗">报告 ↗</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div>
+      <div class="eyebrow">SAM LAB &nbsp; / &nbsp; SELECTIVE TRANSFER &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1 data-en="Five memories. Who would B choose?">只传五次经历，B 会怎么选？</h1>
+    </div>
+    <div id="batch" class="tabs">
+      <button value="i" data-en="Initial · Book">初测 · 还书</button>
+      <button value="r" data-en="Replication · Lamp">复验 · 还台灯</button>
+    </div>
+  </div>
+  <p class="intro" data-en="Two versions of sam lived through different events. B keeps its own archive. Try letting B consult five of A’s records when deciding who can borrow an item.">两个 sam 有不同的经历。B 保留自己的原档。让它参考 A 的五次记录，再看它愿意把东西借给谁。</p>
+  <div id="modes">
+    <button value="b" data-en="B alone">B 原档</button>
+    <button value="mix" data-en="Import from A">导入 A 的片段</button>
+    <button value="undo" data-en="Undo">撤回片段</button>
+    <button value="sham" data-en="Import B’s own">导入 B 自己的片段</button>
+    <button value="flip" data-en="Flip one bit">翻转一位</button>
+    <button value="misdelivery" data-en="Wrong archive">误投原档</button>
+  </div>
+  <div id="status" role="status" aria-live="polite"></div>
+  <div id="result" hidden>
+    <div class="console">
+      <section class="source">
+        <div class="eyebrow">01 &nbsp; / &nbsp; SOURCE</div>
+        <h2 id="subject"></h2>
+        <div id="timeline"></div>
+        <div id="apply">
+          <span data-en="Use these five records">选哪一行参与计算</span>
+          <div class="tabs" id="view">
+            <button value="personal" data-en="B’s own">只用亲见</button>
+            <button value="combined" data-en="Imported">参考导入</button>
+          </div>
+        </div>
+        <p id="rule"></p>
+      </section>
+      <section class="decisions">
+        <div class="eyebrow">02 &nbsp; / &nbsp; DECISION</div>
+        <h2 id="question"></h2>
+        <div id="total"></div>
+        <div id="meter" aria-hidden="true"></div>
+        <p id="math"></p>
+        <div id="effect"></div>
+      </section>
+    </div>
+    <details id="choices">
+      <summary id="summary"></summary>
+      <div id="all"></div>
+    </details>
+  </div>
+  <details id="proof" hidden>
+    <summary data-en="Cold-read evidence · SHA-256">冷读凭据 · SHA-256</summary>
+    <p id="clockInfo"></p>
+    <div id="hashes"></div>
+    <a href="log/receipt.json" data-en="Sealed receipt ↗">封存回执 ↗</a>
+  </details>
+  <footer>
+    <a id="retainLink" href="../retain/" data-en="Continue for five restarts →">再过 40 天，重启五次后还能想起吗？ →</a>
+    <p data-en="Synthetic software demonstration. Outcomes were set up in advance to change a choice. Feelings are stored labels and carry no vote. No human memory was collected or transferred.">合成数据上的软件演示。守约次数事先安排，用来检验选择会不会改变。感受是预设标记，不参与选人。没有采集或传输人的记忆。</p>
+    <p data-en="Each view uses one cold image. Power loss and retention are simulated. Awaiting user review.">每次只读一张冷片。断电与数据保留均为模型模拟。待用户确认。</p>
+  </footer>
+</main>
+</body>
+</html>

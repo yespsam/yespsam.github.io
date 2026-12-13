@@ -1,0 +1,100 @@
+nav,main{width:min(1190px,94%)}
+.hero{flex-wrap:wrap;margin:22px 0 6px}
+.eyebrow{font-size:13px}
+h1{font-size:clamp(26px,3.1vw,41px);letter-spacing:.01em;margin-top:8px}
+#modes{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:14px 0}
+#modes button{padding:11px 4px;font-size:14px}
+#modes button:nth-last-child(-n+2){color:var(--warm);border-color:#584737}
+#modes button[aria-pressed=true],#next{color:#09252d;background:var(--aqua);border-color:var(--aqua);font-weight:650}
+#modes button:nth-last-child(-n+2)[aria-pressed=true]{background:var(--warm);border-color:var(--warm)}
+#loading{font-size:15px;text-align:center}
+.desk{display:grid;grid-template-columns:minmax(0,1fr) 367px;gap:15px}
+.scene{flex:1;min-height:372px;position:relative;background:#081727}
+#hint{font-size:12px}
+#lab{outline-offset:-4px}
+.hud{max-width:90%;flex-wrap:wrap}
+#case{color:#f1fbff;font:14px/1.4 system-ui,sans-serif}
+#voices{display:grid;grid-template-columns:1fr 1fr;border-top:1px solid var(--line)}
+#voices>div{padding:13px 15px;text-align:center}
+#voices strong{display:inline-block;margin-left:12px;color:var(--fg);font-size:18px}
+#voices b{font:600 19px var(--instrument)}
+#voices small{color:var(--muted);display:block;margin-top:4px;font-size:13px}
+#aClaim{background:#0c2833;color:var(--aqua)}
+#bClaim{background:#262327;color:var(--warm);border-left:1px solid var(--line)}
+#decision,.cases{border-radius:15px;border:1px solid var(--line);background:var(--panel);padding:20px;min-width:0}
+#decision{display:flex;flex-direction:column;justify-content:space-between;gap:12px;background:linear-gradient(155deg,#102835,#0b1926)}
+.head,.row{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.head>span,#later,.cases p{color:#b4cbda;font-size:13px}
+#later{min-height:45px;margin:3px 0}
+.row{border-top:1px solid var(--line);padding-top:11px;font-size:14px}
+.row strong{color:var(--warm);font-size:14px}
+.row strong.timed{font:24px var(--digits)}
+.outcome{background:#071722;padding:16px;border-radius:11px;border:1px solid var(--line);min-height:154px}
+#supports{font-size:14px}
+[data-sam="A"]{color:var(--aqua)}
+[data-sam="B"]{color:var(--warm)}
+#finding{text-align:left;font:800 29px/1.3 var(--heading);margin:6px 0 8px}
+#why{font-size:14px;line-height:1.55;color:#cadce8}
+#next{min-height:43px;font-size:15px}
+#next:hover{background:#b5fffb}
+.cases,details{margin-top:14px}
+.cases .head{flex-wrap:wrap}
+.cases h2{text-align:left;font-size:17px}
+#visits{display:grid;grid-template-columns:repeat(12,1fr);gap:6px;margin:13px 0}
+#visits button{font:15px var(--digits);padding:8px 1px;display:flex;justify-content:center;align-items:center;gap:7px}
+#visits button[aria-pressed=true]{border-color:var(--aqua);background:#144352}
+#visits b{font-weight:400;font-size:13px}
+#visits b[data-sam=""]{color:var(--muted)}
+#visits .changed{box-shadow:inset 0 -3px #ffa164}
+details{padding:14px 20px}
+summary{font-size:14px}
+#measurement{margin-top:12px}
+@media(max-width:1050px){
+ .desk{grid-template-columns:minmax(0,1fr) 315px;gap:12px}
+ #decision,.cases{padding:15px}
+ .outcome{padding:12px}
+ #modes button{font-size:13px}
+}
+@media(max-width:870px){
+ .desk{grid-template-columns:1fr}
+ .scene{min-height:0;height:clamp(240px,56vw,400px);flex:auto}
+ #modes{grid-template-columns:repeat(3,1fr)}
+ #visits{grid-template-columns:repeat(6,1fr)}
+ #later{min-height:0}
+ .outcome{min-height:0}
+ .hero{margin-top:16px}
+ #decision{gap:10px}
+ .row{padding-top:8px}
+ #decision{display:grid;grid-template-columns:1fr 1fr}
+ #decision>*:not(.row){grid-column:1/-1}
+ .row{flex-direction:column;align-items:flex-start;gap:3px}
+ .row strong.timed{font-size:19px}
+}
+@media(max-width:600px){
+ .hero{gap:8px}
+ .hero>div:first-child{flex-basis:100%}
+ #batch,#batch button{flex:1;min-height:36px}
+ .eyebrow{font-size:11px}
+ h1{font-size:24px}
+ .intro{font-size:13px;margin-top:9px}
+ #modes{gap:5px;margin:10px 0}
+ #modes button{font-size:12px;min-height:40px;padding:7px 2px}
+ #hint{font-size:10px;left:9px;bottom:9px}
+ #case{font-size:12px}
+ #voices>div{padding:9px 2px}
+ #voices b{font-size:16px}
+ #voices strong{font-size:15px;margin-left:7px}
+ #voices small{font-size:11px}
+ #decision,.cases,details{padding:13px}
+ #visits button{gap:4px;min-height:39px;font-size:14px}
+ .head>span,#later,.cases p{font-size:12px}
+ #finding{font-size:23px}
+ .tools{bottom:5px;right:5px}
+ .tools button{min-height:31px;width:33px}
+}
+@media(max-width:368px){
+ #retain{display:none}
+ #visits{grid-template-columns:repeat(4,1fr)}
+ #modes button{font-size:11px}
+ h1{font-size:22px}
+}

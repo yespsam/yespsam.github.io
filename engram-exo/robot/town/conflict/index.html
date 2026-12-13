@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101a">
+<title>两份相反的记忆 · sam · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../town.css">
+<link rel="stylesheet" href="conflict.css">
+<script type="module" src="conflict.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
+  <a id="retain" href="../retain/" data-en="Restarts">重启实验</a>
+  <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_CONFLICT_RESULTS.md" data-en="Report ↗">实验报告 ↗</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">SAM LAB &nbsp; / &nbsp; MEMORY CONFLICT &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1 data-en="Two memories. Who does sam trust?">两份记忆相反，sam 信谁？</h1>
+    </div>
+    <div class="tabs" id="batch">
+      <button value="i" data-en="Initial">初测</button>
+      <button value="r" data-en="Replication">独立复验</button>
+    </div>
+  </div>
+  <p class="intro" data-en="Same person, same item, same day. Check what changes as evidence arrives. The deadline is 18:00, including exactly 18:00.">同一天、同一个人、同一件东西。两个 sam 却记得完全相反。按顺序加入证据，看看判断怎么变。18:00 整归还也算准时。</p>
+  <div id="modes">
+    <button value="clash" data-en="01  Conflict">01　说法相反</button>
+    <button value="later" data-en="02  Later visit">02　后来又借</button>
+    <button value="one" data-en="03  First log">03　一路回执</button>
+    <button value="both" data-en="04  Both logs">04　两路核对</button>
+    <button value="swap" data-en="Swap order">交换顺序</button>
+    <button value="fast" data-en="Clocks +10 min">双钟快 10 分钟</button>
+  </div>
+  <div id="loading" role="status"></div>
+  <div id="result" hidden>
+    <div class="desk">
+      <section class="viewer">
+        <div class="scene">
+          <canvas id="lab" tabindex="0" aria-label="两个 sam 的三维示意，拖动或按左右键旋转" data-label="3D illustration. Drag or use arrow keys to rotate."></canvas>
+          <div class="hud"><strong id="case"></strong></div>
+          <div id="hint" data-en="3D illustration · Drag to rotate">三维示意 · 拖动旋转</div>
+          <div class="tools">
+            <button id="out" aria-label="缩小" data-label="Zoom out">−</button>
+            <button id="reset" aria-label="复位" data-label="Reset">◎</button>
+            <button id="in" aria-label="放大" data-label="Zoom in">+</button>
+          </div>
+        </div>
+        <div id="voices"><div id="aClaim"></div><div id="bClaim"></div></div>
+      </section>
+      <section id="decision">
+        <div class="head"><b class="eyebrow">EVIDENCE</b><span id="order"></span></div>
+        <div id="later"></div>
+        <div class="row"><span data-en="Return locker">归还柜</span><strong id="locker"></strong></div>
+        <div class="row"><span data-en="Inventory">入库系统</span><strong id="intake"></strong></div>
+        <div class="outcome" aria-live="polite">
+          <div class="head"><span data-en="Reader’s finding">读端判断</span><b id="supports"></b></div>
+          <h2 id="finding"></h2><p id="why"></p>
+        </div>
+        <button id="next"></button>
+      </section>
+    </div>
+    <section class="cases">
+      <div class="head"><h2 data-en="Choose a visit">切换借还记录</h2><span id="tally"></span></div>
+      <div id="visits"></div>
+      <p id="guide"></p>
+    </section>
+    <details id="proof">
+      <summary data-en="Cold-read evidence · SHA-256">冷读凭据 · SHA-256</summary>
+      <p id="measurement"></p><div id="hashes"></div>
+      <a href="log/receipt.json" data-en="Sealed receipt ↗">封存回执 ↗</a>
+    </details>
+  </div>
+  <footer>
+    <p data-en="Synthetic software test. A fixed rule requires two logs from the same visit on the same side of the deadline. Neither feelings nor later visits get a vote.">合成软件实验。事先规定，只有同一次归还的两份回执都说准时或都说逾期，读端才下判断。感受和后来另一次表现不投票。</p>
+    <p data-en="Power and retention are simulated. No human memory or emotion was measured. Awaiting user review.">断电和数据保留为模拟设定。没有测量人的记忆或感受。待用户确认。</p>
+  </footer>
+</main>
+</body>
+</html>

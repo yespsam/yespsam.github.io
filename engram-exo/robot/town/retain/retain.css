@@ -1,0 +1,93 @@
+nav,main{width:min(1216px,94%)}
+.hero{flex-wrap:wrap;margin:22px 0 8px}
+h1{font-size:clamp(26px,3vw,40px);letter-spacing:.01em;margin-top:7px}
+.eyebrow{font-size:13px}
+.station{display:grid;grid-template-columns:minmax(0,1fr) 359px;gap:16px}
+.scene{position:relative;flex:1;min-height:403px;aspect-ratio:auto;background:#0d223a}
+.viewerNote,.head,.metrics,.pick{display:flex;justify-content:space-between;align-items:center;gap:12px}
+.viewerNote,.head>span,.caption,.metrics span{font-size:13px;color:var(--muted)}
+.viewerNote{font-size:12px;padding:9px 16px 5px}
+.viewerNote span+span{display:flex;align-items:center;gap:7px}
+.viewerNote span+span:before{content:"";width:13px;height:5px;background:var(--aqua);border-radius:2px;box-shadow:0 0 8px #78f2eb66}
+#quay{outline-offset:-3px}
+#days{display:grid;grid-template-columns:repeat(6,1fr);gap:6px;padding:6px 15px 14px}
+#days button{font:17px var(--digits);padding:7px 2px;min-height:40px}
+#days button[aria-pressed=true]{color:#062333;background:var(--aqua);border-color:var(--aqua)}
+.hud{color:#edfcff;gap:6px}
+#power{font:13px/1.4 system-ui,sans-serif}
+#panel,.strip,#controls{padding:19px 21px;background:var(--panel);border:1px solid var(--line);border-radius:15px}
+#panel{background:linear-gradient(145deg,#102837,#0a1927);display:flex;flex-direction:column;gap:14px;justify-content:space-between}
+#panel h2,.head h2{font-size:17px;letter-spacing:.01em;text-align:left}
+#time button{flex:1;padding:7px 2px;font-size:14px}
+.metrics{border-top:1px solid var(--line);padding-top:12px}
+.metrics>div{flex:1}
+.metrics>div+div{border-left:1px solid var(--line);padding-left:23px}
+.metrics strong{display:block;font:600 46px/1.08 var(--instrument);color:var(--aqua);margin-top:3px}
+.metrics strong small{font:19px var(--digits)}
+.metrics>div+div strong{color:var(--warm)}
+#explain{font-size:14px;line-height:1.65;color:#d1e4ed;min-height:3.3em}
+#counts{font:18px var(--digits);color:var(--aqua)}
+.pick{border-top:1px solid var(--line);padding:10px 0;font-size:14px}
+.pick strong{white-space:nowrap}
+.pick small{font:13px var(--digits);margin-right:7px}
+.pick .change{color:var(--aqua)}
+.caption{line-height:1.6}
+#all{display:grid;grid-template-columns:1fr 1fr;column-gap:32px;margin-top:12px}
+details,.strip,#controls{margin-top:14px}
+details{padding:14px 21px}
+summary{font-size:14px}
+#slots{display:grid;grid-template-columns:repeat(5,1fr);gap:8px;margin:14px 0 10px}
+#slots button{display:flex;gap:8px;align-items:center;justify-content:space-between;padding:9px 13px}
+#slots b{font:17px var(--digits)}
+#slots span{font-size:13px;color:#bdd3df}
+#slots .live span{color:var(--aqua)}
+#slots button[aria-pressed=true]{border-color:var(--aqua)}
+#detailRow{font-size:14px;display:flex;gap:8px 24px;flex-wrap:wrap;color:#d5e3ef}
+#detailRow :first-child{color:var(--warm)}
+#modes{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px;font-size:14px}
+#measurement{margin-top:12px}
+#loading{padding:24px;margin-top:12px;border:1px solid #825d45;border-radius:13px;background:#241d1b}
+@media(max-width:1050px){
+ .station{grid-template-columns:minmax(0,1fr) 318px;gap:12px}
+ #panel{padding:16px;gap:10px}
+ #slots button{padding:8px}
+}
+@media(max-width:840px){
+ .station{grid-template-columns:1fr}
+ .scene{flex:auto;min-height:0;height:clamp(325px,64vw,438px)}
+ .hero{margin-top:15px;gap:9px}
+ #all{grid-template-columns:1fr}
+ #slots button{flex-direction:column;gap:3px}
+ #panel,.strip,#controls,details{padding:14px}
+ #panel{gap:12px}
+ #explain{min-height:0}
+ .metrics strong{font-size:36px}
+ .metrics span{font-size:12px}
+ #batch,#batch button{flex:1;white-space:nowrap}
+}
+@media(max-width:560px){
+ .tabs button{min-height:36px}
+ .eyebrow{font-size:11px;letter-spacing:.085em}
+ #days{padding:4px 9px 10px;gap:4px}
+ #days button{font-size:15px}
+ .head{gap:5px;flex-wrap:wrap}
+ .head>span,#detailRow,.caption{font-size:12px}
+ .viewerNote{font-size:11px;padding-inline:10px}
+ .hud{inset:9px auto auto 9px}
+ .tools{bottom:7px;right:8px}
+ #power{font-size:11px}
+ #slots{gap:4px}
+ #slots button{padding:8px 2px}
+ #slots b{font-size:15px}
+ #slots span{font-size:11px}
+ #panel h2,.head h2{font-size:16px}
+ #detailRow{flex-direction:column;gap:4px}
+ .pick{font-size:13px}
+ .scene{height:clamp(300px,86vw,385px)}
+ #modes button{font-size:13px}
+}
+@media(max-width:370px){
+ #graft{display:none}
+ h1{font-size:23px}
+ .intro{font-size:13px}
+}

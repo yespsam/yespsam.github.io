@@ -1,0 +1,80 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101a">
+<title>sam · 同镇换档对照 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../town.css">
+<link rel="stylesheet" href="twins.css">
+<script type="module" src="twins.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="season" href="../" data-en="← First season">← 第一季</a>
+  <a href="#proof" data-en="Evidence">核对凭据</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">SAM &nbsp; / &nbsp; TIDEHAVEN &nbsp; + &nbsp; SYNTHETIC</div>
+      <h1 data-en="One town, two histories">同一个镇，两份旧档</h1></div>
+    <div class="tabs" id="worlds"><button value="c" data-en="Town C">C 镇</button><button value="d" data-en="Town D">D 镇</button></div>
+  </div>
+  <p class="intro" data-en="Same errands, road closures and rewards at each stop. With a different 100-day room archive, where does sam go first?">委托、封路和各地的奖励都一样。换一份搬家前的百日档案，sam 早上会去哪儿？</p>
+  <div id="loading" role="status" data-en="Verifying both pairs of archives…">正在核对两组冷读档案…</div>
+  <div id="session" hidden>
+    <div class="bar">
+      <div class="tabs" id="modes">
+        <button value="life" data-en="Separate lives">各自生活</button>
+        <button value="a" data-en="Keep A’s past">固定 A 的昨天</button>
+        <button value="b" data-en="Keep B’s past">固定 B 的昨天</button>
+      </div>
+      <p id="modeNote"></p>
+    </div>
+    <div class="pair">
+      <section class="pane" id="left">
+        <div class="cap"><b>A</b><span></span><strong></strong></div>
+        <canvas tabindex="0" aria-label="房间档案 A 的早晨路线" data-en-label="Morning route using room archive A"></canvas>
+        <div class="foot"></div>
+      </section>
+      <section class="pane" id="right">
+        <div class="cap"><b>B</b><span></span><strong></strong></div>
+        <canvas tabindex="0" aria-label="房间档案 B 的早晨路线" data-en-label="Morning route using room archive B"></canvas>
+        <div class="foot"></div>
+      </section>
+    </div>
+    <div class="transport">
+      <button id="play"></button><output id="clock"></output>
+      <input id="seek" type="range" min="0" max="120" step="1" value="0" aria-label="两条路线的同步进度" data-en-label="Synchronized time">
+      <button id="reset" data-en="Reset views">视角复位</button>
+    </div>
+    <section class="days">
+      <div class="bar">
+        <div class="date"><button id="prev" aria-label="前一天" data-en-label="Previous day">‹</button>
+          <h2 id="day"></h2><button id="next" aria-label="下一天" data-en-label="Next day">›</button></div>
+        <p id="summary"></p>
+      </div>
+      <div id="strip"></div>
+      <div class="bar"><p id="reason" aria-live="polite"></p><button id="other" data-en="Next difference →">下一个分路日 →</button></div>
+    </section>
+    <p class="handoff"><a id="trustLink" href="../trust/" data-en="Next · What can the new sam recall? →">下一步 · 把经历交给新 sam →</a></p>
+    <details id="proof">
+      <summary data-en="How we checked the morning routes">这两条路线怎么核对？</summary>
+      <p data-en="Each side starts with a room archive. In separate lives, each uses its own town diary. Keeping A or B’s past gives both sides the same town diary through last night. The alternate plan never changes the diary.">两边各用一份搬家前的房间档案。「各自生活」时，两边各读自己的镇上日记。「固定昨天」时，两边共用同一本截至昨晚的镇上日记。只换早晨的档案不会改写日记。</p>
+      <p data-en="Room reward totals plus earlier morning rewards, minus five per recent visit in the past four mornings. Ties rotate by date. The browser checks both sets of plans before drawing. Time between stops is illustrative.">第一站按房间累计奖励加上镇里历次早晨的奖励计算。过去四个早晨每去过一次就扣五分，平分时按日号轮换。浏览器核对两组计划后再画路线。沿途时间为示意。</p>
+      <div id="hashes"></div>
+      <div class="links">
+        <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TOWN_TWINS_PROTOCOL.md" data-en="Protocol (Chinese)">运行前协议</a>
+        <a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TOWN_TWINS_RESULTS.md" data-en="Results (Chinese)">逐日结果</a>
+        <a href="log/receipt.json" data-en="Sealed receipts">封存回执</a>
+      </div>
+    </details>
+  </div>
+  <footer data-en="Synthetic software replay · Fixed rules · Awaiting user confirmation">合成数据 · 按固定规则模拟 · 待用户确认</footer>
+</main>
+</body>
+</html>

@@ -1,0 +1,103 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#06101a">
+<title>sam · 经历交接实验室 · RE:ME</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../town.css">
+<link rel="stylesheet" href="trust.css">
+<script type="module" src="trust.mjs"></script>
+</head>
+<body>
+<header><nav>
+  <a id="home" href="../../../"><img src="../../../mark.svg" alt="RE:ME" width="68" height="68"></a>
+  <a id="town" href="../" data-en="Tidehaven">潮汐镇</a>
+  <a id="graftLink" href="../graft/" data-en="Five records">只传五次</a>
+  <a id="report" href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TRUST_RESULTS.md" data-en="Report ↗">结果报告 ↗</a>
+  <a id="lang" href="?lang=en">English</a>
+</nav></header>
+<main>
+  <div class="hero">
+    <div><div class="eyebrow">SAM LAB &nbsp; / &nbsp; MEMORY HANDOFF &nbsp; / &nbsp; SYNTHETIC</div>
+      <h1 data-en="What can the next sam recall?">把经历交给下一个 sam</h1></div>
+    <div class="filters">
+      <select id="batch" aria-label="批次" data-label="Batch"><option value="i" data-en="Initial">初测</option><option value="r" data-en="Replication">独立复验</option></select>
+      <select id="room" aria-label="旧实例" data-label="Old instance"><option value="a" data-en="Original A">原实例 A</option><option value="b" data-en="Original B">原实例 B</option></select>
+    </div>
+  </div>
+  <p class="intro" data-en="The old process exited after 80 simulated days. The new one got a single archive and a trusted checksum. Can it decide whom to ask for help?">旧程序经历 80 个模拟日后退出。新程序只拿到一张存储片和校验值，还能根据过去的经历决定找谁帮忙吗？</p>
+  <div id="modes" class="tabs">
+    <button value="own" data-en="Own archive">自己档</button>
+    <button value="swap" data-en="Swap">换档</button>
+    <button value="gap" data-en="One gap">少一条</button>
+    <button value="rumor" data-en="Hearsay">仅转述</button>
+    <button value="blank" data-en="Blank">空片</button>
+    <button value="flip" data-en="Bit flip">翻位</button>
+    <button value="wrong" data-en="Wrong delivery">误投</button>
+  </div>
+  <div id="loading" role="status" data-en="Verifying the sealed transfer…">正在核对封存的交接记录…</div>
+  <div id="verified" hidden>
+    <section class="path">
+      <svg class="symbols" aria-hidden="true"><defs>
+        <symbol id="sam" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="2.4">
+          <path d="M32 6v8M17 49l-3 10m33-10 3 10M7 26v10m50-10v10"/>
+          <circle cx="32" cy="6" r="3" fill="currentColor"/>
+          <rect x="11" y="14" width="42" height="34" rx="13" fill="#102b3a"/>
+          <rect x="16" y="20" width="32" height="21" rx="9" fill="#031323"/>
+          <path d="M25 28v5m14-5v5" stroke-width="4" stroke-linecap="round"/>
+          <path d="M21 53h22v6H21z" fill="currentColor"/></g></symbol>
+        <symbol id="archive" viewBox="0 0 64 64"><g stroke="currentColor" stroke-width="2" fill="#092131">
+          <rect x="12" y="12" width="40" height="40" rx="6"/><rect x="20" y="20" width="24" height="24" rx="2"/>
+          <path d="M21 5v7m11-7v7m11-7v7M21 52v7m11-7v7m11-7v7M5 21h7m-7 11h7m-7 11h7M52 21h7m-7 11h7m-7 11h7M25 28h14m-14 8h14"/></g></symbol>
+      </defs></svg>
+      <div class="point"><svg aria-hidden="true"><use href="#sam"/></svg><div><strong id="source"></strong><small data-en="Process exited">进程已退出</small></div></div>
+      <i></i>
+      <div class="point"><svg aria-hidden="true"><use href="#archive"/></svg><div><strong id="drive"></strong><small id="power"></small></div></div>
+      <i></i>
+      <div class="point"><svg aria-hidden="true"><use href="#sam"/></svg><div><strong data-en="New sam">新 sam</strong><small id="readout"></small></div></div>
+    </section>
+    <p id="context"></p>
+    <section id="result" hidden>
+      <div class="card">
+        <div class="request">
+          <div class="eyebrow" data-en="New request">新委托</div>
+          <h2 id="question"></h2>
+          <div class="filters">
+            <select id="item" aria-label="物品" data-label="Object"></select>
+            <select id="pair" aria-label="可选居民" data-label="Residents"></select>
+          </div>
+          <p data-en="Only the last ten first-hand outcomes for this item count. The higher total wins. Missing evidence or a tie means no choice.">只看这件物品最近十次亲见的结果。谁守约多就选谁。记录不全或同分就不选。</p>
+        </div>
+        <div class="decision" aria-live="polite">
+          <span data-en="New sam’s choice">新 sam 的选择</span>
+          <h2 id="choice"></h2>
+          <p id="why"></p>
+        </div>
+      </div>
+      <section class="journalView">
+        <div class="section">
+          <h2 id="ledgerTitle"></h2>
+          <div class="legend"><span class="ok" data-en="Kept">守约</span><span class="miss" data-en="Missed">失约</span><span data-en="Unknown">未知</span></div>
+        </div>
+        <p data-en="Select a day to see the outcome and the separately recorded feeling. Only the later half informs the choice.">点击日号查看当天结果和单独记录的感受。只有后半段参与选择。</p>
+        <div id="grid"></div>
+        <div id="event" aria-live="polite"></div>
+      </section>
+    </section>
+    <details id="proof">
+      <summary data-en="Transfer receipts and limits">查看交接凭据与适用范围</summary>
+      <p data-en="The browser verifies the image and recomputes the reply before display. The archive carries observations, never a ranking or a choice. Each full history has matching totals and the same final four outcomes for each person and item.">页面先验整片，再从档案重算，核对封存答复后展示。片内只保存观察。两份完整档案里，每人每件事的守约总数和最后四次结果都相同，没有保存排名或选择。</p>
+      <div id="hashes"></div>
+      <div class="links"><a href="https://github.com/yespsam/engram-exo/blob/main/docs/SAM_TRUST_PROTOCOL.md" data-en="Protocol (Chinese)">运行前协议</a><a href="log/receipt.json" data-en="Receipts">投送回执</a></div>
+    </details>
+  </div>
+  <footer>
+    <span data-en="Synthetic records · Software check · Awaiting user confirmation">合成记录 · 软件检查 · 待用户确认</span>
+    <p data-en="The transfer uses coded events and a fixed rule. Feelings are synthetic tags. Retention during a simulated power loss is part of the model. This does not test human memory or identity.">交接的是预先编码的事件，选择遵循固定规则，感受是合成标记。模拟断电保留由模型设定。未测试真实芯片、人的记忆或身份延续。</p>
+  </footer>
+</main>
+</body>
+</html>

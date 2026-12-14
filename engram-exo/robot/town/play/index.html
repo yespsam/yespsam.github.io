@@ -12,12 +12,14 @@
 <script type="module" src="play.mjs"></script>
 </head>
 <body>
-<header class="site-header"><nav id="navigation">
-  <a class="site-brand" href="../../../" data-url="../../../en.html" aria-label="RE:ME"><span>RE:ME</span></a>
-  <a href="../../../lab.html" data-url="../../../lab-en.html" data-en="Lab">实验室</a>
-  <a href="../../../research.html" data-url="../../../research-en.html" data-en="Research">研究进展</a>
-  <a href="?lang=en" data-url="./" data-en="中文">English</a>
-</nav></header>
+<header class="site-header">
+  <div id="navigation" role="navigation">
+    <a class="site-brand" id="home" href="../../../" aria-label="RE:ME"><span>RE:ME</span></a>
+    <a href="../../../lab.html" data-en="Lab" data-english-url="../../../lab-en.html">实验室</a>
+    <a href="../../../research.html" data-en="Research" data-english-url="../../../research-en.html">研究进展</a>
+    <a id="lang" href="?lang=en">English</a>
+  </div>
+</header>
 <main id="game">
   <section id="stage">
     <canvas id="world" aria-label="潮汐镇街景" tabindex="-1"></canvas>

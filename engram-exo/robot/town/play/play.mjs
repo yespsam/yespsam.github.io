@@ -25,6 +25,9 @@ document.documentElement.lang=lang;
 if(english){
   document.title='RE:ME · Tidehaven';
   for(const e of document.querySelectorAll('[data-en]'))e.textContent=e.dataset.en;
+  $('home').href='../../../en.html';
+  $('lang').textContent='中文';$('lang').href='./';
+  for(const e of document.querySelectorAll('[data-english-url]'))e.href=e.dataset.englishUrl;
   for(const e of document.querySelectorAll('[data-url]'))e.href=e.dataset.url;
   $('name').placeholder=$('name').dataset.placeholder;
   $('world').ariaLabel='Tidehaven streets';

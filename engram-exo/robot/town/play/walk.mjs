@@ -1,3 +1,4 @@
+import {water,cacheAt,keyOf} from './archipelago.mjs';
 import {directions,distance,equal,street,pathTo,siteAt,nodes,home,perform,fresh} from './records.mjs';
 import {townView,neighbours} from './town-view.mjs';
 
@@ -9,7 +10,7 @@ export function walk(canvas,places,people,callbacks){
   const s={mode:'welcome',name:'',coat:0,minute:520,time:0,zoom:0,direction:-1,trail:[],pulse:0};
   let held='',travel=0,intro=0,last=0,arrival=null;
   function cancel(){
-    held='';travel=0;arrival=null;s.trail=[];s.walking=false;
+    held='';travel=0;arrival=null;s.routing=false;s.trail=[];s.walking=false;
     s.person=s.world.pos;
   }
   function reset(w=fresh(),minute=520){
@@ -27,7 +28,7 @@ export function walk(canvas,places,people,callbacks){
   function go(to,then=null){
     cancel();
     if(equal(s.world.pos,to)){then?.();return}
-    s.trail=pathTo(s.world.pos,to);arrival=then;
+    s.trail=pathTo(s.world.pos,to);s.routing=s.trail.length>0;arrival=then;
     canvas.focus({preventScroll:true});
   }
   function dirNext(){
@@ -35,14 +36,16 @@ export function walk(canvas,places,people,callbacks){
     const next=[x+dx,z+dz];
     if(street(next))s.trail.push(next);
     else{
-      held='';
-      callbacks.wall();
+      // Holding a direction into a house walks around it and back onto that heading.
+      while(!street(next)){next[0]+=dx;next[1]+=dz}
+      s.trail=pathTo(s.world.pos,next);
+      if(!s.trail.length)held='';
     }
   }
   function press(dir){
     if(!active()||dir===held)return;
     if(s.trail.length>1||arrival)cancel();
-    arrival=null;held=dir;
+    arrival=null;s.routing=false;held=dir;
     if(!s.trail.length)dirNext();
   }
   function tick(dt){
@@ -53,11 +56,12 @@ export function walk(canvas,places,people,callbacks){
     s.walking=!!s.trail.length;
     if(s.walking){
       const a=s.world.pos,b=s.trail[0];
-      travel=Math.min(1,travel+dt*5.1);
+      travel=Math.min(1,travel+dt*(water(a)?9:5.1));
       if(a[0]!==b[0])s.direction=b[0]<a[0]?1:-1;
       s.person=[mix(a[0],b[0],travel),mix(a[1],b[1],travel)];
       if(travel>=1){
         act('walk',...s.trail.shift());travel=0;
+        if(!s.trail.length)s.routing=false;
         if(!s.trail.length&&arrival){
           const done=arrival;arrival=null;done();
         }
@@ -90,8 +94,11 @@ export function walk(canvas,places,people,callbacks){
     return s.npc.findIndex(p=>distance(p,s.person)<1.85);
   }
   function interact(){
+    if(s.routing){cancel();callbacks.hud();return}
     const here=siteAt(s.world.pos),who=closest();
-    if(here>=0)callbacks.enter(here);
+    const cache=cacheAt(s.world.pos);
+    if(cache&&!s.world.finds[keyOf(cache)])callbacks.explore();
+    else if(here>=0)callbacks.enter(here);
     else if(who>=0)callbacks.talk(who);
     else callbacks.sam();
   }
@@ -99,7 +106,8 @@ export function walk(canvas,places,people,callbacks){
     if(!active())return;
     const target=view.pick(ev);
     if(!target)return;
-    if(target.garden)callbacks.builder();
+    if(target.target)go(target.target,callbacks.explore);
+    else if(target.garden)callbacks.builder();
     else if(target.cat)callbacks.sam();
     else if(target.talk!=null){
       const id=target.talk;

@@ -1,3 +1,5 @@
+import {chart,compass,placeName,zoneName,logLine,discovery} from './chart.mjs';
+import {at,island,cacheAt,keyOf} from './archipelago.mjs';
 import {districtUI,story} from './district-ui.mjs';
 import {nodes,home,pocket,siteAt,randomId} from './records.mjs';
 import * as vault from './vault.mjs';
@@ -49,8 +51,7 @@ $('colors').innerHTML=swatches.map((label,i)=>'<button type="button" data-coat="
   '" aria-label="'+label+'" style="--coat:#'+colors[i]+'"></button>').join('');
 const engine=walk($('world'),places,people,{ready,enter,talk,sam,map,journal,hud,
   builder:()=>district.actions.builder(),ring:()=>district.actions.promenade(),ledger:()=>district.actions.ledger(),
-  paused:()=>sheet.open||!$('dark').hidden||busy,
-  wall:()=>notice(t('沿石板路走，或点地图选地点。','Follow the lanes or choose a spot on the map.'))});
+  paused:()=>sheet.open||!$('dark').hidden||busy,explore});
 const {s,act,reset}=engine;
 let id,startedAt,consent=false,archive=null,phase='new',busy=false,noticeTimer;
 const W=()=>s.world;
@@ -83,7 +84,7 @@ function ready(){
   s.mode='play';s.zoom=1;fitTown();
   portrait($('cat').querySelector('canvas'));
   hud();$('world').focus({preventScroll:true});
-  if(phase==='new')notice(t('点环线掷骰，或自由走走。过夜能结算摊位收入。','Roll or walk anywhere. Rest to collect stall income.'),4800);
+  if(phase==='new')notice(t('从家门口往下走就能出海，也可以点右边的群岛海图。','Walk south from home to sail, or tap the sea chart.'),4800);
 }
 function hud(){
   const update=(key,val)=>{if($(key).textContent!==val)$(key).textContent=val};
@@ -93,8 +94,10 @@ function hud(){
   update('cash',String(W().shells));
   $('route').classList.toggle('available',W().die!==-1);
   update('clock',fmt(s.minute/60)+':'+fmt(s.minute%60));
-  update('place',places[here]||t('海滨小路','Sea Lane'));
-  update('interact',here>=0?t('进入','Enter ')+places[here]:who>=0?
+  update('place',places[here]||placeName(W().pos));
+  compass($('radar'),W(),s.trail);
+  const cache=cacheAt(W().pos);
+  update('interact',s.routing?t('停下 · 还剩 '+s.trail.length+' 步','Stop · '+s.trail.length+' left'):cache&&!W().finds[keyOf(cache)]?t('打开宝箱','Open chest'):here>=0?t('进入','Enter ')+places[here]:who>=0?
     t('找','Talk to ')+people[who]:t('和 Sam 玩','Play with Sam'));
   $('compare').hidden=!['control','read','wake','saved'].includes(phase);
   update('compare',phase==='saved'?t('重启小镇','Restart town'):phase==='read'?t('本局回顾','Review'):t('读取存档','Load save'));
@@ -120,13 +123,40 @@ function close(){
 }
 sheet.oncancel=e=>{e.preventDefault();close()};
 sheet.addEventListener('click',e=>{if(e.target===sheet)close()});
-function map(){
-  const grid=places.map((label,i)=>btn('go',label+'<small>'+
-    (siteAt(W().pos)===i?t('在这里','Here'):W().marks[i]?'✦':W().visits[i]?'✓':'↗')+'</small>',i)).join('');
-  panel(t('去哪里？','Where to?'),'<canvas id="atlas"></canvas>'+
-    line(t('点名字沿路走过去。途中可以随时改道，拖动地图可旋转。','Tap a name to walk there. Change course anytime. Drag to rotate.'))+
+function explore(){
+  const pos=W().pos,c=cacheAt(pos);
+  if(!c||W().finds[keyOf(c)])return;
+  act('explore',...pos);s.pulse=1;notice(discovery(pos),3300);
+}
+function comeHome(){
+  close();act('ferry');reset(W(),s.minute);hud();engine.redraw();
+  notice(t('已和 Sam 一起回家。游戏日期和物品不变。','Home with Sam. Same day, same supplies.'));
+}
+function voyage(i){
+  if(!i.kind){travel(home);return}
+  close();
+  engine.go([i.x,i.z],()=>{
+    notice(zoneName(i)+(W().finds[keyOf(i)]?t(' · 欢迎回来',' · Welcome back'):
+      t(' · 点「打开宝箱」',' · Tap Open chest')));
+  });
+  notice(t('前往','Heading to ')+zoneName(i)+t('，随时可以改道。',' · Steer to change course.'));
+}
+const offsets=[[0,-1],[-1,0],[1,0],[0,1]];
+function map(town=false){
+  const w=W(),i=at(w.pos);
+  const grid=places.map((label,j)=>btn('go',label+'<small>'+
+    (siteAt(w.pos)===j?t('在这里','Here'):w.marks[j]?'✦':w.visits[j]?'✓':'↗')+'</small>',j)).join('');
+  const jump=siteAt(w.pos)===home?'':btn('ferry',svg('boat')+t('立即返家','Return home'));
+  const exits=offsets.map(([u,v],idx)=>btn('sailTo',['↑ ','← ','→ ','↓ '][idx]+zoneName(island(i.a+u,i.b+v)),idx)).join('');
+  panel(town?t('镇内地图','Town map'):t('群岛海图','Sea chart'),
+    group(btn(town?'map':'townMap',town?t('看群岛','See islands'):t('镇内地图','Town map'))+jump)+
+    (town?'<canvas id="atlas"></canvas>'+line(t('点名字去镇内的地点。拖动地图可旋转。','Tap a name to visit. Drag to rotate.')):
+      '<canvas id="chart" width="810" height="810"></canvas>'+
+      line(t('点岛屿自动前往，按方向键改道。海图会随你移动，金色箭头指向家。','Tap an island to travel. Steer to change course. The chart moves with you. Gold points home.'))+
+      '<div class="seaExits">'+exits+'</div>')+
     '<div class="destinations">'+grid+'</div>','map');
-  atlas($('atlas'),travel,W(),places,s.cat,s.minute);
+  if(town)atlas($('atlas'),travel,w,places,s.cat,s.minute);
+  else chart($('chart'),w,voyage);
 }
 function travel(i){
   close();engine.go(nodes[i],()=>enter(i));
@@ -192,7 +222,7 @@ function traces(w){
   const steps=w.events.filter(e=>e[1]==='walk').length;
   return '<ul class="traces">'+items+'<li>Sam<b>'+(tricks[w.habit]||t('还没有暗号','No signal'))+'</b></li>'+
     '<li>'+t('和 Sam 留下的爪印','Paw prints with Sam')+'<b>'+w.paws.length+'</b></li>'+
-    district.summary(w)+'<li>'+t('亮起的串灯','Lights')+'<b>'+(lights||'—')+'</b></li></ul>'+
+    '<li>'+t('群岛宝箱','Island chests')+'<b>'+Object.keys(w.finds).length+'</b></li>'+district.summary(w)+'<li>'+t('亮起的串灯','Lights')+'<b>'+(lights||'—')+'</b></li></ul>'+
     line(t('走过 '+steps+' 步，进过 '+w.visits.filter(Boolean).length+' 个地点，聊过 '+w.talks.reduce((a,b)=>a+b,0)+' 次。',
     steps+' steps · '+w.visits.filter(Boolean).length+' places visited · '+w.talks.reduce((a,b)=>a+b,0)+' conversations.'));
 }
@@ -201,14 +231,14 @@ function entries(events,hidden=W().hidden,plans=W().meetings){
   let steps=0,last;
   function flush(){
     if(!steps)return;
-    const label=places[siteAt(last)]||t('海滨小路','Sea Lane');
+    const label=places[siteAt(last)]||placeName(last);
     lines.push(t('走了 '+steps+' 步，到达','Walked '+steps+' steps to ')+label);steps=0;
   }
   for(const e of events){
     if(e[1]==='walk'){steps++;last=e.slice(2);continue}
     flush();
     if(e[1]==='invite'&&hidden[e[2]]&&plans[e[2]]===e[3])continue;
-    const text=describe(e)||story(e);
+    const text=describe(e)||story(e)||logLine(e);
     if(text)lines.push(text);
   }
   flush();
@@ -349,7 +379,8 @@ function newRound(){
 }
 const actions={
   ...district.actions,
-  close,save,restart,stay:close,map,bag,sam,journal,room:()=>room(),
+  close,save,restart,stay:close,map:()=>map(),townMap:()=>map(true),ferry:comeHome,bag,sam,journal,room:()=>room(),
+  sailTo:k=>{const [u,v]=offsets[k],i=at(W().pos);voyage(island(i.a+u,i.b+v))},
   interact:engine.interact,go:travel,
   near:()=>{
     const i=siteAt(W().pos);

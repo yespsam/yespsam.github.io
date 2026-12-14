@@ -1,3 +1,5 @@
+import {skiff,chest,feather,seascape} from './sea-art.mjs';
+import {at,spots,keyOf,heightAt,water} from './archipelago.mjs';
 import {scenery,dock,markets} from './waterfront.mjs';
 import {townBlocks,sites} from '../tidehaven.mjs';
 import {camera,sunlight,bake} from '../blocks.mjs';
@@ -10,7 +12,11 @@ const {sin,cos,PI,min,max}=Math;
 const mix=(a,b,t)=>a+(b-a)*t;
 const walkLoops=routes.map((route,i)=>{
   const stops=[4+i,...route,4+i],path=[nodes[stops[0]]];
-  for(const dest of stops.slice(1))path.push(...pathTo(path.at(-1),nodes[dest]));
+  for(const dest of stops.slice(1)){
+    // Preserve the old promenade for the three residents even on open terrain.
+    const next=nodes[dest],corner=[next[0],path.at(-1)[1]];
+    path.push(...pathTo(path.at(-1),corner),...pathTo(corner,next));
+  }
   return path;
 });
 export function neighbours(seconds){
@@ -28,8 +34,7 @@ export function atlas(canvas,select,world,labels,sam,minute){
 }
 
 const yaw=.235,tilt=.689;
-const roads=[];
-for(let x=2;x<=14;x++)for(let z=3;z<=11;z++)if(street([x,z]))roads.push([x,z]);
+
 const icons=[0,1,2,3].map(icon);
 function tag(g,label,x,y,accent=false,fs=13){
   g.font='600 '+fs+'px "Noto Sans SC",sans-serif';
@@ -42,7 +47,9 @@ function tag(g,label,x,y,accent=false,fs=13){
 export function townView(canvas,labels,people){
   const g=canvas.getContext('2d',{alpha:false});
   let width=0,height=0,dpr,background,unit,point,hits=[],isWelcome=false;
-  const scene=townBlocks();
+  const scene=townBlocks(),sea=seascape(yaw,tilt);
+  // Replace distant decorative islets with actual navigable water and islands.
+  scene.cubes=scene.cubes.filter(c=>c.x>=-2&&c.x<=18&&c.z>=-2&&c.z<=16.5);
   // Remove the three fixed bystanders from this private scene only. They walk below.
   const neighboursAt=[[1.04,10.71],[15,10.83],[8.98,2.29]];
   scene.cubes=scene.cubes.filter(c=>!neighboursAt.some(([x,z])=>Math.abs(c.x-x)<.14&&
@@ -68,7 +75,7 @@ export function townView(canvas,labels,people){
     }
     if(background?.night===night)return;
     const {canvas:frame,sparks}=bake(terrain,cam,W,H,night,shadow);
-    background={frame,sparks,night};
+    background={frame:feather(frame),sparks,night};
   }
   function draw(s){
     current=s;
@@ -79,7 +86,7 @@ export function townView(canvas,labels,people){
     const small=width<720;
     const t=reduced?0:time,night=minute>=1080||minute<360;
     sky(night,world);
-    const wide=width/height;
+    const afloat=water(world.pos);
     const full=min(width/22.5,height/17.2);
     const near=min(116,max(49,min(width/8.7,height/5.86)));
     unit=isWelcome?min(height/16,width/(small?18.4:31.7)):mix(full,near,zoom);
@@ -91,6 +98,7 @@ export function townView(canvas,labels,people){
     const [mx,my]=point([8,6.55],0),k=unit/pixels,left=mx-k*W/2,top=my-k*H/2;
     g.setTransform(dpr,0,0,dpr,0,0);
     g.fillStyle=night?'#041e4d':'#0969a8';g.fillRect(0,0,width,height);
+    sea(g,point,person,unit,width,height,night,t);
     g.drawImage(background.frame,left,top,k*W,k*H);
     g.fillStyle=night?'#a8dbff66':'#edffffb9';
     for(const [u,v,d] of background.sparks){
@@ -125,12 +133,14 @@ export function townView(canvas,labels,people){
       for(const [j,list] of [world.seen,trail].entries()){
         g.fillStyle=j?'#fffcec':'#13566c82';
         for(const p of list){
-          const [a,b]=point(p);
+          if(Math.abs(p[0]-person[0])>20||Math.abs(p[1]-person[1])>20)continue;
+          const [a,b]=point(p,heightAt(p));
           g.beginPath();g.arc(a,b,j?4:2.6,0,2*PI);g.fill();
         }
       }
       for(const [x,z] of world.paws){
-        const [a,b]=point([x-.56,z+.34]);
+        if(Math.abs(x-person[0])>20||Math.abs(z-person[1])>20)continue;
+        const [a,b]=point([x-.56,z+.34],heightAt([x,z]));
         g.save();g.translate(a,b);g.rotate(-.32);
         const size=min(1,unit/66);
         g.scale(size,size);
@@ -139,6 +149,29 @@ export function townView(canvas,labels,people){
           g.beginPath();g.arc(u,v,r,0,2*PI);g.fill();g.stroke();
         }
         g.restore();
+      }
+      for(const c of spots(at(person))){
+        const target=[c.x,c.z],found=world.finds[keyOf(c)],near=distance(person,target)<.8;
+        const [u,v]=point(target);
+        const r=unit*(c.beacon?.48:.33);
+        g.save();g.translate(u,v);
+        g.fillStyle=found?'#3ad9c094':'#fff4acb5';
+        g.strokeStyle=found?'#d3ffff':'#fffceb';g.lineWidth=2;
+        g.beginPath();g.ellipse(0,0,r*1.31,r*.69,.16,0,2*PI);g.fill();g.stroke();
+        if(found){
+          g.fillStyle='#5c3828';g.fillRect(-2,-r*2.2,4,r*2.2);
+          g.fillStyle='#00dffe';g.fillRect(1,-r*2.2,r*.98,r*.71);
+        }else{
+          chest(g,r,night);
+          const starY=-r*1.78+sin(t*3)*r*.1;
+          g.fillStyle='#fff5a0';g.beginPath();
+          for(let k=0;k<8;k++){
+            const d=r*(k%2?.1:.39);g.lineTo(d*cos(k*PI/4),starY+d*sin(k*PI/4));
+          }
+          g.fill();
+        }
+        g.restore();
+        if(!found&&!near)hits.push({x:u,y:v-r*.5,w:Math.max(22,r),h:Math.max(22,r*1.2),target});
       }
       if(world.plot.some(c=>c.length)){
         const [x,y]=point(dock,.53);
@@ -172,19 +205,29 @@ export function townView(canvas,labels,people){
       }
     }
     const playerHeight=isWelcome?unit*1.4:min(115,unit*1.37);
+    const deck=heightAt(world.pos);
+    const groundY=mix(deck,heightAt(trail[0]||world.pos),distance(world.pos,person));
+    const swell=afloat?.04*sin(2.3*t):0;
+    if(afloat){
+      const [bx,by]=point(person,groundY+swell);
+      skiff(g,bx,by,unit,t,walking,night);
+    }
     const actors=npc.map((p,i)=>({p,id:i}));
-    actors.push({p:person,id:3},{p:cat,id:4});
+    const rider=afloat?[person[0]-.4,person[1]]:person;
+    const mate=afloat?[person[0]+.46,person[1]]:cat;
+    actors.push({p:rider,id:3},{p:mate,id:4});
     const drawActor=({p,id})=>{
-      const [a,b]=point(p),hero=id===3,isCat=id===4;
+      const hero=id===3,isCat=id===4;
+      const [a,b]=point(p,id<3?.101:groundY+swell+(afloat?.09:0));
       const h=hero?playerHeight:isCat?playerHeight*.717:playerHeight*.805;
       if(a< -h||a>width+h||b<0||b>height+h)return;
-      const stride=sin(time*14)*(walking?1:0);
+      const stride=sin(time*14)*(walking&&!afloat?1:0);
       g.beginPath();g.ellipse(a,b,h*.356,h*.119,0,0,2*PI);
       g.fillStyle='#24143668';g.fill();
       if(hero){g.strokeStyle='#bfffff';g.lineWidth=2.2;g.stroke()}
       const wave=!reduced&&pulse>0?sin(pulse*PI*3):0;
       const bob=isCat&&pulse>0?Math.abs(wave)*h*.19:0;
-      const pose=world.habit===2?'carry':walking||world.habit===1&&pulse>0?'walk':'greet';
+      const pose=world.habit===2?'carry':walking&&!afloat||world.habit===1&&pulse>0?'walk':'greet';
       if(isCat)paintCat(g,a,b-bob,h,.22*direction,stride||wave,pose);
       else actor(g,hero?coat:id+4,a,b,h,hero?direction:p[2],hero?stride:sin(t*6+id));
       if(isWelcome||zoom<.72)return;
@@ -209,12 +252,17 @@ export function townView(canvas,labels,people){
     const box=canvas.getBoundingClientRect(),x=ev.clientX-box.left,y=ev.clientY-box.top;
     const hit=hits.slice().reverse().find(p=>Math.abs(p.x-x)<p.w&&Math.abs(p.y-y)<p.h);
     if(hit)return hit;
+    // Invert the same orthographic view for clicks on water, land and alleys.
+    const [ox,oy]=point([0,0],0),u=(x-ox)/unit,v=(y-oy)/(unit*sin(tilt));
+    const X=Math.round(u*cos(yaw)+v*sin(yaw)),Z=Math.round(v*cos(yaw)-u*sin(yaw));
     let best=Infinity,move;
-    for(const p of roads){
-      const [a,b]=point(p),d=Math.hypot(x-a,y-b);
+    for(let dx=-2;dx<=2;dx++)for(let dz=-2;dz<=2;dz++){
+      const p=[X+dx,Z+dz];
+      if(!street(p))continue;
+      const [a,b]=point(p,heightAt(p)),d=Math.hypot(x-a,y-b);
       if(d<best){best=d;move=p}
     }
-    if(best<unit*1.76)return {move};
+    if(move)return {move};
   }
   return {draw,pick};
 }

@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#030409">
+<title>RE:ME · 潮汐镇</title>
+<link rel="icon" href="../../../mark.svg">
+<link rel="stylesheet" href="../../../type.css">
+<link rel="stylesheet" href="../../../company.css">
+<link rel="stylesheet" href="play.css">
+<script type="module" src="play.mjs"></script>
+</head>
+<body>
+<header class="site-header"><nav id="navigation">
+  <a class="site-brand" href="../../../" data-url="../../../en.html" aria-label="RE:ME"><span>RE:ME</span></a>
+  <a href="../../../lab.html" data-url="../../../lab-en.html" data-en="Lab">实验室</a>
+  <a href="../../../research.html" data-url="../../../research-en.html" data-en="Research">研究进展</a>
+  <a href="?lang=en" data-url="./" data-en="中文">English</a>
+</nav></header>
+<main id="game">
+  <section id="stage">
+    <canvas id="world" aria-label="潮汐镇街景" tabindex="-1"></canvas>
+    <div id="welcome">
+      <form id="start" method="dialog" autocomplete="off">
+        <div class="kicker"><i data-icon="waves"></i><span data-en="A LIFE BY THE SEA">TIDEHAVEN</span></div>
+        <h1 data-en="Tidehaven">潮汐镇</h1>
+        <p class="lead" data-en="A town by the sea. A day of your own.">在海边，和 Sam 过属于你的一天。</p>
+        <div class="identity">
+          <canvas id="avatar" width="144" height="144" aria-hidden="true"></canvas>
+          <label for="name"><span data-en="Your name in town">你的小镇名字</span>
+            <input id="name" maxlength="16" required autocomplete="off" spellcheck="false" placeholder="起个昵称，不用真名" data-placeholder="Pick a nickname, not a real name">
+          </label>
+        </div>
+        <div id="colors" role="group"></div>
+        <fieldset>
+          <legend data-en="May we use your play data for research?">愿意上传本局数据，参与研究吗？</legend>
+          <p id="explain"></p>
+          <div class="privacy">
+            <label><input type="radio" name="consent" value="no" checked><span data-en="Local only">仅本地保存</span></label>
+            <label><input type="radio" name="consent" value="yes"><span data-en="I agree to upload">同意上传</span></label>
+          </div>
+          <small id="connection"></small>
+        </fieldset>
+        <button class="primary" type="submit" id="enter"><span data-en="Enter town">进入小镇</span><i data-icon="arrow"></i></button>
+        <button type="button" id="resume" hidden></button>
+      </form>
+    </div>
+    <div id="intro" role="status" hidden><strong data-en="RE:ME · Tidehaven">RE:ME · 潮汐镇</strong><span data-en="After a restart, am I still me?">重启之后，我还是我吗？</span></div>
+    <div id="hud" hidden>
+      <div id="top">
+        <div id="where"><i data-icon="sun"></i><span id="clock"></span><b id="place"></b></div>
+        <div class="tools">
+          <button id="guide" data-do="map"><i data-icon="map"></i><span data-en="Map">地图</span></button>
+          <button id="journal" data-do="journal"><i data-icon="book"></i><span data-en="Journal">手记</span></button>
+          <button id="save" data-do="save" class="primary"><i data-icon="save"></i><span data-en="Save this day">保存这一段经历</span></button>
+        </div>
+      </div>
+      <div id="notice" role="status" hidden></div>
+      <div id="keys"><kbd>W A S D</kbd><span data-en="Move">移动</span><kbd>Space</kbd><span data-en="Interact">互动</span><kbd>Esc</kbd><span data-en="Close">关闭</span></div>
+      <div id="pad" role="group">
+        <button data-dir="up"><i data-icon="up"></i></button><button data-dir="left"><i data-icon="left"></i></button>
+        <button data-dir="right"><i data-icon="right"></i></button><button data-dir="down"><i data-icon="down"></i></button>
+      </div>
+      <div id="actions">
+        <button id="compare" data-do="wake" hidden></button>
+        <button id="bag" data-do="bag"><i data-icon="bag"></i><span data-en="Bag">背包</span></button>
+        <button data-do="sam" id="cat"><canvas width="94" height="88"></canvas>Sam</button>
+        <button id="interact" data-do="interact" class="primary"></button>
+      </div>
+    </div>
+    <div id="dark" hidden><span data-en="Restarting">重启中</span></div>
+  </section>
+  <noscript>请启用 JavaScript 进入潮汐镇。Please enable JavaScript to play.</noscript>
+</main>
+<footer class="site-footer"><span data-en="Synthetic software demo · Awaiting user confirmation">合成软件演示 · 待用户确认</span>
+  <a href="../?day=1" data-url="../?day=1&amp;lang=en" data-en="Town archive ↗">小镇封存回放 ↗</a>
+</footer>
+<dialog id="sheet" aria-labelledby="sheet-title"><div id="panel"></div></dialog>
+</body>
+</html>

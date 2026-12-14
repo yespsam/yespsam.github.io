@@ -1,0 +1,50 @@
+RE:ME · 潮汐镇 / Tidehaven    v1
+合成软件演示 · 待用户确认
+
+游戏中的合成行为数据不含脑信号。保存或读回这些记录不能说明人的记忆或身份能否延续。
+Synthetic game records contain no brain signals. The game cannot establish human memory or identity transfer.
+
+本地流程
+每局由浏览器 crypto.getRandomValues 生成 128 位随机编号。昵称仅用于游戏，无须真名。
+玩家可随时保存，无自动结束。存档包含截至点击保存时的全部游戏事件。随后再次保存会建立新快照，
+另取随机编号，保留本次沿用的足迹。再玩一局会从零开始，重新询问是否同意。
+保存、对照、读档和判断随进度更新。主页的“继续上次存档”指向最后保存的一份。
+刷新或重新打开须使用同一浏览器、同一网站。若本地存储不可写，存档与队列只留在本页内存。
+
+仅使用 reme.play.v1. 前缀的 localStorage 键
+  latest              最近局号和显示用昵称、外套。空白对照和读档用同一形象。
+  save.<roundId>       {data,digest}，校验后才从 data.events 重建小镇。
+  meta.<roundId>       同意、版本、保存和读档结果、对照、判断及其变更历史。
+  queue.<roundId>      仅同意时排队，指向待发局号和版本，成功或撤回后移除。
+  restarting           临时的 sessionStorage 重启标记，页面重载后清除。
+digest = 小写十六进制 SHA-256(UTF-8(JSON.stringify(data)))。用于发现损坏，不证明来源。
+data 按以下顺序序列化，无空格。时间为 UTC ISO 8601，minute 是游戏内的分钟数。
+  schema="reme.tidehaven.save.v1", source="synthetic_game", roundId, name, coat,
+  events, minute, startedAt, savedAt
+这是浏览器存档与重建流程，不对实验档案、硬件或实时世界进行读写。
+
+上传接口 / Upload contract
+默认只保存在本机。明确同意且有接收地址才可以发送。未配置时显示尚未上传。
+后续需提供独立的 HTTPS 接收地址，在 config.mjs 中配置 receiver。无需账号，不提供客户端密钥。
+接收端需允许来自 https://yespsam.github.io 的 CORS 预检、POST 和 Content-Type: application/json。
+发送时不带凭据，不跟随重定向。2xx 表示已接收，超时或失败保留队列，页面重开或联网后重试。
+每次发送该局最新完整版本。接收端以 roundId 去重，只接受更大的 revision 覆盖旧版。
+回顾时撤回同意会清除该局待发送项，停止后续上传，不能撤销已经送达的记录。
+请求结构见 research.schema.json。consent 为 false 的记录只留本地，不发送。
+read 表示曾成功读取，readResult 是最近读取的结果，noRead 表示曾用过空白对照，三者分别记录。
+judgment 为 null 表示尚未回答，same 表示还是我，records 表示只是带着同样的记录，uncertain 表示说不清。
+
+events 为按发生顺序排列的四元组 [UTC 毫秒, 操作, x, y]，未用的参数为 0。
+  walk       路口或路面格坐标 x,z，逐格记录
+  enter/exit/act  地点编号，进入 / 离开 / 完成该地的互动
+  take/drop  物件编号、地点编号
+  gift/return  物件编号、邻居编号
+  talk       邻居编号、话题编号（0 今天，1 小镇）
+  habit      暗号编号
+  sam        使用暗号，-1 为直接打招呼
+  paw        一起留爪印的路面格坐标 x,z
+地点 0..8  咖啡馆、灯塔、温室、图书馆、米拉家、阿洛家、诺瓦家、家、钟楼广场
+物件 0..3  杯子、台灯、盆栽、书本
+邻居 0..2  米拉、阿洛、诺瓦
+暗号 0..2  碰爪、转圈、叼来小包
+外套 0..3  海松绿、柿子橙、风铃紫、蜂蜜黄

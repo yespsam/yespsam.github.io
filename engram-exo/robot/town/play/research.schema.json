@@ -1,0 +1,60 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "RE:ME Tidehaven · consented synthetic game round",
+  "type": "object",
+  "additionalProperties": false,
+  "required": [
+    "schema", "source", "roundId", "revision", "consent", "name", "coat",
+    "events", "startedAt", "savedAt", "minute", "updatedAt", "saveSHA256",
+    "saveResult", "read", "noRead", "readResult", "judgment", "history",
+    "language", "device"
+  ],
+  "properties": {
+    "schema": {"const": "reme.tidehaven.research.v1"},
+    "source": {"const": "synthetic_game"},
+    "roundId": {"type": "string", "pattern": "^[0-9a-f]{32}$"},
+    "revision": {"type": "integer", "minimum": 1},
+    "consent": {"const": true},
+    "name": {"type": "string", "minLength": 1, "maxLength": 16},
+    "coat": {"type": "integer", "minimum": 0, "maximum": 3},
+    "events": {
+      "type": "array",
+      "items": {
+        "type": "array", "minItems": 4, "maxItems": 4,
+        "prefixItems": [
+          {"type": "integer", "minimum": 0},
+          {"enum": ["walk","enter","exit","act","take","drop","gift","return","talk","habit","sam","paw"]},
+          {"type": "integer"},
+          {"type": "integer"}
+        ]
+      }
+    },
+    "startedAt": {"$ref": "#/$defs/time"},
+    "savedAt": {"$ref": "#/$defs/time"},
+    "minute": {"type": "integer", "minimum": 0, "maximum": 1439},
+    "updatedAt": {"$ref": "#/$defs/time"},
+    "saveSHA256": {"type": "string", "pattern": "^[0-9a-f]{64}$"},
+    "saveResult": {"enum": ["local", "memory"]},
+    "read": {"type": "boolean"},
+    "noRead": {"type": "boolean"},
+    "readResult": {"enum": ["pending", "failed", "verified"]},
+    "judgment": {"enum": [null, "same", "records", "uncertain"]},
+    "language": {"enum": ["zh-CN", "en"]},
+    "device": {"enum": ["mobile", "desktop"]},
+    "history": {
+      "type": "array",
+      "items": {
+        "type": "object", "additionalProperties": false,
+        "required": ["at", "action", "value"],
+        "properties": {
+          "at": {"$ref": "#/$defs/time"},
+          "action": {"enum": ["read", "control", "judgment"]},
+          "value": {"enum": ["verified", "failed", true, "same", "records", "uncertain"]}
+        }
+      }
+    }
+  },
+  "$defs": {
+    "time": {"type": "string", "format": "date-time"}
+  }
+}

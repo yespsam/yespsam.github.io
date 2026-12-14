@@ -19,9 +19,9 @@ function cube(g,x,y,s,id,hits,slot,deep=.92){
   const a=[top[0],top[3],[x,y+r+b],[x-s,y+b]];
   const c=[top[3],top[2],[x+s,y+b],[x,y+r+b]];
   polygon(g,a,left);polygon(g,c,right);polygon(g,top,cap);
-  if(deep<.9)return;
+  // Grass tiles are shallow, but their projected faces are playable too.
   if(hits)hits.push({x,y,s,b,slot});
-  if(id===6||id===7)return;
+  if(deep<.9)return;
   g.save();
   g.translate(x,y);g.scale(s,s);
   function stripe(x1,y1,x2,y2,w,color){

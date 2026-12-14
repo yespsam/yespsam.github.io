@@ -265,6 +265,11 @@ const storage=()=>vault.ephemeral(id)?
   t('已存入本机浏览器。','Saved in this browser.');
 addEventListener('uploadstatus',()=>{if($('upload'))$('upload').textContent=status()});
 async function save(){
+  if(W().inside>=0){
+    panel(t('未能保存','Save failed'),line(t('先回到街上再保存','Go back outside before saving.'))+
+      group(btn('room',t('返回屋里','Back to room'))+btn('close',t('回到街上','Back outside'),0,'primary')));
+    return;
+  }
   engine.cancel();busy=true;$('save').disabled=true;
   try{
     // A subsequent day has its own revision history and never overwrites the comparison.
@@ -311,11 +316,13 @@ function awake(savedId){
   ready();engine.redraw();wake();
 }
 function wake(error=false){
+  const profile=vault.latest();
+  const offer=!error&&profile?.id===id&&profile.hasPlans===true;
   panel(t('在家门口醒来','Wake up at home'),line(error?
     t('存档校验失败，没有应用任何记录。你仍然可以在空白小镇醒来。','Save verification failed. No records applied. You can still wake up without them.'):
     t('昵称和外套保留。读取会用存档替换眼前的世界。也可以先不读，去看看那些痕迹还在不在。','Keep your nickname and outfit either way. Load to replace this world, or start fresh and look for the traces you left.'))+
     group(btn('read',t('读取存档','Load save'),0,'primary')+btn('control',t('不读取，直接醒来','Wake without loading')))+
-    (error?'':btn('partial',t('读档，但隐去手记中的约定','Load with plans hidden'))+
+    (!offer?'':btn('partial',t('读档，但隐去手记中的约定','Load with plans hidden'))+
       line(t('建筑和邻居的记录仍在。可以向邻居问回约定。','Buildings and neighbours keep their records. Ask around to recover plans.')))+
     (error?btn('new',t('再玩一局','Play again')):''));
 }
@@ -331,7 +338,8 @@ async function load(partial=false){
   // A verified reconstruction and the mutable, explorable town must not share arrays.
   archive={data,world:JSON.parse(JSON.stringify(world)),hex};
   reset(world,data.minute);s.name=data.name;s.coat=data.coat;startedAt=data.startedAt;
-  if(partial&&world.meetings.some(Boolean))act('veil');
+  partial=partial&&world.meetings.some(Boolean);
+  if(partial)act('veil');
   archive.partial=partial;
   phase='read';vault.decide(id,'read','verified');
   if(partial)vault.decide(id,'plans','hidden');
@@ -359,7 +367,8 @@ function review(){
     heading(question)+line(choices[values.indexOf(m.judgment)]||t('还没有回答','Not answered'))+
     group(btn('ask',m.judgment?t('改变判断','Change answer'):t('说说我的判断','Answer'))+
       btn('control',t('不读取，直接醒来','Wake without loading')))+
-    (a.partial?group(btn('read',t('放弃当前进度，重新完整读档','Discard changes & reload all'))):'')+
+    (a.partial?group(btn('read',t('放弃当前进度，重新完整读档','Discard changes & reload all'))):
+      a.world.meetings.some(Boolean)?btn('partial',t('重新读档并隐去约定','Reload with plans hidden')):'')+
     heading(t('你做过的事','Your day'))+entries(a.data.events,masked.hidden,masked.meetings)+
     heading(t('保存并重现的痕迹','Saved and restored'))+traces(masked)+
     line(t('还原了衣着、时间和位置。存档之后做的事没有写入这份存档。','Outfit, time and location restored. Later actions are outside this save.'))+

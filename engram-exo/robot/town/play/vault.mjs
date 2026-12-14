@@ -51,13 +51,12 @@ function update(id,patch){
 }
 export async function seal(game){
   const data=JSON.parse(JSON.stringify(game));
-  replay(data);
+  const hasPlans=replay(data).meetings.some(Boolean);
   const digest=await hash(data);
   const id=data.roundId;
   write('save.'+id,{data,digest});
-  // Keep only the display profile beside the pointer. Both branches use the same
-  // player without inspecting the event stream before the player chooses to load.
-  write('latest',{id,name:data.name,coat:data.coat});
+  // The menu can offer the comparison without reading the event log before consent.
+  write('latest',{id,name:data.name,coat:data.coat,hasPlans});
   return digest;
 }
 export function saved(id,consent,device,language){

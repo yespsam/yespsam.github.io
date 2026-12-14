@@ -340,3 +340,46 @@ i{display:inline-flex;align-items:center;justify-content:center}
   #notice{max-width:43%;top:115px;right:86px;left:auto;transform:none}
   #chart{width:min(60svh,100%)}
 }
+
+/* Keep the complete consent choice and entry action above the fold. */
+@media(max-width:720px) and (orientation:portrait){
+  #stage:has(#welcome:not([hidden])) #world{height:clamp(115px,calc(100svh - 534px),340px)}
+  #welcome{padding-top:clamp(72px,calc(100svh - 587px),277px);padding-bottom:12px;
+    background:linear-gradient(0deg,#071724 calc(100% - clamp(115px,100svh - 534px,340px)),transparent calc(100% - clamp(36px,100svh - 668px,225px)))}
+  #start{gap:6px}
+  #game .kicker{display:none}
+  #game h1{font-size:2.05rem}
+  #game .lead{font-size:.87rem}
+  #avatar{height:60px;width:60px}
+  #colors{margin-left:70px}
+  #game #connection,#game #explain{font-size:.77rem;line-height:1.45}
+  #enter{min-height:46px}
+}
+@media(max-height:540px) and (orientation:landscape){
+  #stage:has(#welcome:not([hidden])){min-height:0;height:auto}
+  #stage:has(#welcome:not([hidden])) #world{height:100%}
+  #welcome{padding:10px 3%;background:linear-gradient(90deg,#061729cf,#061729ee)}
+  #start{width:100%;max-width:880px;display:grid;grid-template-columns:40% 1fr;gap:5px 4%}
+  #game .kicker,#game .lead{display:none}
+  #game h1{font-size:1.73rem;grid-column:1}
+  .identity{grid-column:1;gap:8px}
+  #avatar{width:50px;height:50px}
+  #name{font-size:.9rem;min-height:40px;padding:6px}
+  #colors{grid-column:1;margin:0;justify-content:center}
+  #game fieldset{grid-column:2;grid-row:1/4;align-self:center}
+  #game legend{font-size:.84rem}
+  #game #explain,#game #connection{font-size:.72rem;line-height:1.45;margin:4px 0}
+  .privacy label{font-size:.8rem;padding:.24rem;min-height:36px}
+  #enter,#resume{min-height:41px;padding:5px 12px}
+  #enter{grid-area:4/2}
+  #resume{grid-area:4/1}
+}
+/* Keep the corner cells accessible even on a short landscape canvas. */
+#panel .work{display:grid;grid-template-columns:1fr 1fr;gap:5px}
+#panel #plot{grid-column:1/-1}
+#panel .work button{position:static;max-width:none;font-size:.85rem!important;gap:5px;min-height:42px}
+#buildTip{bottom:49px}
+@media(max-height:540px) and (orientation:landscape){
+  #panel .work{width:min(100%,58svh)}
+  #buildTip{position:static;grid-column:1/-1;transform:none;text-align:center;white-space:normal}
+}

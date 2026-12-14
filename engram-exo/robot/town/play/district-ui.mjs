@@ -11,6 +11,7 @@ const festival=t(['面包节','花市','出海日','读书会'],['Bread fair','F
 const money=n=>n+t(' 贝壳',' shells');
 const gain=n=>'+'+money(n);
 const day=n=>t('第 '+n+' 天','Day '+n);
+const blockCount=n=>n+t(' 块',n===1?' block':' blocks');
 const chip=i=>'<canvas data-block="'+i+'" width="64" height="64"></canvas>';
 const recipe=i=>recipes[i-4].map(j=>materials[j]).join(' + ')+' → '+materials[i]+' ×2';
 const actualBonus=w=>patterns(w).filter(Boolean).length;
@@ -49,7 +50,7 @@ export function districtUI({$,W,s,act,reset,close,room,talk,travel,notice,panel,
   function summary(w){
     const pending=people.map((_,i)=>showing(w,i)?row(people[i],day(w.meetings[i])+' · '+places[visits[i]]):'').join('');
     return row(day(w.day),money(w.shells))+(w.lanterns?row(lights,'✦ ×2'):'')+row(t('经营中的摊位','Stalls'),w.stalls.map((n,i)=>n?booth(w,i):'').filter(Boolean).join(' / ')||'—')+
-      row(t('海边花园','Seaside plot'),w.plot.flat().length+t(' 块',' blocks')+' · '+actualBonus(w)+'/3')+
+      row(t('海边花园','Seaside plot'),blockCount(w.plot.flat().length)+' · '+actualBonus(w)+'/3')+
       row(t('材料','Stock'),w.stock.map((n,i)=>materials[i]+' ×'+n).join(' / '))+
       row(t('好感','Bonds'),people.map((p,i)=>p+' ♥'+w.hearts[i]).join(' / '))+pending+
       (w.hidden.some(Boolean)?row(t('缺失的约定','Hidden plans'),w.hidden.filter(Boolean).length):'');
@@ -119,7 +120,7 @@ export function districtUI({$,W,s,act,reset,close,room,talk,travel,notice,panel,
         el.setAttribute('aria-pressed',n===selected);
         if(n>=0)el.querySelector('b').textContent=w.stock[n];
       }
-      $('panel').querySelector('.buildInfo').textContent=w.plot.flat().length+t(' 块 · 每摊每天 +',' blocks · Daily stall bonus +')+actualBonus(w);
+      $('panel').querySelector('.buildInfo').textContent=blockCount(w.plot.flat().length)+t(' · 每摊每天 +',' · Daily stall bonus +')+actualBonus(w);
     };
     tools=workshop($('plot'),w,(op,x,y)=>{
       const before=patterns(w);

@@ -1,11 +1,11 @@
 export const english=new URLSearchParams(location.search).get('lang')==='en';
 export const t=(zh,en)=>english?en:zh;
 export const places=t(['咖啡馆','灯塔','温室','图书馆','米拉家','阿洛家','诺瓦家','家','钟楼广场'],
-  ['Café','Lighthouse','Greenhouse','Library','Mira’s','Arlo’s','Nova’s','Home','Clock Plaza']);
+  ['Café','Lighthouse','Greenhouse','Library','Mira\'s','Arlo\'s','Nova\'s','Home','Clock Plaza']);
 export const people=t(['米拉','阿洛','诺瓦'],['Mira','Arlo','Nova']);
 export const things=t(['杯子','台灯','盆栽','书本'],['Cup','Lamp','Plant','Book']);
 export const tricks=t(['碰爪','转圈','叼来小包'],['High five','Spin','Fetch the pouch']);
-export const choices=t(['还是我','只是带着同样的记录','说不清'],['Still me','Just the same records','I can’t tell']);
+export const choices=t(['还是我','只是带着同样的记录','说不清'],['Still me','Just the same records','I can\'t tell']);
 export const values=['same','records','uncertain'];
 export const question=t('重启之后，我还是我吗？','After a restart, am I still me?');
 export const note=t('合成软件演示 · 待用户确认','Synthetic software demo · Awaiting user confirmation');

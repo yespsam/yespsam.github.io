@@ -23,7 +23,7 @@
         "type": "array", "minItems": 4, "maxItems": 4,
         "prefixItems": [
           {"type": "integer", "minimum": 0},
-          {"enum": ["walk","enter","exit","act","take","drop","gift","return","talk","habit","sam","paw"]},
+          {"enum": ["walk","enter","exit","act","take","drop","gift","return","talk","habit","sam","paw","collect","dig","lease","buy","sell","craft","build","reclaim","roll","sail","invite","veil","remind","meet","rest","light"]},
           {"type": "integer"},
           {"type": "integer"}
         ]
@@ -48,8 +48,8 @@
         "required": ["at", "action", "value"],
         "properties": {
           "at": {"$ref": "#/$defs/time"},
-          "action": {"enum": ["read", "control", "judgment"]},
-          "value": {"enum": ["verified", "failed", true, "same", "records", "uncertain"]}
+          "action": {"enum": ["read", "control", "judgment", "plans"]},
+          "value": {"enum": ["verified", "failed", "hidden", true, "same", "records", "uncertain"]}
         }
       }
     }

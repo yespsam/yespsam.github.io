@@ -27,7 +27,7 @@
       <form id="start" method="dialog" autocomplete="off">
         <div class="kicker"><i data-icon="waves"></i><span data-en="A LIFE BY THE SEA">TIDEHAVEN</span></div>
         <h1 data-en="Tidehaven">潮汐镇</h1>
-        <p class="lead" data-en="A town by the sea. A day of your own.">在海边，和 Sam 过属于你的一天。</p>
+        <p class="lead" data-en="Roll, build and open a stall with Sam.">和 Sam 环岛掷骰、经营小摊，搭一座海边花园。</p>
         <div class="identity">
           <canvas id="avatar" width="144" height="144" aria-hidden="true"></canvas>
           <label for="name"><span data-en="Your name in town">你的小镇名字</span>
@@ -58,8 +58,13 @@
           <button id="save" data-do="save" class="primary"><i data-icon="save"></i><span data-en="Save this day">保存这一段经历</span></button>
         </div>
       </div>
+      <div id="district">
+        <button id="ledger" data-do="ledger"><span id="day"></span><b class="gold"><i data-icon="shell"></i><span id="cash"></span></b><span data-en="Rest">过夜</span></button>
+        <button id="route" data-do="promenade"><i data-icon="dice"></i><span data-en="Roll">环线</span></button>
+        <button id="builder" data-do="builder"><i data-icon="cube"></i><span data-en="Build">搭建</span></button>
+      </div>
       <div id="notice" role="status" hidden></div>
-      <div id="keys"><kbd>W A S D</kbd><span data-en="Move">移动</span><kbd>Space</kbd><span data-en="Interact">互动</span><kbd>Esc</kbd><span data-en="Close">关闭</span></div>
+      <div id="keys"><kbd>W A S D</kbd><span data-en="Move">移动</span><kbd>Space</kbd><span data-en="Interact">互动</span><kbd>R</kbd><span data-en="Roll">环线</span><kbd>B</kbd><span data-en="Build">搭建</span><kbd>N</kbd><span data-en="Rest">过夜</span></div>
       <div id="pad" role="group">
         <button data-dir="up"><i data-icon="up"></i></button><button data-dir="left"><i data-icon="left"></i></button>
         <button data-dir="right"><i data-icon="right"></i></button><button data-dir="down"><i data-icon="down"></i></button>

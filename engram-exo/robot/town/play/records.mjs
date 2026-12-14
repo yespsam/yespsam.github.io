@@ -1,5 +1,6 @@
 // Positions are the actual lane coordinates of the existing Tidehaven island.
 import {nodes,home} from '../life.mjs';
+import {district,trade} from './economy.mjs';
 export {nodes,home};
 export const routes=[[0,8,2,4],[1,3,8,5],[6,8,7,6]];
 export const directions={up:[0,-1],left:[-1,0],right:[1,0],down:[0,1]};
@@ -22,7 +23,7 @@ export function pathTo(start,goal){
   return [];
 }
 export function fresh(){
-  return {pos:nodes[home],inside:-1,items:[0,1,2,3],marks:Array(9).fill(0),visits:Array(9).fill(0),
+  return {...district(),pos:nodes[home],inside:-1,items:[0,1,2,3],marks:Array(9).fill(0),visits:Array(9).fill(0),
           talks:[0,0,0],habit:-1,play:0,paws:[],seen:[],events:[]};
 }
 // Owners 0..8 are sites, 9 is the player, 10..12 the neighbours.
@@ -63,7 +64,9 @@ export function perform(w,e){
       break;
     case 'sam':
       check(x===w.habit);w.play++;break;
-    default:throw Error('Unknown choice');
+    default:
+      trade(w,op,x,y);
+      if(op==='rest')w.pos=nodes[home];
   }
   if(op==='walk'&&!w.seen.some(p=>equal(p,w.pos)))w.seen.push(w.pos);
   w.events.push(e);

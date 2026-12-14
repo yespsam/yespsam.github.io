@@ -46,7 +46,8 @@ export function walk(canvas,places,people,callbacks){
     if(!s.trail.length)dirNext();
   }
   function tick(dt){
-    s.minute=(s.minute+dt*1.4)%1440;
+    // Only the player can end a game day and trigger settlements.
+    s.minute=Math.min(s.minute+dt*1.4,1439);
     s.pulse=Math.max(0,s.pulse-dt*.72);
     if(!s.trail.length&&held)dirNext();
     s.walking=!!s.trail.length;
@@ -98,7 +99,8 @@ export function walk(canvas,places,people,callbacks){
     if(!active())return;
     const target=view.pick(ev);
     if(!target)return;
-    if(target.cat)callbacks.sam();
+    if(target.garden)callbacks.builder();
+    else if(target.cat)callbacks.sam();
     else if(target.talk!=null){
       const id=target.talk;
       const [x,z]=s.npc[id];
@@ -118,6 +120,9 @@ export function walk(canvas,places,people,callbacks){
       ev.preventDefault();if(!ev.repeat)interact();
     }else if(ev.key.toLowerCase()==='m')callbacks.map();
     else if(ev.key.toLowerCase()==='j')callbacks.journal();
+    else if(ev.key.toLowerCase()==='b')callbacks.builder();
+    else if(ev.key.toLowerCase()==='r')callbacks.ring();
+    else if(ev.key.toLowerCase()==='n')callbacks.ledger();
   });
   window.addEventListener('keyup',ev=>{if(keys[ev.key.toLowerCase()]===held)held=''});
   window.addEventListener('blur',()=>{held=''});

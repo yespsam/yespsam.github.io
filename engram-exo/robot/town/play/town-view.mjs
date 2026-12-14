@@ -1,3 +1,4 @@
+import {scenery,dock,markets} from './waterfront.mjs';
 import {townBlocks,sites} from '../tidehaven.mjs';
 import {camera,sunlight,bake} from '../blocks.mjs';
 import {createHarbor} from '../harbor.mjs';
@@ -46,7 +47,7 @@ export function townView(canvas,labels,people){
   const neighboursAt=[[1.04,10.71],[15,10.83],[8.98,2.29]];
   scene.cubes=scene.cubes.filter(c=>!neighboursAt.some(([x,z])=>Math.abs(c.x-x)<.14&&
       Math.abs(c.z-z)<.211&&[.011,.214,.53,.68,.89,.989].includes(c.y)));
-  const shadow=sunlight(scene);
+  let terrain=scene,shadow=sunlight(scene),lastWorld,lastRevision;
   const pixels=innerWidth<650?66:93;
   const W=pixels*34,H=pixels*25,cam=camera(yaw,tilt,pixels,W/2,H/2,8,6.55);
   function resize(){
@@ -57,9 +58,16 @@ export function townView(canvas,labels,people){
   let current;
   resize();
   new ResizeObserver(()=>{resize();if(current)draw(current)}).observe(canvas);
-  function sky(night){
+  function sky(night,world){
+    if(world!==lastWorld||world.revision!==lastRevision){
+      const next=scenery(scene,world);
+      lastWorld=world;lastRevision=world.revision;
+      if(next!==terrain){
+        terrain=next;shadow=sunlight(next);background=null;
+      }
+    }
     if(background?.night===night)return;
-    const {canvas:frame,sparks}=bake(scene,cam,W,H,night,shadow);
+    const {canvas:frame,sparks}=bake(terrain,cam,W,H,night,shadow);
     background={frame,sparks,night};
   }
   function draw(s){
@@ -70,7 +78,7 @@ export function townView(canvas,labels,people){
     hits=[];
     const small=width<720;
     const t=reduced?0:time,night=minute>=1080||minute<360;
-    sky(night);
+    sky(night,world);
     const wide=width/height;
     const full=min(width/22.5,height/17.2);
     const near=min(116,max(49,min(width/8.7,height/5.86)));
@@ -132,6 +140,15 @@ export function townView(canvas,labels,people){
         }
         g.restore();
       }
+      if(world.plot.some(c=>c.length)){
+        const [x,y]=point(dock,.53);
+        hits.push({x,y,w:unit,h:unit*.7,garden:true});
+      }
+      world.stalls.forEach((level,i)=>{
+        if(!level)return;
+        const [x,y]=point(markets[i],.86);
+        hits.push({x,y,w:unit*.77,h:unit*.64,to:i});
+      });
       for(let i=0;i<sites.length;i++){
         const [sx,sz,sy]=sites[i], [a,b]=point([sx,sz],sy*.62);
         const [u,v]=point(nodes[i]);
@@ -177,7 +194,7 @@ export function townView(canvas,labels,people){
         hits.push({x:a,y:b-h*.56,w:max(h*.43,23),h:h*.72,talk:id});
       }
       if(hero||isCat||distance(p,person)>1.22){
-        const label=hero?name:isCat?'Sam':people[id];
+        const label=hero?name:isCat?'Sam':people[id]+(world.meetings[id]?' !':world.hearts[id]?' ♥':'');
         const ty=b-h-bob-19;
         if(isCat&&pulse>0){
           g.font='bold 24px sans-serif';g.textAlign='center';g.fillStyle='#ff5874';g.fillText(['♥','♪','✦'][max(0,world.habit)],a,ty);

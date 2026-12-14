@@ -1,3 +1,4 @@
+import {districtUI,story} from './district-ui.mjs';
 import {nodes,home,pocket,siteAt,randomId} from './records.mjs';
 import * as vault from './vault.mjs';
 import {walk} from './walk.mjs';
@@ -47,11 +48,13 @@ $('colors').ariaLabel=t('选择外套','Choose an outfit');
 $('colors').innerHTML=swatches.map((label,i)=>'<button type="button" data-coat="'+i+
   '" aria-label="'+label+'" style="--coat:#'+colors[i]+'"></button>').join('');
 const engine=walk($('world'),places,people,{ready,enter,talk,sam,map,journal,hud,
+  builder:()=>district.actions.builder(),ring:()=>district.actions.promenade(),ledger:()=>district.actions.ledger(),
   paused:()=>sheet.open||!$('dark').hidden||busy,
   wall:()=>notice(t('沿石板路走，或点地图选地点。','Follow the lanes or choose a spot on the map.'))});
 const {s,act,reset}=engine;
 let id,startedAt,consent=false,archive=null,phase='new',busy=false,noticeTimer;
 const W=()=>s.world;
+const district=districtUI({$,W,s,act,reset,close,room,talk,travel,notice,panel,btn,group,line,heading});
 const coat=n=>{
   s.coat=n;
   const g=$('avatar').getContext('2d');
@@ -80,12 +83,15 @@ function ready(){
   s.mode='play';s.zoom=1;fitTown();
   portrait($('cat').querySelector('canvas'));
   hud();$('world').focus({preventScroll:true});
-  if(phase==='new')notice(t('点地点就能出发。随意逛，天黑也不用回家。','Tap a place to walk there. Stay out as late as you like.'),4800);
+  if(phase==='new')notice(t('点环线掷骰，或自由走走。过夜能结算摊位收入。','Roll or walk anywhere. Rest to collect stall income.'),4800);
 }
 function hud(){
   const update=(key,val)=>{if($(key).textContent!==val)$(key).textContent=val};
   const here=siteAt(W().pos),who=engine.closest();
   const fmt=n=>String(Math.floor(n)).padStart(2,'0');
+  update('day',t('第 '+W().day+' 天','Day '+W().day));
+  update('cash',String(W().shells));
+  $('route').classList.toggle('available',W().die!==-1);
   update('clock',fmt(s.minute/60)+':'+fmt(s.minute%60));
   update('place',places[here]||t('海滨小路','Sea Lane'));
   update('interact',here>=0?t('进入','Enter ')+places[here]:who>=0?
@@ -148,7 +154,7 @@ function room(message=''){
   const local=i>=4&&i<=6?btn('talk',t('和'+people[i-4]+'聊天','Talk to '+people[i-4]),i-4):'';
   panel(places[i],'<canvas id="inside" width="960" height="480"></canvas>'+
     line(message||atmosphere[i])+group(btn('act',acts[i],i,'primary')+local+btn('sam',t('叫 Sam','Call Sam')))+
-    (stock?group(stock):'')+btn('close',t('回到街上','Back outside'),0,'quiet'),'room');
+    district.activities(i)+(stock?group(stock):'')+btn('close',t('回到街上','Back outside'),0,'quiet'),'room');
   interior($('inside'),i,W(),s.coat);paintItems();
 }
 let companion;
@@ -161,7 +167,7 @@ function talk(i,message=''){
     line(message||t('“'+esc(s.name)+'，'+(W().talks[i]?'又见面了！':'你好呀！')+'”',
       '“'+(W().talks[i]?'Nice to see you again, ':'Hey, ')+esc(s.name)+'!”'))+'</div>'+
     group(btn('topic',t('聊聊今天','About today'),0,'primary')+btn('topic',t('聊聊小镇','About town'),1))+
-    (items?group(items):'')+back());
+    district.invitation(i)+(items?group(items):'')+back());
   actor($('friend').getContext('2d'),i+4,72,154,136);paintItems();
 }
 function sam(){
@@ -170,7 +176,7 @@ function sam(){
     line(habit<0?t('挑一个你们的暗号。下次再见，Sam 还会照做吗？','Pick a secret signal. Will Sam do it again next time?'):
       t('你们的暗号','Your signal')+' · '+tricks[habit])+'</div>'+
     group(tricks.map((v,i)=>btn('signal',v,i,habit===i?'chosen':'')).join(''))+
-    group(btn('paw',t('一起留个爪印','Leave a paw print together')))+
+    district.forage()+group(btn('paw',t('一起留个爪印','Leave a paw print together')))+
     group(btn('play',habit<0?t('打招呼','Say hi'):t('发暗号','Use signal'),0,'primary')+back()));
   portrait($('kitty'));
 }
@@ -186,11 +192,11 @@ function traces(w){
   const steps=w.events.filter(e=>e[1]==='walk').length;
   return '<ul class="traces">'+items+'<li>Sam<b>'+(tricks[w.habit]||t('还没有暗号','No signal'))+'</b></li>'+
     '<li>'+t('和 Sam 留下的爪印','Paw prints with Sam')+'<b>'+w.paws.length+'</b></li>'+
-    '<li>'+t('亮起的串灯','Lights')+'<b>'+(lights||'—')+'</b></li></ul>'+
+    district.summary(w)+'<li>'+t('亮起的串灯','Lights')+'<b>'+(lights||'—')+'</b></li></ul>'+
     line(t('走过 '+steps+' 步，进过 '+w.visits.filter(Boolean).length+' 个地点，聊过 '+w.talks.reduce((a,b)=>a+b,0)+' 次。',
     steps+' steps · '+w.visits.filter(Boolean).length+' places visited · '+w.talks.reduce((a,b)=>a+b,0)+' conversations.'));
 }
-function entries(events){
+function entries(events,hidden=W().hidden,plans=W().meetings){
   const lines=[];
   let steps=0,last;
   function flush(){
@@ -201,7 +207,8 @@ function entries(events){
   for(const e of events){
     if(e[1]==='walk'){steps++;last=e.slice(2);continue}
     flush();
-    const text=describe(e);
+    if(e[1]==='invite'&&hidden[e[2]]&&plans[e[2]]===e[3])continue;
+    const text=describe(e)||story(e);
     if(text)lines.push(text);
   }
   flush();
@@ -278,9 +285,11 @@ function wake(error=false){
     t('存档校验失败，没有应用任何记录。你仍然可以在空白小镇醒来。','Save verification failed. No records applied. You can still wake up without them.'):
     t('昵称和外套保留。读取会用存档替换眼前的世界。也可以先不读，去看看那些痕迹还在不在。','Keep your nickname and outfit either way. Load to replace this world, or start fresh and look for the traces you left.'))+
     group(btn('read',t('读取存档','Load save'),0,'primary')+btn('control',t('不读取，直接醒来','Wake without loading')))+
+    (error?'':btn('partial',t('读档，但隐去手记中的约定','Load with plans hidden'))+
+      line(t('建筑和邻居的记录仍在。可以向邻居问回约定。','Buildings and neighbours keep their records. Ask around to recover plans.')))+
     (error?btn('new',t('再玩一局','Play again')):''));
 }
-async function load(){
+async function load(partial=false){
   busy=true;
   let verified;
   try{
@@ -292,7 +301,10 @@ async function load(){
   // A verified reconstruction and the mutable, explorable town must not share arrays.
   archive={data,world:JSON.parse(JSON.stringify(world)),hex};
   reset(world,data.minute);s.name=data.name;s.coat=data.coat;startedAt=data.startedAt;
+  if(partial&&world.meetings.some(Boolean))act('veil');
+  archive.partial=partial;
   phase='read';vault.decide(id,'read','verified');
+  if(partial)vault.decide(id,'plans','hidden');
   close();engine.redraw();ask();
 }
 function control(){
@@ -300,7 +312,9 @@ function control(){
   notice(t('这次没有读取。随时点「读取存档」找回痕迹。','No records loaded. Tap Load save to restore traces.'),4200);
 }
 function ask(){
-  panel(question,line(t('摘要一致，已读回 '+esc(s.name)+' 的记录。你可以先去看看，也可以现在回答。这里没有标准答案。',
+  panel(question,(archive?.partial?line(W().hidden.some(Boolean)?
+    t('手记里缺了约定。找头顶带 ! 的邻居交谈，或自己去赴约。','Plans are missing. Ask neighbours marked ! or find the meeting yourself.'):
+    t('这份手记里没有待找回的约定。','No missing plans in this journal.')):'')+line(t('摘要一致，已读回 '+esc(s.name)+' 的记录。你可以先去看看，也可以现在回答。这里没有标准答案。',
     'Verified and restored the records of '+esc(s.name)+'. Explore first or answer now. No right or wrong answer.'))+
     '<div class="answers">'+choices.map((label,i)=>btn('answer',label,i)).join('')+'</div>'+
     group(btn('close',t('先看看小镇','Explore first'),0,'primary')+btn('review',t('本局回顾','Review'))));
@@ -308,14 +322,16 @@ function ask(){
 function review(){
   const m=vault.record(id),a=archive;
   if(!a||!m){wake(true);return}
+  const masked=a.partial?{...a.world,hidden:a.world.meetings.map((v,i)=>v===W().meetings[i]&&W().hidden[i])}:a.world;
   panel(t('本局回顾','Day in review'),
     line(esc(a.data.name)+' · '+t('摘要一致，已读回','Verified & loaded')+
       (m.noRead?t(' · 也试过不读档醒来',' · Also tried waking without loading'):''))+
     heading(question)+line(choices[values.indexOf(m.judgment)]||t('还没有回答','Not answered'))+
     group(btn('ask',m.judgment?t('改变判断','Change answer'):t('说说我的判断','Answer'))+
       btn('control',t('不读取，直接醒来','Wake without loading')))+
-    heading(t('你做过的事','Your day'))+entries(a.data.events)+
-    heading(t('保存并重现的痕迹','Saved and restored'))+traces(a.world)+
+    (a.partial?group(btn('read',t('放弃当前进度，重新完整读档','Discard changes & reload all'))):'')+
+    heading(t('你做过的事','Your day'))+entries(a.data.events,masked.hidden,masked.meetings)+
+    heading(t('保存并重现的痕迹','Saved and restored'))+traces(masked)+
     line(t('还原了衣着、时间和位置。存档之后做的事没有写入这份存档。','Outfit, time and location restored. Later actions are outside this save.'))+
     digest(a.hex)+heading(t('没能重现的','What didn’t return'))+
     line(t('当时的心情、犹豫和想法没有记进游戏。这里保存和读取的是游戏里的合成记录，不能说明人的记忆或身份能否延续。',
@@ -332,6 +348,7 @@ function newRound(){
   $('stage').scrollIntoView({block:'start'});
 }
 const actions={
+  ...district.actions,
   close,save,restart,stay:close,map,bag,sam,journal,room:()=>room(),
   interact:engine.interact,go:travel,
   near:()=>{
@@ -348,7 +365,7 @@ const actions={
   play:playWithCat,signal:i=>{act('habit',i);playWithCat()},
   paw:()=>{act('paw',...W().pos);s.pulse=1;close();notice(t('路上多了一个爪印。','A paw print on the path.'))},
   wake:()=>phase==='saved'?restart():phase==='read'?review():phase==='control'?load():wake(),
-  read:load,control,ask,review,
+  read:()=>load(),partial:()=>load(true),control,ask,review,
   answer:i=>{vault.decide(id,'judgment',values[i]);review()},
   permission:()=>{
     consent=!vault.record(id).consent;vault.permission(id,consent);
